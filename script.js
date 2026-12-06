@@ -1,11 +1,49 @@
-document.getElementById('ano').textContent=new Date().getFullYear();
-var f=document.getElementById('f');
-f.addEventListener('submit',function(e){
- e.preventDefault();
- var ok=document.getElementById('ok'),er=document.getElementById('err');
- ok.style.display=er.style.display='none';
- fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}})
-  .then(function(r){if(r.ok){f.reset();ok.style.display='block'}else{er.style.display='block'}})
-  .catch(function(){er.style.display='block'});
+document.getElementById('ano').textContent = new Date().getFullYear();
+
+// Formulário (Formspree)
+var f = document.getElementById('f');
+f.addEventListener('submit', function (e) {
+  e.preventDefault();
+  var ok = document.getElementById('ok'), er = document.getElementById('err');
+  ok.style.display = er.style.display = 'none';
+  fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } })
+    .then(function (r) {
+      if (r.ok) { f.reset(); setPlano(''); ok.style.display = 'block'; }
+      else { er.style.display = 'block'; }
+    })
+    .catch(function () { er.style.display = 'block'; });
 });
-document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:'smooth'})});
+
+// Plano escolhido nos cards de preço
+var planoInput = document.getElementById('plano'), planoTag = document.getElementById('plano-tag');
+function setPlano(nome) {
+  planoInput.value = nome;
+  if (nome) { planoTag.textContent = 'Plano de interesse: ' + nome; planoTag.hidden = false; }
+  else { planoTag.hidden = true; }
+}
+document.querySelectorAll('[data-plano]').forEach(function (b) {
+  b.addEventListener('click', function () { setPlano(b.getAttribute('data-plano')); });
+});
+
+// Menu no celular
+var btn = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
+function closeMenu() {
+  menu.classList.remove('open'); document.body.classList.remove('menu-open');
+  btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Abrir menu');
+}
+btn.addEventListener('click', function () {
+  var open = !menu.classList.contains('open');
+  menu.classList.toggle('open', open); document.body.classList.toggle('menu-open', open);
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  btn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+});
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+
+// Rolagem suave para âncoras
+document.addEventListener('click', function (e) {
+  var a = e.target.closest('a[href^="#"]'); if (!a) return;
+  var id = a.getAttribute('href').slice(1); var t = id && document.getElementById(id); if (!t) return;
+  e.preventDefault(); closeMenu();
+  t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  history.replaceState(null, '', '#' + id);
+});

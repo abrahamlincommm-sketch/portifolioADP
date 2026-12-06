@@ -1,10 +1,507 @@
-<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Souza Contabilidade | Modelo de demonstração</title><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><body><div class="demo"><a href="../../index.html">← Voltar para a Ally Digital Partners</a> · Modelo de demonstração. Profissional, endereço e textos fictícios.</div><div class="fx"><b>fx</b> =CUIDAR(empresa; impostos; prazos)</div><div class="w">
-<p style="margin-top:40px;font:600 .9rem 'IBM Plex Mono'">Souza Contabilidade · MEI e pequenas empresas</p>
-<h1>Sua empresa em dia, <u>sem imposto atrasado.</u></h1><p style="max-width:56ch">Abertura, impostos e folha de pagamento com atendimento direto pelo WhatsApp.</p>
-<div style="overflow-x:auto"><table><tr><th></th><th>A · Serviço</th><th>B · O que inclui</th><th>C · Retorno</th></tr>
-<tr><td>1</td><td>Abertura de empresa</td><td>CNPJ, MEI e regularização</td><td>Resposta em 1 dia útil</td></tr>
-<tr><td>2</td><td>Impostos e declarações</td><td>Apuração mensal e declarações</td><td>Todo mês</td></tr>
-<tr><td>3</td><td>Folha de pagamento</td><td>Admissão, férias e encargos</td><td>Todo mês</td></tr></table></div>
-<h2>// prazos que o MEI não pode perder</h2><div class="cal"><div><b>dia 20</b>DAS do MEI, todo mês</div><div><b>31/05</b>Declaração anual (DASN-SIMEI)</div><div><b>você</b>Eu aviso antes de vencer</div></div>
-<h2>// contato</h2><p style="margin-bottom:14px">Seg a sex, 8h às 17h · Rua Exemplo, 88, Centro</p>
-<form onsubmit="wa(event,this)"><input name="Nome" placeholder="Seu nome" required><input name="Empresa" placeholder="Nome da empresa"><textarea name="Mensagem" placeholder="Como posso ajudar?" rows="3"></textarea><button>ENVIAR PELO WHATSAPP</button></form></div><a class="wa" href="https://wa.me/5589994756236" target="_blank" rel="noopener">WhatsApp</a><script src="script.js"></script>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Souza Contabilidade · MEI e Pequenas Empresas | Modelo de demonstração</title>
+  <meta name="description" content="Souza Contabilidade: abertura de CNPJ e MEI, contabilidade mensal Simples Nacional, folha de pagamento, regularização de pendências e migração de MEI para ME.">
+  <meta property="og:title" content="Souza Contabilidade · MEI e Pequenas Empresas">
+  <meta property="og:description" content="Sua empresa em dia, sem imposto atrasado. Acompanhamento contábil claro para MEI e pequenas empresas com alertas antes de cada vencimento.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AccountingService",
+    "name": "Souza Contabilidade",
+    "description": "Contabilidade para MEI e pequenas empresas: abertura de CNPJ, Simples Nacional, folha de pagamento e regularização fiscal.",
+    "url": "https://allydigitalpartners.com/modelos/essencial-contador",
+    "areaServed": "BR",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Rua Pamplona, 518, Conj. 31 - Bela Vista",
+      "addressLocality": "São Paulo",
+      "addressRegion": "SP",
+      "postalCode": "01405-000",
+      "addressCountry": "BR"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": -23.5614,
+      "longitude": -46.6559
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "08:00",
+        "closes": "17:30"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="demo"><a href="../../index.html">← Voltar para a Ally Digital Partners</a> · Modelo de demonstração (profissional e dados fictícios)</div>
+
+  <div class="fx-bar" aria-label="Resumo contábil">
+    <div class="container fx-inner">
+      <span class="fx-label">fx</span>
+      <code>=CONTABILIDADE(abertura; impostos; folha; sem_atraso)</code>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Souza Contabilidade - Ir para o início">
+        <span class="brand-mark" aria-hidden="true">SC</span>
+        <span class="brand-text">
+          <strong>Souza Contabilidade</strong>
+          <small>MEI e Pequenas Empresas</small>
+        </span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menu de navegação">
+        <span class="menu-icon" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+
+      <nav id="nav-menu" class="site-nav" aria-label="Navegação principal">
+        <a href="#servicos">Serviços</a>
+        <a href="#calendario">Calendário</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a href="#localizacao">Escritório</a>
+        <a class="nav-cta" href="#contato">Falar com contador</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="container">
+        <div class="hero-top">
+          <p class="eyebrow">Contabilidade Objetiva · MEI e Simples Nacional</p>
+          <h1>Sua empresa em dia, <span class="underline-accent">sem imposto atrasado.</span></h1>
+          <p class="hero-lead">Abertura de CNPJ, apuração mensal de tributos, folha de pagamento e regularização fiscal explicados em linguagem simples, com acompanhamento direto para você focar no negócio.</p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contato">Falar com contador</a>
+            <a class="btn btn-secondary" href="https://wa.me/5589994756236?text=Ol%C3%A1%2C%20Henrique!%20Gostaria%20de%20conversar%20sobre%20contabilidade%20para%20minha%20empresa." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="kpi-strip" aria-label="Compromissos de atendimento">
+          <div class="kpi-item">
+            <span class="kpi-code">SLA · 01</span>
+            <strong>Resposta em até 1 dia útil</strong>
+            <span>Dúvidas sobre notas fiscais, guias e certidões sem fila de chamados.</span>
+          </div>
+          <div class="kpi-item">
+            <span class="kpi-code">ALERTA · 02</span>
+            <strong>Alertas antes de cada vencimento</strong>
+            <span>Guias organizadas e enviadas com antecedência para evitar multas e juros.</span>
+          </div>
+          <div class="kpi-item">
+            <span class="kpi-code">CANAL · 03</span>
+            <strong>Atendimento direto no WhatsApp</strong>
+            <span>Contato próximo com o escritório para resolver pendências do dia a dia.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicos" class="section section-white">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Escopo Contábil</p>
+          <h2>Serviços estruturados para cada momento da empresa</h2>
+          <p class="section-desc">Do primeiro CNPJ ao crescimento para Microempresa, com entregas mensais claras e previsibilidade.</p>
+        </div>
+
+        <div class="ledger-table-wrap">
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Serviço</th>
+                <th scope="col">O que está incluído</th>
+                <th scope="col">Indicado para</th>
+                <th scope="col">Cadência</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono-cell">01</td>
+                <td><strong>Abertura de CNPJ e MEI</strong></td>
+                <td>Definição de CNAEs, enquadramento tributário, registro na Junta Comercial, CNPJ e inscrição municipal.</td>
+                <td>Profissionais autônomos e novos negócios</td>
+                <td><span class="status-pill">Sob demanda</span></td>
+              </tr>
+              <tr>
+                <td class="mono-cell">02</td>
+                <td><strong>Contabilidade mensal Simples Nacional</strong></td>
+                <td>Apuração do DAS, conferência de notas fiscais, obrigações acessórias e relatórios contábeis periódicos.</td>
+                <td>MEs de serviços e comércio</td>
+                <td><span class="status-pill">Mensal</span></td>
+              </tr>
+              <tr>
+                <td class="mono-cell">03</td>
+                <td><strong>Folha de pagamento e pró-labore</strong></td>
+                <td>Admissões, férias, 13º, rescisões, eSocial, guias de INSS/FGTS e emissão de recibos de pró-labore.</td>
+                <td>Empresas com sócios ou equipe</td>
+                <td><span class="status-pill">Mensal</span></td>
+              </tr>
+              <tr>
+                <td class="mono-cell">04</td>
+                <td><strong>Regularização de pendências</strong></td>
+                <td>Levantamento de débitos fiscais, parcelamento de guias em atraso e entrega de declarações pendentes.</td>
+                <td>CNPJs com alertas ou restrições</td>
+                <td><span class="status-pill">Diagnóstico inicial</span></td>
+              </tr>
+              <tr>
+                <td class="mono-cell">05</td>
+                <td><strong>Migração de MEI para ME</strong></td>
+                <td>Análise de faturamento, desenquadramento seguro no portal oficial e transição para o Simples Nacional.</td>
+                <td>MEIs em expansão ou com novos sócios</td>
+                <td><span class="status-pill">Planejada</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="services-cards" aria-label="Resumo dos serviços em cartões">
+          <article class="srv-card">
+            <div class="srv-top"><span class="mono-cell">01</span><span class="status-pill">Sob demanda</span></div>
+            <h3>Abertura de CNPJ e MEI</h3>
+            <p>Definição de CNAEs, enquadramento tributário, registro na Junta Comercial, CNPJ e inscrição municipal.</p>
+          </article>
+          <article class="srv-card">
+            <div class="srv-top"><span class="mono-cell">02</span><span class="status-pill">Mensal</span></div>
+            <h3>Contabilidade mensal Simples Nacional</h3>
+            <p>Apuração do DAS, conferência de notas fiscais, obrigações acessórias e relatórios contábeis periódicos.</p>
+          </article>
+          <article class="srv-card">
+            <div class="srv-top"><span class="mono-cell">03</span><span class="status-pill">Mensal</span></div>
+            <h3>Folha de pagamento e pró-labore</h3>
+            <p>Admissões, férias, 13º, rescisões, eSocial, guias de INSS/FGTS e emissão de recibos de pró-labore.</p>
+          </article>
+          <article class="srv-card">
+            <div class="srv-top"><span class="mono-cell">04</span><span class="status-pill">Diagnóstico</span></div>
+            <h3>Regularização de pendências</h3>
+            <p>Levantamento de débitos fiscais, parcelamento de guias em atraso e entrega de declarações pendentes.</p>
+          </article>
+          <article class="srv-card">
+            <div class="srv-top"><span class="mono-cell">05</span><span class="status-pill">Planejada</span></div>
+            <h3>Migração de MEI para ME</h3>
+            <p>Análise de faturamento, desenquadramento seguro no portal oficial e transição para o Simples Nacional.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="calendario" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Controle de Prazos</p>
+          <h2>Calendário fiscal que monitoramos por você</h2>
+          <p class="section-desc">As datas principais ficam sob acompanhamento contínuo do escritório para evitar esquecimentos e multas.</p>
+        </div>
+
+        <div class="cal-grid">
+          <article class="cal-card">
+            <div class="cal-head">
+              <span class="cal-date">Dia 07</span>
+              <span class="cal-status">Monitorado</span>
+            </div>
+            <h3>FGTS e Folha</h3>
+            <p>Conferência da folha, fechamento do eSocial e envio das guias trabalhistas antes do vencimento mensal.</p>
+          </article>
+
+          <article class="cal-card">
+            <div class="cal-head">
+              <span class="cal-date">Dia 20</span>
+              <span class="cal-status">Monitorado</span>
+            </div>
+            <h3>DAS Simples / MEI</h3>
+            <p>Apuração do faturamento do mês anterior, cálculo da guia única e envio antecipado para pagamento.</p>
+          </article>
+
+          <article class="cal-card">
+            <div class="cal-head">
+              <span class="cal-date">28/02</span>
+              <span class="cal-status">Anual</span>
+            </div>
+            <h3>DIRF / Informe</h3>
+            <p>Organização anual dos informes de rendimentos e obrigações vinculadas à folha e retiradas de sócios.</p>
+          </article>
+
+          <article class="cal-card">
+            <div class="cal-head">
+              <span class="cal-date">31/05</span>
+              <span class="cal-status">Anual</span>
+            </div>
+            <h3>DASN-SIMEI</h3>
+            <p>Declaração anual de faturamento do Microempreendedor Individual entregue dentro do prazo legal.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre" class="section section-white">
+      <div class="container about-grid">
+        <div class="about-badge-box">
+          <div class="ledger-card-id">
+            <span class="mono-label">RESPONSÁVEL TÉCNICO</span>
+            <strong>HS</strong>
+            <small>Souza Contabilidade</small>
+          </div>
+        </div>
+
+        <div class="about-body">
+          <p class="eyebrow">Sobre o Contador</p>
+          <h2>Henrique Souza</h2>
+          <p class="about-lead">Contador especializado no atendimento a microempreendedores individuais, prestadores de serviços e pequenas empresas no Simples Nacional.</p>
+          <p>Quem empreende já tem decisões demais para tomar no dia a dia. Meu trabalho é transformar a rotina fiscal em algo previsível: organizo documentos, explico qual imposto está sendo pago e por quê, e acompanho os prazos para que você não seja surpreendido por pendências ou multas.</p>
+          <div class="crc-box">
+            <strong>Registro profissional</strong>
+            <span>CRC-SP 000000/O-0 · registro ilustrativo</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="duvidas" class="section">
+      <div class="container faq-wrap">
+        <div class="section-head">
+          <p class="eyebrow">Esclarecimentos</p>
+          <h2>Perguntas frequentes</h2>
+          <p class="section-desc">Dúvidas comuns de quem está abrindo, organizando ou expandindo uma pequena empresa.</p>
+        </div>
+
+        <div class="faq-list">
+          <details>
+            <summary>Quanto tempo leva para abrir um CNPJ ou formalizar como MEI?</summary>
+            <div class="faq-answer">
+              <p>O registro do MEI costuma ser concluído rapidamente após a conferência dos documentos pessoais e atividade. Já para abertura de Microempresa (ME) no Simples Nacional, o prazo varia conforme a Junta Comercial e a Prefeitura do município, geralmente entre alguns dias úteis após o envio da documentação.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Estou com guias do DAS ou declarações em atraso. Vocês regularizam?</summary>
+            <div class="faq-answer">
+              <p>Sim. Fazemos um diagnóstico completo da situação fiscal do CNPJ, listamos declarações pendentes e guias em aberto e apresentamos as opções de quitação ou parcelamento para deixar a empresa regularizada.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Quando vale a pena migrar de MEI para ME (Microempresa)?</summary>
+            <div class="faq-answer">
+              <p>A migração é necessária quando o faturamento se aproxima ou ultrapassa o limite legal do MEI, quando a empresa precisa contratar mais de um funcionário, incluir sócios ou exercer atividade não permitida no MEI. Fazemos essa simulação antes da mudança para evitar impostos inesperados.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Como envio as notas fiscais e documentos todo mês?</summary>
+            <div class="faq-answer">
+              <p>O fluxo mensal é simples e digital: você envia extratos e informações combinadas pelo canal acordado (e-mail ou WhatsApp) até os primeiros dias do mês, e nós cuidamos da conferência e emissão das guias.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Vocês atendem empresas de prestação de serviços e comércio?</summary>
+            <div class="faq-answer">
+              <p>Sim. Atendemos prestadores de serviços, profissionais liberais formalizados como PJ, comércios locais e pequenos negócios enquadrados no MEI ou no Simples Nacional.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="localizacao" class="section section-white">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Atendimento Presencial &amp; Digital</p>
+          <h2>Escritório, mapa e horários</h2>
+          <p class="section-desc">Atendimento presencial mediante agendamento na Bela Vista, São Paulo, e suporte contábil digital para empresas de todo o Brasil.</p>
+        </div>
+
+        <div class="loc-grid">
+          <div class="map-column">
+            <div class="map-frame">
+              <iframe title="Mapa de localização" src="https://maps.google.com/maps?q=-23.5614,-46.6559&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <div class="map-footer">
+              <div>
+                <strong>Endereço ilustrativo</strong>
+                <p>Rua Pamplona, 518, Conj. 31 · Bela Vista, São Paulo – SP · CEP 01405-000</p>
+              </div>
+              <a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&query=-23.5614,-46.6559" target="_blank" rel="noopener">Abrir rota no Google Maps</a>
+            </div>
+          </div>
+
+          <div class="hours-card">
+            <h3>Horários de Atendimento</h3>
+            <p class="hours-intro">Retorno em horário comercial para análises, envio de guias e reuniões presenciais ou por vídeo.</p>
+
+            <div class="table-wrap">
+              <table class="hours-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Dias</th>
+                    <th scope="col">Horário</th>
+                    <th scope="col">Atendimento</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Segunda a Sexta</td>
+                    <td class="mono-cell">08h00 – 17h30</td>
+                    <td>Presencial (agendado) e Online</td>
+                  </tr>
+                  <tr>
+                    <td>Sábados e Domingos</td>
+                    <td class="mono-cell">Fechado</td>
+                    <td>Mensagens via formulário</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="office-notes">
+              <div class="office-note-item">
+                <strong>Atendimento presencial</strong>
+                <span>Reuniões agendadas para abertura de empresa, troca de contador e planejamento tributário.</span>
+              </div>
+              <div class="office-note-item">
+                <strong>Atendimento digital</strong>
+                <span>Rotina mensal 100% online com envio de guias e atendimento direto pelo WhatsApp.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato" class="section">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <p class="eyebrow">Atendimento Empresarial</p>
+          <h2>Fale com o contador</h2>
+          <p class="contact-lead">Informe os dados da sua empresa ou ideia de negócio para receber uma orientação inicial sobre enquadramento, mensalidade ou regularização.</p>
+
+          <div class="contact-cards">
+            <div class="c-item">
+              <small>WhatsApp direto</small>
+              <strong>Resposta em até 1 dia útil</strong>
+              <a class="inline-wa" href="https://wa.me/5589994756236?text=Ol%C3%A1%2C%20Henrique!%20Gostaria%20de%20conversar%20sobre%20contabilidade%20para%20minha%20empresa." target="_blank" rel="noopener">Falar pelo WhatsApp →</a>
+            </div>
+
+            <div class="c-item">
+              <small>Horário comercial</small>
+              <strong>Seg a sex, 8h às 17h30</strong>
+              <span>Escritório na Bela Vista, SP · Atendimento digital</span>
+            </div>
+
+            <div class="c-item">
+              <small>Responsável técnico</small>
+              <strong>Henrique Souza · Souza Contabilidade</strong>
+              <span>CRC-SP 000000/O-0 · registro ilustrativo</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap">
+          <form id="contact-form" class="contact-form" novalidate>
+            <h3>Solicitar proposta ou orientação</h3>
+            <p class="form-sub">Preencha os dados da empresa ou do projeto para agilizar a análise.</p>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="cnt-nome">Seu nome *</label>
+                <input id="cnt-nome" name="Nome" type="text" placeholder="Ex.: Mariana Alves" required autocomplete="name">
+              </div>
+
+              <div class="field">
+                <label for="cnt-empresa">Nome da empresa (ou MEI)</label>
+                <input id="cnt-empresa" name="Empresa" type="text" placeholder="Ex.: Alves Serviços Ltda" autocomplete="organization">
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="cnt-telefone">WhatsApp ou telefone *</label>
+                <input id="cnt-telefone" name="Telefone" type="tel" placeholder="(11) 99999-0000" required autocomplete="tel">
+              </div>
+
+              <div class="field">
+                <label for="cnt-demanda">Demanda principal</label>
+                <select id="cnt-demanda" name="Demanda">
+                  <option value="Abertura de CNPJ / MEI">Abertura de CNPJ / MEI</option>
+                  <option value="Contabilidade mensal Simples Nacional">Contabilidade mensal Simples Nacional</option>
+                  <option value="Folha de pagamento e pró-labore">Folha de pagamento e pró-labore</option>
+                  <option value="Regularização de pendências">Regularização de pendências</option>
+                  <option value="Migração de MEI para ME">Migração de MEI para ME</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="cnt-mensagem">Detalhes da necessidade *</label>
+              <textarea id="cnt-mensagem" name="Mensagem" rows="4" placeholder="Conte qual é a atividade da empresa, se já possui CNPJ ativo ou se precisa regularizar guias." required></textarea>
+            </div>
+
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+
+            <button class="btn btn-primary btn-full" type="submit">Registrar solicitação contábil</button>
+          </form>
+
+          <div id="form-confirmation" class="confirmation-card" hidden aria-live="polite">
+            <div class="conf-badge">Solicitação registrada</div>
+            <h3>Resumo da demanda empresarial</h3>
+            <p>Os dados informados estão organizados abaixo. Se desejar atendimento imediato pelo WhatsApp, clique no botão abaixo para enviar o resumo preenchido:</p>
+            <dl id="conf-summary" class="conf-summary"></dl>
+            <div class="conf-actions">
+              <a id="conf-wa-link" class="btn btn-primary" href="#" target="_blank" rel="noopener">Enviar também pelo WhatsApp</a>
+              <button id="conf-reset" class="btn btn-secondary" type="button">Editar dados</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Souza Contabilidade</strong>
+        <span>Henrique Souza · CRC-SP 000000/O-0 · registro ilustrativo</span>
+      </div>
+      <nav class="footer-links" aria-label="Links do rodapé">
+        <a href="#servicos">Serviços</a>
+        <a href="#calendario">Calendário</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a href="#localizacao">Escritório</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <p class="footer-note">Modelo de demonstração · Profissional, empresa, endereço e registros meramente ilustrativos.</p>
+    </div>
+  </footer>
+
+  <a class="wa" href="https://wa.me/5589994756236?text=Ol%C3%A1%2C%20Henrique!%20Gostaria%20de%20conversar%20sobre%20contabilidade%20para%20minha%20empresa." target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp com Souza Contabilidade">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.07c-.24.68-1.41 1.3-1.95 1.38-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.37-5.16-4.57-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.6-.38.8-.38h.58c.19 0 .44-.07.69.52.24.6.83 2.08.9 2.23.08.15.13.33.02.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.8 1.32 1.71 2.13 1.18 1.05 2.17 1.38 2.47 1.53.3.15.48.13.66-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.23.58.35.07.13.07.73-.17 1.41z"/>
+    </svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>

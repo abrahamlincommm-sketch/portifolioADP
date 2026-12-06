@@ -1,13 +1,381 @@
-<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Clínica Vida Plena | Modelo de demonstração</title><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><body><div class="demo"><a href="../../index.html">← Voltar para a Ally Digital Partners</a> · Modelo de demonstração. Profissional, endereço e textos fictícios.</div><div class="util"><div class="w"><span>Seg a sex, 7h às 19h · Sáb, 7h às 12h</span><span>Av. Exemplo, 500, Centro</span></div></div>
-<header><div class="w"><b>Clínica Vida Plena</b><span><a href="#esp">Especialidades</a><a href="#eq">Equipe</a><a class="hbtn" href="#ag">Agendar</a></span></div></header>
-<div class="hero"><div class="w"><div><h1>Vários cuidados, um só lugar.</h1><p>Clínica geral, cardiologia, dermatologia e pediatria, com agendamento simples.</p></div><div class="hc"><h3>Atendimento</h3><div><small>Segunda a sexta</small>7h às 19h</div><div><small>Sábado</small>7h às 12h</div><div><small>Agendamento</small>Pelo WhatsApp, em poucos passos</div></div></div></div>
-<div class="w sp" id="esp"><button onclick="pick('Dra. Helena Prado')">Clínica geral<small>Dra. Helena Prado</small></button><button onclick="pick('Dr. Marcos Teles')">Cardiologia<small>Dr. Marcos Teles</small></button><button onclick="pick('Dra. Júlia Nunes')">Dermatologia<small>Dra. Júlia Nunes</small></button><button onclick="pick('Dr. Pedro Salgado')">Pediatria<small>Dr. Pedro Salgado</small></button></div>
-<div class="w sec" id="eq"><h2>Nossa equipe</h2><div class="dg">
-<div class="doc"><i>H</i><div><b>Dra. Helena Prado</b><br>Clínica geral</div><button onclick="pick('Dra. Helena Prado')">Agendar</button></div>
-<div class="doc"><i>M</i><div><b>Dr. Marcos Teles</b><br>Cardiologia</div><button onclick="pick('Dr. Marcos Teles')">Agendar</button></div>
-<div class="doc"><i>J</i><div><b>Dra. Júlia Nunes</b><br>Dermatologia</div><button onclick="pick('Dra. Júlia Nunes')">Agendar</button></div>
-<div class="doc"><i>P</i><div><b>Dr. Pedro Salgado</b><br>Pediatria</div><button onclick="pick('Dr. Pedro Salgado')">Agendar</button></div></div></div>
-<div class="w sec" id="ag" style="padding-top:0"><div class="ag"><div class="inf"><h2>Solicite seu horário</h2><div><small>Horário</small>Seg a sex, 7h às 19h · Sáb, 7h às 12h</div><div><small>Endereço</small>Av. Exemplo, 500, Centro</div><div class="mp">Mapa do Google<br><small>entra aqui no site final</small></div></div>
-<form class="fm" onsubmit="wa(event,this)"><input name="Nome" placeholder="Seu nome" required><select name="Profissional" id="prof"><option>Dra. Helena Prado</option><option>Dr. Marcos Teles</option><option>Dra. Júlia Nunes</option><option>Dr. Pedro Salgado</option></select><input name="Data desejada" type="date"><select name="Período"><option>Manhã</option><option>Tarde</option></select><button class="btn">Solicitar pelo WhatsApp</button></form></div></div>
-<footer>© Clínica Vida Plena · Modelo de demonstração</footer>
-<a class="wa" href="https://wa.me/5589994756236" target="_blank" rel="noopener">WhatsApp</a><script src="script.js"></script>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clínica Vida Plena · Atendimento Médico Integrado | Modelo de demonstração</title>
+  <meta name="description" content="Clínica Vida Plena: Clínica Médica, Cardiologia, Dermatologia e Pediatria com corpo clínico integrado e agendamento online.">
+  <meta property="og:title" content="Clínica Vida Plena · Atendimento Médico Integrado">
+  <meta property="og:description" content="Consultas presenciais em Clínica Médica, Cardiologia, Dermatologia e Pediatria com agendamento online simples.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalClinic",
+    "name": "Clínica Vida Plena",
+    "description": "Clínica médica integrada com atendimento em Clínica Médica, Cardiologia, Dermatologia e Pediatria (dados ilustrativos).",
+    "medicalSpecialty": ["PrimaryCare", "Cardiology", "Dermatology", "Pediatric"],
+    "telephone": "+55 89 99475-6236",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Av. Paulista, 1480 (endereço ilustrativo)",
+      "addressLocality": "São Paulo",
+      "addressRegion": "SP",
+      "postalCode": "01310-100",
+      "addressCountry": "BR"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": -23.5614,
+      "longitude": -46.6559
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "07:00",
+        "closes": "19:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Saturday",
+        "opens": "07:30",
+        "closes": "12:00"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="demo"><a href="../../index.html">← Voltar para a Ally Digital Partners</a> · Modelo de demonstração (profissional e dados fictícios)</div>
+
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <span>Seg a Sex: 7h às 19h · Sáb: 7h30 às 12h</span>
+      <span>Av. Paulista, 1480 · Bela Vista, São Paulo - SP (endereço ilustrativo)</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </span>
+        <span>Clínica Vida Plena</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span>Menu</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
+        <a href="index.html" aria-current="page">Início</a>
+        <a href="sobre.html">A Clínica</a>
+        <a href="servicos.html">Especialidades</a>
+        <a href="equipe.html">Equipe</a>
+        <a href="blog.html">Blog</a>
+        <a class="nav-cta" href="agendamento.html">Agendamento online</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Atendimento médico integrado</span>
+          <h1>Cuidado contínuo com escuta atenta e especialidades conectadas.</h1>
+          <p class="hero-lead">Reunimos Clínica Médica, Cardiologia, Dermatologia e Pediatria no mesmo endereço, com prontuário integrado e agendamento online por profissional.</p>
+          <div class="hero-actions">
+            <a class="btn btn-accent" href="agendamento.html">Agendar consulta online</a>
+            <a class="btn btn-outline" href="equipe.html">Conhecer corpo clínico</a>
+          </div>
+        </div>
+        <aside class="hero-panel" aria-label="Resumo de atendimento">
+          <h2>Horários e facilidades</h2>
+          <div class="hero-panel-row">
+            <span>Segunda a Sexta</span>
+            <strong>07h00 às 19h00</strong>
+          </div>
+          <div class="hero-panel-row">
+            <span>Sábado</span>
+            <strong>07h30 às 12h00</strong>
+          </div>
+          <div class="hero-panel-row">
+            <span>Consultórios</span>
+            <strong>6 salas climatizadas</strong>
+          </div>
+          <div class="hero-panel-row">
+            <span>Coleta e ECG</span>
+            <strong>No local, com hora marcada</strong>
+          </div>
+          <div class="hero-panel-row">
+            <span>Acessibilidade</span>
+            <strong>Elevador e rampa térrea</strong>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Especialidades principais</h2>
+            <p>Quatro frentes de acompanhamento clínico trabalhando em diálogo para evitar consultas fragmentadas.</p>
+          </div>
+          <a class="btn btn-outline" href="servicos.html">Ver todas as 6 especialidades</a>
+        </div>
+        <div class="grid grid-4">
+          <article class="card">
+            <span class="card-num">01</span>
+            <h3>Clínica Médica</h3>
+            <p>Consultas de rotina, check-up anual, investigação de sintomas iniciais e coordenação do cuidado.</p>
+            <div class="card-meta">Dra. Helena Prado · <a href="agendamento.html?prof=helena">Agendar</a></div>
+          </article>
+          <article class="card">
+            <span class="card-num">02</span>
+            <h3>Cardiologia</h3>
+            <p>Prevenção cardiovascular, controle de hipertensão, avaliação pré-operatória e eletrocardiograma.</p>
+            <div class="card-meta">Dr. Marcos Teles · <a href="agendamento.html?prof=marcos">Agendar</a></div>
+          </article>
+          <article class="card">
+            <span class="card-num">03</span>
+            <h3>Dermatologia</h3>
+            <p>Avaliação de pintas, dermatoscopia, tratamento de dermatites, acne e cuidados clínicos com a pele.</p>
+            <div class="card-meta">Dra. Júlia Nunes · <a href="agendamento.html?prof=julia">Agendar</a></div>
+          </article>
+          <article class="card">
+            <span class="card-num">04</span>
+            <h3>Pediatria</h3>
+            <p>Puericultura, acompanhamento do crescimento, orientação vacinal e pronto acolhimento infantil.</p>
+            <div class="card-meta">Dr. Pedro Salgado · <a href="agendamento.html?prof=pedro">Agendar</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Corpo clínico em destaque</h2>
+            <p>Escolha o profissional que deseja consultar e veja os dias de atendimento diretamente na agenda.</p>
+          </div>
+          <a class="btn btn-outline" href="equipe.html">Perfis completos da equipe</a>
+        </div>
+        <div class="grid grid-2">
+          <article class="card card-muted">
+            <div class="doc-head">
+              <div class="avatar-badge" aria-hidden="true">HP</div>
+              <div>
+                <h3>Dra. Helena Prado</h3>
+                <div class="doc-role">Clínica Médica</div>
+                <div class="doc-crm">CRM-SP 000.000 · RQE 00.000 · ilustrativo</div>
+              </div>
+            </div>
+            <p>Acompanhamento de adultos e idosos, check-up preventivo e manejo integrado de condições metabólicas.</p>
+            <div class="schedule-pill">Atende: Seg a Sex · 08h às 17h</div>
+            <div><a class="btn" href="agendamento.html?prof=helena">Agendar com Dra. Helena</a></div>
+          </article>
+
+          <article class="card card-muted">
+            <div class="doc-head">
+              <div class="avatar-badge emerald" aria-hidden="true">MT</div>
+              <div>
+                <h3>Dr. Marcos Teles</h3>
+                <div class="doc-role">Cardiologia</div>
+                <div class="doc-crm">CRM-SP 000.000 · RQE 00.000 · ilustrativo</div>
+              </div>
+            </div>
+            <p>Prevenção cardiovascular, estratificação de risco para atividade física e controle da pressão arterial.</p>
+            <div class="schedule-pill">Atende: Seg, Qua e Sex (08h–17h) · Sáb (08h–12h)</div>
+            <div><a class="btn" href="agendamento.html?prof=marcos">Agendar com Dr. Marcos</a></div>
+          </article>
+
+          <article class="card card-muted">
+            <div class="doc-head">
+              <div class="avatar-badge" aria-hidden="true">JN</div>
+              <div>
+                <h3>Dra. Júlia Nunes</h3>
+                <div class="doc-role">Dermatologia</div>
+                <div class="doc-crm">CRM-SP 000.000 · RQE 00.000 · ilustrativo</div>
+              </div>
+            </div>
+            <p>Dermatologia clínica e preventiva com mapeamento de nevos, tratamento de alergias cutâneas e acne.</p>
+            <div class="schedule-pill">Atende: Ter e Qui (08h–17h) · Sáb (08h–12h)</div>
+            <div><a class="btn" href="agendamento.html?prof=julia">Agendar com Dra. Júlia</a></div>
+          </article>
+
+          <article class="card card-muted">
+            <div class="doc-head">
+              <div class="avatar-badge emerald" aria-hidden="true">PS</div>
+              <div>
+                <h3>Dr. Pedro Salgado</h3>
+                <div class="doc-role">Pediatria</div>
+                <div class="doc-crm">CRM-SP 000.000 · RQE 00.000 · ilustrativo</div>
+              </div>
+            </div>
+            <p>Puericultura do recém-nascido à adolescência, apoio à amamentação e orientação sobre doenças respiratórias.</p>
+            <div class="schedule-pill">Atende: Seg a Sex · 08h às 17h</div>
+            <div><a class="btn" href="agendamento.html?prof=pedro">Agendar com Dr. Pedro</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Estrutura pensada para tranquilidade</h2>
+            <p>Ambientes organizados para reduzir tempo de espera e facilitar exames básicos na mesma visita.</p>
+          </div>
+          <a class="btn btn-outline" href="sobre.html">Conhecer a estrutura completa</a>
+        </div>
+        <div class="grid grid-3">
+          <div class="card">
+            <h3>Prontuário compartilhado</h3>
+            <p>Com autorização do paciente, resultados e condutas são acessados por toda a equipe da clínica, evitando repetição de exames.</p>
+          </div>
+          <div class="card">
+            <h3>Salas de apoio e ECG</h3>
+            <p>Sala dedicada para eletrocardiograma, aferição seriada de pressão e coleta laboratorial agendada pela manhã.</p>
+          </div>
+          <div class="card">
+            <h3>Recepção pediátrica separada</h3>
+            <p>Área tranquila reservada para famílias com bebês e crianças pequenas, com fraldário e espaço para carrinhos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Blog de saúde e prevenção</h2>
+            <p>Textos objetivos elaborados para responder dúvidas comuns antes e depois da consulta.</p>
+          </div>
+          <a class="btn btn-outline" href="blog.html">Ler todos os 4 artigos</a>
+        </div>
+        <div class="grid grid-2">
+          <article class="card article-card">
+            <span class="article-tag">Clínica Médica</span>
+            <h3>Check-up anual: o que realmente faz sentido pedir em cada faixa etária</h3>
+            <p>Entenda por que a lista de exames deve partir do histórico pessoal e familiar, e não de pacotes genéricos.</p>
+            <div class="card-meta"><a href="blog.html#artigo-checkup">Ler artigo completo →</a></div>
+          </article>
+          <article class="card article-card">
+            <span class="article-tag">Cardiologia</span>
+            <h3>Como medir a pressão arterial em casa sem distorções</h3>
+            <p>Postura correta, tempo de repouso e escolha do aparelho de braço para levar registros confiáveis ao médico.</p>
+            <div class="card-meta"><a href="blog.html#artigo-pressao">Ler artigo completo →</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Ficha no Google e localização</h2>
+            <p>Informações verificadas de endereço, horários e acesso para sua consulta presencial.</p>
+          </div>
+        </div>
+        <div class="gbp-grid">
+          <div class="gbp-card">
+            <span class="gbp-badge">Perfil comercial no Google · dados ilustrativos</span>
+            <h3>Clínica Vida Plena</h3>
+            <div class="gbp-list">
+              <div class="gbp-row"><strong>Categoria</strong><span>Clínica médica · Atendimento multidisciplinar</span></div>
+              <div class="gbp-row"><strong>Endereço</strong><span>Av. Paulista, 1480 · Conj. 42 · Bela Vista, São Paulo - SP (ilustrativo)</span></div>
+              <div class="gbp-row"><strong>WhatsApp</strong><span>(89) 99475-6236 · Confirmação de horários</span></div>
+              <div class="gbp-row"><strong>Facilidades</strong><span>Acesso com elevador, fraldário, sala de ECG e convênio estacionamento</span></div>
+            </div>
+            <table class="hours-table" aria-label="Horário de funcionamento">
+              <tbody>
+                <tr><th>Segunda a Sexta</th><td>07:00 – 19:00</td></tr>
+                <tr><th>Sábado</th><td>07:30 – 12:00</td></tr>
+                <tr><th>Domingo e feriados</th><td>Fechado</td></tr>
+              </tbody>
+            </table>
+            <div>
+              <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=-23.5614,-46.6559" target="_blank" rel="noopener">Abrir rota no Google Maps</a>
+            </div>
+          </div>
+
+          <div class="map-box">
+            <svg class="map-fallback" viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="600" height="400" fill="#E6F0FA"/>
+              <path d="M0 90H600M0 200H600M0 310H600M110 0V400M270 0V400M450 0V400" stroke="#C5DAEE" stroke-width="10"/>
+              <path d="M0 200L600 185" stroke="#FFFFFF" stroke-width="18"/>
+              <circle cx="300" cy="192" r="22" fill="#0B5FA5" fill-opacity="0.18"/>
+              <circle cx="300" cy="192" r="9" fill="#0B5FA5"/>
+              <text x="318" y="188" font-family="Figtree,sans-serif" font-size="14" font-weight="700" fill="#0B1F33">Clínica Vida Plena</text>
+            </svg>
+            <iframe title="Mapa de localização" src="https://maps.google.com/maps?q=-23.5614,-46.6559&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2>Reserve seu horário em menos de 2 minutos</h2>
+            <p>Escolha especialidade, médico, data e turno disponível direto no agendamento online.</p>
+          </div>
+          <a class="btn btn-accent" href="agendamento.html">Ir para o agendamento online</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Clínica Vida Plena</h3>
+          <p>Atendimento médico integrado em Clínica Médica, Cardiologia, Dermatologia e Pediatria. Todos os nomes, registros profissionais e endereços são ilustrativos.</p>
+        </div>
+        <div>
+          <h3>Navegação</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Início</a></li>
+            <li><a href="sobre.html">A Clínica</a></li>
+            <li><a href="servicos.html">Especialidades</a></li>
+            <li><a href="equipe.html">Equipe</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="agendamento.html">Agendamento online</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Contato e horários</h3>
+          <ul class="footer-links">
+            <li>Av. Paulista, 1480 · Bela Vista, São Paulo - SP</li>
+            <li>Seg a Sex: 07h às 19h · Sáb: 07h30 às 12h</li>
+            <li><a href="https://wa.me/5589994756236" target="_blank" rel="noopener">WhatsApp: (89) 99475-6236</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© Clínica Vida Plena · Modelo de demonstração</span>
+        <span>CRM-SP e RQE apresentados apenas para fins ilustrativos</span>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa" href="https://wa.me/5589994756236?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20consultas%20na%20Cl%C3%ADnica%20Vida%20Plena." target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.48 15.05L2 22l5.12-1.52A9.92 9.92 0 1 0 12.04 2Zm5.78 14.07c-.24.68-1.42 1.3-1.97 1.38-.51.07-1.16.1-1.88-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.38-5.15-4.58-.15-.2-1.23-1.64-1.23-3.13s.78-2.22 1.06-2.52c.28-.3.61-.37.81-.37h.58c.19 0 .44-.07.69.53.26.62.88 2.14.96 2.3.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.32.39-.45.52-.15.15-.3.31-.13.61.18.3.78 1.29 1.68 2.09 1.15 1.03 2.13 1.35 2.43 1.5.3.15.48.13.66-.07.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.28.1 1.74.82 2.04.97.3.15.5.22.57.34.08.13.08.73-.16 1.41Z"/></svg>
+    <span>WhatsApp</span>
+  </a>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,5 +1,29 @@
 document.getElementById('ano').textContent = new Date().getFullYear();
 
+// Alternador de áreas na vitrine do hero
+var tabs = document.querySelectorAll('.showcase-tabs .tab');
+var scQuery = document.getElementById('sc-query');
+var scDomain = document.getElementById('sc-domain');
+var scImg = document.getElementById('sc-img');
+var scLink = document.getElementById('sc-link');
+tabs.forEach(function (tab) {
+  tab.addEventListener('click', function () {
+    tabs.forEach(function (t) {
+      t.classList.remove('is-active');
+      t.setAttribute('aria-selected', 'false');
+    });
+    tab.classList.add('is-active');
+    tab.setAttribute('aria-selected', 'true');
+    if (scQuery) scQuery.textContent = tab.getAttribute('data-query');
+    if (scDomain) scDomain.textContent = tab.getAttribute('data-domain');
+    if (scImg) {
+      scImg.src = tab.getAttribute('data-img');
+      scImg.alt = tab.getAttribute('data-alt');
+    }
+    if (scLink) scLink.href = tab.getAttribute('data-href');
+  });
+});
+
 // Formulário (Formspree)
 var f = document.getElementById('f');
 f.addEventListener('submit', function (e) {

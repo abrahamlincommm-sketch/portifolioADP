@@ -240,6 +240,7 @@ input:hover,select:hover,textarea:hover{border-color:#A9A190}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px rgba(11,110,95,.14)}
 textarea{min-height:120px;resize:vertical}
 .form .btn{width:100%;margin-top:4px}
+.form-hint{font-size:.84rem;color:var(--muted);text-align:center;line-height:1.45;margin-top:-4px;max-width:none}
 .plano-tag{font-size:.9rem;color:var(--brand);background:var(--brand-soft);padding:10px 14px;border-radius:var(--r-sm);font-weight:600}
 #ok{display:none;padding:14px;background:var(--brand-soft);border-radius:var(--r-sm);font-weight:600}
 #err{display:none;color:#a02d1f;font-weight:600}

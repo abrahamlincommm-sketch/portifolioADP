@@ -3,7 +3,7 @@
 
   var WHATSAPP_NUMBER = "5589994756236";
 
-  // Mobile hamburger menu
+  // Mobile hamburger navigation
   var menuToggle = document.querySelector(".menu-toggle");
   var navMenu = document.getElementById("nav-menu");
 
@@ -58,7 +58,8 @@
     });
   }
 
-  // Contact form handling with instant confirmation card + WhatsApp prefill
+  // Quiet form: ONLY "Seu nome" is required (A3); Mensagem is optional.
+  // On submit: build formatted WhatsApp message from all filled fields, open WhatsApp, and show confirmation card (A6).
   var form = document.getElementById("contact-form");
   var confirmation = document.getElementById("form-confirmation");
   var summaryList = document.getElementById("conf-summary");
@@ -71,13 +72,12 @@
       event.preventDefault();
 
       var nome = (form.elements.Nome.value || "").trim();
-      var telefone = (form.elements.Telefone.value || "").trim();
       var modalidade = (form.elements.Modalidade.value || "").trim();
       var mensagem = (form.elements.Mensagem.value || "").trim();
 
-      if (!nome || !telefone || !mensagem) {
+      if (!nome) {
         if (errorBox) {
-          errorBox.textContent = "Por favor, informe seu nome, telefone/WhatsApp e uma breve mensagem.";
+          errorBox.textContent = "Por favor, informe apenas o seu nome para iniciarmos a conversa.";
           errorBox.hidden = false;
         }
         return;
@@ -90,10 +90,12 @@
 
       var items = [
         { label: "Nome", value: nome },
-        { label: "WhatsApp / Telefone", value: telefone },
-        { label: "Modalidade preferida", value: modalidade },
-        { label: "Mensagem", value: mensagem }
+        { label: "Preferência", value: modalidade }
       ];
+
+      if (mensagem) {
+        items.push({ label: "Mensagem", value: mensagem });
+      }
 
       summaryList.innerHTML = "";
       items.forEach(function (item) {
@@ -111,19 +113,23 @@
         summaryList.appendChild(row);
       });
 
-      var waText = [
-        "Olá, Marina! Gostaria de saber sobre horários para psicoterapia.",
+      var waLines = [
+        "Olá, Marina! Gostaria de agendar uma primeira conversa.",
         "Nome: " + nome,
-        "Telefone: " + telefone,
-        "Modalidade: " + modalidade,
-        "Mensagem: " + mensagem
-      ].join("\n");
+        "Preferência: " + modalidade
+      ];
+      if (mensagem) {
+        waLines.push("Mensagem: " + mensagem);
+      }
 
-      waLink.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(waText);
+      var url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(waLines.join("\n"));
+      waLink.href = url;
 
       form.hidden = true;
       confirmation.hidden = false;
       confirmation.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      window.open(url, "_blank", "noopener") || (location.href = url);
     });
 
     if (resetBtn) {

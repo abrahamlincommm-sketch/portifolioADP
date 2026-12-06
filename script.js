@@ -24,18 +24,24 @@ tabs.forEach(function (tab) {
   });
 });
 
-// Formulário (Formspree)
+// Formulário -> abre WhatsApp com mensagem preenchida (+ envio secundário Formspree)
 var f = document.getElementById('f');
 f.addEventListener('submit', function (e) {
   e.preventDefault();
   var ok = document.getElementById('ok'), er = document.getElementById('err');
   ok.style.display = er.style.display = 'none';
-  fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } })
-    .then(function (r) {
-      if (r.ok) { f.reset(); setPlano(''); ok.style.display = 'block'; }
-      else { er.style.display = 'block'; }
-    })
-    .catch(function () { er.style.display = 'block'; });
+  var fd = new FormData(f);
+  var linhas = ['Olá, Victor! Quero pedir um orçamento de site.'];
+  if (fd.get('nome')) linhas.push('• Nome: ' + fd.get('nome'));
+  if (fd.get('contato')) linhas.push('• Contato: ' + fd.get('contato'));
+  if (fd.get('area')) linhas.push('• Área: ' + fd.get('area'));
+  if (fd.get('plano')) linhas.push('• Plano de interesse: ' + fd.get('plano'));
+  if (fd.get('site_atual')) linhas.push('• Site atual: ' + fd.get('site_atual'));
+  if (fd.get('mensagem')) linhas.push('• O que precisa: ' + fd.get('mensagem'));
+  var waUrl = 'https://wa.me/5589994756236?text=' + encodeURIComponent(linhas.join('\n'));
+  try { fetch(f.action, { method: 'POST', body: fd, headers: { Accept: 'application/json' } }).catch(function () {}); } catch (_) {}
+  window.open(waUrl, '_blank', 'noopener') || (location.href = waUrl);
+  ok.style.display = 'block';
 });
 
 // Plano escolhido nos cards de preço

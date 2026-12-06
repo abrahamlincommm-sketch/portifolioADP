@@ -58,7 +58,7 @@
     });
   }
 
-  // Contact form handling with instant confirmation card + WhatsApp prefill
+  // Contact form: build formatted WhatsApp message, open WhatsApp, and show confirmation card (A6)
   var form = document.getElementById("contact-form");
   var confirmation = document.getElementById("form-confirmation");
   var summaryList = document.getElementById("conf-summary");
@@ -77,7 +77,7 @@
 
       if (!nome || !telefone || !mensagem) {
         if (errorBox) {
-          errorBox.textContent = "Por favor, preencha seu nome, telefone/WhatsApp e o resumo da situação.";
+          errorBox.textContent = "Por favor, preencha seu nome, WhatsApp/telefone e o resumo da situação.";
           errorBox.hidden = false;
         }
         return;
@@ -119,11 +119,14 @@
         "Resumo: " + mensagem
       ].join("\n");
 
-      waLink.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(waText);
+      var url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(waText);
+      waLink.href = url;
 
       form.hidden = true;
       confirmation.hidden = false;
       confirmation.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      window.open(url, "_blank", "noopener") || (location.href = url);
     });
 
     if (resetBtn) {

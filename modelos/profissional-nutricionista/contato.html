@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contato e Agendamento · Camila Rocha · Nutrição Clínica e Esportiva</title>
-  <meta name="description" content="Marque sua consulta presencial ou online com Camila Rocha. Formulário interativo, WhatsApp, horários semanais completos, ficha no Google e mapa.">
-  <meta property="og:title" content="Contato e Agendamento · Camila Rocha · Nutrição Clínica e Esportiva">
-  <meta property="og:description" content="Escolha atendimento presencial ou por vídeo e envie sua solicitação de horário.">
+  <title>Montar Meu Plano · Camila Rocha · Nutrição Clínica e Esportiva</title>
+  <meta name="description" content="Responda o questionário guiado em 3 etapas para montar seu plano nutricional com Camila Rocha e enviar direto pelo WhatsApp. Inclui Perfil da Empresa no Google e mapa.">
+  <meta property="og:title" content="Montar Meu Plano · Camila Rocha · Nutrição Clínica e Esportiva">
+  <meta property="og:description" content="Questionário guiado em 3 etapas com envio direto para o WhatsApp.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,7 +24,7 @@
     "@context": "https://schema.org",
     "@type": "Dietitian",
     "name": "Camila Rocha · Nutrição Clínica e Esportiva",
-    "description": "Agendamento de consultas presenciais e online, horários e localização do consultório.",
+    "description": "Agendamento de consultas presenciais e online com questionário prévio em 3 etapas.",
     "telephone": "+55-89-99475-6236",
     "address": {
       "@type": "PostalAddress",
@@ -43,7 +43,7 @@
   </script>
 </head>
 <body>
-  <div class="demo"><a href="../../index.html">← Voltar para a Ally Digital Partners</a> · Modelo de demonstração (profissional e dados fictícios)</div>
+  <div class="demo"><a href="../../index.html">← Voltar para a Ally Digital Partners</a> · Modelo de demonstração — profissional, fotos e dados ilustrativos</div>
 
   <header class="site-header">
     <div class="container header-inner">
@@ -60,10 +60,9 @@
       <nav id="nav-menu" class="site-nav" aria-label="Navegação principal">
         <a href="index.html">Início</a>
         <a href="sobre.html">Sobre</a>
-        <a href="servicos.html">Acompanhamentos</a>
-        <a href="blog.html">Dicas</a>
-        <a href="contato.html" class="active" aria-current="page">Contato</a>
-        <a href="contato.html#agendar" class="nav-cta">Marcar consulta</a>
+        <a href="servicos.html">Trilhas</a>
+        <a href="blog.html">Receitas</a>
+        <a href="contato.html" class="nav-cta active" aria-current="page">Montar meu plano</a>
       </nav>
     </div>
   </header>
@@ -71,150 +70,164 @@
   <main>
     <section class="page-hero">
       <div class="container">
-        <span class="eyebrow">Presencial ou por vídeo</span>
-        <h1>Contato e agendamento</h1>
-        <p>Conte seu objetivo, escolha entre atendimento presencial ou online e receba as opções de horário disponíveis.</p>
+        <span class="eyebrow">Questionário guiado · 3 etapas</span>
+        <h1>Montar meu plano e agendar</h1>
+        <p>Preencha as 3 etapas abaixo para enviar seu perfil organizado pelo WhatsApp ou confira o endereço do consultório.</p>
       </div>
     </section>
 
-    <section class="section" id="agendar">
+    <section class="section">
       <div class="container contact-grid">
-        <div class="form-card">
-          <h2>Marque sua consulta</h2>
-          <p class="section-lead" style="margin-top:6px">Preencha seus dados para registrar a solicitação e, se preferir, encaminhe direto pelo WhatsApp.</p>
+        <div class="guided-card" data-guided-wrapper>
+          <div class="step-progress" aria-label="Etapas do formulário">
+            <div class="step-pill active" data-step-pill="1">1. Objetivo</div>
+            <div class="step-pill" data-step-pill="2">2. Rotina</div>
+            <div class="step-pill" data-step-pill="3">3. WhatsApp</div>
+          </div>
 
-          <form id="contact-form" class="form-grid">
-            <div class="field">
-              <label for="nome">Seu nome completo</label>
-              <input id="nome" name="nome" type="text" placeholder="Ex.: Lucas Ferreira" required>
+          <form data-guided-form novalidate>
+            <div class="guided-step active" data-step="1">
+              <h3>Etapa 1 · Qual é seu objetivo principal?</h3>
+              <p>Selecione a opção que melhor representa o momento atual.</p>
+              <div class="choice-grid">
+                <div class="choice-option">
+                  <input type="radio" id="cnt-obj-1" name="objetivo" value="Mudar hábitos sem dieta restritiva" checked>
+                  <label for="cnt-obj-1"><strong>Reeducação alimentar</strong><span>Comer bem sem restrições severas</span></label>
+                </div>
+                <div class="choice-option">
+                  <input type="radio" id="cnt-obj-2" name="objetivo" value="Rendimento e composição corporal">
+                  <label for="cnt-obj-2"><strong>Nutrição esportiva</strong><span>Energia nos treinos e recuperação</span></label>
+                </div>
+                <div class="choice-option">
+                  <input type="radio" id="cnt-obj-3" name="objetivo" value="Organizar rotina corrida">
+                  <label for="cnt-obj-3"><strong>Rotina corrida</strong><span>Marmitas e lanches de 10 minutos</span></label>
+                </div>
+                <div class="choice-option">
+                  <input type="radio" id="cnt-obj-4" name="objetivo" value="Planejamento alimentar da família">
+                  <label for="cnt-obj-4"><strong>Família e casa</strong><span>Cardápio único para todos</span></label>
+                </div>
+              </div>
+              <div class="step-actions" style="justify-content:flex-end">
+                <button type="button" class="btn btn-primary" data-next-step="2">Avançar →</button>
+              </div>
             </div>
-            <div class="field">
-              <label for="telefone">Telefone / WhatsApp</label>
-              <input id="telefone" name="telefone" type="tel" placeholder="(00) 00000-0000" required>
+
+            <div class="guided-step" data-step="2">
+              <h3>Etapa 2 · Rotina e formato</h3>
+              <p>Conte como são suas refeições e se prefere atendimento presencial ou online.</p>
+              <div class="field">
+                <label for="cnt-rotina">Tempo disponível para cozinhar</label>
+                <select id="cnt-rotina" name="rotina">
+                  <option value="Pouco tempo (10 a 15 minutos)">Pouco tempo (10 a 15 minutos)</option>
+                  <option value="Cozinho quase todos os dias">Cozinho quase todos os dias</option>
+                  <option value="Faço refeições fora de casa">Faço refeições fora de casa</option>
+                  <option value="Marmitas organizadas na semana">Marmitas organizadas na semana</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cnt-pref">Preferências alimentares</label>
+                <select id="cnt-pref" name="preferencia">
+                  <option value="Comida tradicional variada">Comida tradicional variada</option>
+                  <option value="Vegetariana ou flexitariana">Vegetariana ou flexitariana</option>
+                  <option value="Restrição a lactose ou glúten">Restrição a lactose ou glúten</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cnt-mod">Modalidade preferida</label>
+                <select id="cnt-mod" name="modalidade">
+                  <option value="Presencial (Jardim Paulista · SP)">Presencial (Jardim Paulista · SP)</option>
+                  <option value="Online por videochamada">Online por videochamada</option>
+                </select>
+              </div>
+              <div class="step-actions">
+                <button type="button" class="btn btn-secondary" data-prev-step="1">← Voltar</button>
+                <button type="button" class="btn btn-primary" data-next-step="3">Avançar →</button>
+              </div>
             </div>
-            <div class="field">
-              <label for="objetivo">Objetivo principal</label>
-              <select id="objetivo" name="objetivo">
-                <option value="Reeducação alimentar">Reeducação alimentar</option>
-                <option value="Nutrição esportiva">Nutrição esportiva</option>
-                <option value="Acompanhamento online">Acompanhamento online</option>
-                <option value="Nutrição infantil e familiar">Nutrição infantil e familiar</option>
-                <option value="Saúde intestinal">Saúde intestinal</option>
-                <option value="Planejamento para rotina corrida">Planejamento para rotina corrida</option>
-              </select>
+
+            <div class="guided-step" data-step="3">
+              <h3>Etapa 3 · Seus dados para contato</h3>
+              <p>Pronto! Preencha seu nome e WhatsApp para enviar sua trilha montada.</p>
+              <div class="field">
+                <label for="cnt-nome">Seu nome completo</label>
+                <input id="cnt-nome" name="nome" type="text" placeholder="Ex.: Rafael Martins" required>
+              </div>
+              <div class="field">
+                <label for="cnt-tel">WhatsApp</label>
+                <input id="cnt-tel" name="telefone" type="tel" placeholder="(00) 00000-0000" required>
+              </div>
+              <div class="field">
+                <label for="cnt-det">Observações extras (opcional)</label>
+                <textarea id="cnt-det" name="detalhes" placeholder="Ex.: Preferência por horários após as 17h..."></textarea>
+              </div>
+
+              <div class="form-error" data-form-error hidden></div>
+
+              <div class="step-actions">
+                <button type="button" class="btn btn-secondary" data-prev-step="2">← Voltar</button>
+                <div style="flex:1;min-width:210px">
+                  <button type="submit" class="btn btn-primary" style="width:100%">Enviar plano no WhatsApp</button>
+                  <p class="form-hint">Ao enviar, abrimos o WhatsApp com sua mensagem pronta — é só apertar enviar lá.</p>
+                </div>
+              </div>
             </div>
-            <div class="field">
-              <label for="modalidade">Formato preferido</label>
-              <select id="modalidade" name="modalidade">
-                <option value="Presencial (Jardim Paulista)">Presencial (Jardim Paulista)</option>
-                <option value="Online (chamada de vídeo)">Online (chamada de vídeo)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="mensagem">Conte um pouco sobre sua rotina (opcional)</label>
-              <textarea id="mensagem" name="mensagem" placeholder="Horários preferidos, treinos ou dúvidas iniciais."></textarea>
-            </div>
-            <button class="btn btn-primary" type="submit">Confirmar solicitação</button>
           </form>
 
-          <div id="form-confirmation" class="form-confirmation" role="status" aria-live="polite">
-            <h3>Solicitação registrada nesta demonstração</h3>
-            <p>Confira os dados informados abaixo. Para confirmar o horário rapidamente, envie também pelo WhatsApp:</p>
-            <div id="confirmation-summary" class="confirmation-summary"></div>
-            <div class="gbp-actions">
-              <a id="wa-confirm-btn" class="btn btn-wa" href="https://wa.me/5589994756236" target="_blank" rel="noopener">Enviar também pelo WhatsApp</a>
-              <button id="reset-form-btn" class="btn btn-secondary" type="button">Nova mensagem</button>
+          <div class="confirmation-card" data-form-confirmation aria-live="polite">
+            <h3>Resumo pronto para envio</h3>
+            <p>Se o WhatsApp não abriu automaticamente, clique no botão abaixo:</p>
+            <div class="confirmation-summary" data-confirmation-summary></div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px">
+              <a class="btn btn-wa" data-wa-confirm-btn href="https://wa.me/5589994756236" target="_blank" rel="noopener">Abrir no WhatsApp</a>
+              <button type="button" class="btn btn-secondary" data-reset-form-btn>Editar respostas</button>
             </div>
           </div>
         </div>
 
-        <div style="display:grid;gap:22px">
+        <div style="display:grid;gap:24px;">
           <div class="gbp-card">
             <div class="gbp-header">
               <div>
-                <h2 class="gbp-title">Camila Rocha · Nutrição Clínica e Esportiva</h2>
-                <p class="gbp-category">Nutricionista · CRN-3 00000 (ilustrativo)</p>
+                <h2 class="gbp-title">Camila Rocha · Nutrição</h2>
+                <p class="gbp-category">CRN-3 00000 · registro ilustrativo</p>
               </div>
-              <span class="gbp-verified">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 2.1 3.2-.3.9 3.1 2.7 1.7-1.1 3 1.1 3-2.7 1.7-.9 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-.9-3.1-2.7-1.7 1.1-3-1.1-3 2.7-1.7.9-3.1 3.2.3L12 2zm-1.1 13.2l5-5-1.4-1.4-3.6 3.6-1.7-1.7-1.4 1.4 3.1 3.1z"/></svg>
-                Ficha no Google e no Maps
-              </span>
+              <span class="gbp-verified">Perfil da Empresa no Google</span>
             </div>
-
             <div class="gbp-details">
               <div class="gbp-row">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>
-                <span><strong>Endereço:</strong> Rua Pamplona, 810 · Sala 15, Jardim Paulista, São Paulo - SP (endereço ilustrativo)</span>
+                <span><strong>Endereço:</strong> Rua Pamplona, 810 · Sala 15, Jardim Paulista, São Paulo - SP (ilustrativo)</span>
               </div>
               <div class="gbp-row">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-                <span><strong>Horário:</strong> Seg a Sex 08h–18h · Sáb 08h30–12h</span>
+                <span><strong>Horário:</strong> Seg a sex 08h–18h · Sáb 08h30–12h</span>
               </div>
             </div>
-
-            <div class="gbp-tags">
-              <span class="gbp-tag">Reeducação alimentar</span>
-              <span class="gbp-tag">Nutrição esportiva</span>
-              <span class="gbp-tag">Atendimento online</span>
-              <span class="gbp-tag">Saúde intestinal</span>
-            </div>
-
-            <div class="gbp-highlights">
-              <span>• Atendimento com hora marcada</span>
-              <span>• Teleconsulta disponível</span>
-              <span>• Retorno pelo WhatsApp</span>
-            </div>
-
             <div class="gbp-actions">
               <a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&query=-23.5614,-46.6559" target="_blank" rel="noopener">Ver no Google Maps</a>
-              <a class="btn btn-wa" href="https://wa.me/5589994756236?text=Ol%C3%A1%2C%20Camila!%20Gostaria%20de%20marcar%20uma%20consulta." target="_blank" rel="noopener">Falar no WhatsApp</a>
+              <a class="btn btn-wa" href="https://wa.me/5589994756236?text=Ol%C3%A1%2C%20Camila%20Rocha!" target="_blank" rel="noopener">WhatsApp direto</a>
             </div>
           </div>
 
-          <div class="hours-card">
-            <h3>Horários de atendimento</h3>
-            <table class="hours-table">
-              <tbody>
-                <tr><th>Segunda-feira</th><td>08h00 – 18h00</td></tr>
-                <tr><th>Terça-feira</th><td>08h00 – 18h00</td></tr>
-                <tr><th>Quarta-feira</th><td>08h00 – 18h00</td></tr>
-                <tr><th>Quinta-feira</th><td>08h00 – 18h00</td></tr>
-                <tr><th>Sexta-feira</th><td>08h00 – 18h00</td></tr>
-                <tr><th>Sábado</th><td>08h30 – 12h00</td></tr>
-                <tr><th>Domingo</th><td>Fechado</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-warm">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>Como chegar ao consultório</h2>
-            <p class="section-lead">Rua Pamplona, 810 · Sala 15, Jardim Paulista, São Paulo - SP (endereço ilustrativo).</p>
-          </div>
-          <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=-23.5614,-46.6559" target="_blank" rel="noopener">Abrir rota no Google Maps</a>
-        </div>
-
-        <div class="map-card">
-          <div class="map-frame">
-            <svg class="map-fallback" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <rect width="640" height="360" fill="#F2ECE4"/>
-              <path d="M0 70 H640 M0 180 H640 M0 285 H640 M120 0 V360 M320 0 V360 M510 0 V360" stroke="#E2D6C8" stroke-width="12"/>
-              <path d="M0 190 L640 130" stroke="#FFFFFF" stroke-width="22"/>
-              <path d="M295 0 L345 360" stroke="#FFFFFF" stroke-width="16"/>
-              <circle cx="318" cy="162" r="28" fill="rgba(142,42,107,0.18)"/>
-              <circle cx="318" cy="162" r="10" fill="#8E2A6B" stroke="#fff" stroke-width="3"/>
-              <text x="336" y="167" fill="#231920" font-family="DM Sans, sans-serif" font-size="14" font-weight="700">Camila Rocha · Consultório</text>
-            </svg>
-            <iframe title="Mapa de localização" src="https://maps.google.com/maps?q=-23.5614,-46.6559&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-          </div>
-          <div class="map-footer">
-            <span>Coordenadas de referência: -23.5614, -46.6559</span>
-            <a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&query=-23.5614,-46.6559" target="_blank" rel="noopener">Ver no Google Maps</a>
+          <div class="map-card">
+            <div class="map-frame">
+              <svg class="map-fallback" viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="600" height="340" fill="#F1EBE2"/>
+                <path d="M0 78 H600 M0 172 H600 M0 264 H600 M120 0 V340 M295 0 V340 M470 0 V340" stroke="#DDD2C5" stroke-width="11"/>
+                <path d="M0 190 L600 128" stroke="#FFFFFF" stroke-width="20"/>
+                <path d="M265 0 L325 340" stroke="#FFFFFF" stroke-width="14"/>
+                <circle cx="295" cy="154" r="28" fill="rgba(142,42,107,0.16)"/>
+                <path d="M295 120 c-12 0-22 10-22 22 0 16 22 36 22 36s22-20 22-36c0-12-10-22-22-22z" fill="#8E2A6B" stroke="#FFFFFF" stroke-width="3"/>
+                <circle cx="295" cy="142" r="6" fill="#FFFFFF"/>
+                <rect x="155" y="184" width="280" height="32" rx="16" fill="#231920"/>
+                <text x="295" y="204" text-anchor="middle" fill="#FFFFFF" font-family="DM Sans, sans-serif" font-size="12" font-weight="600">Mapa interativo · Rua Pamplona, 810 (ilustrativo)</text>
+              </svg>
+              <iframe title="Mapa de localização" src="https://maps.google.com/maps?q=-23.5614,-46.6559&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <div class="map-footer">
+              <span>Rua Pamplona, 810 · Jardim Paulista (ilustrativo)</span>
+              <a class="btn btn-secondary" href="https://www.google.com/maps/dir/?api=1&destination=-23.5614,-46.6559" target="_blank" rel="noopener">Abrir rota</a>
+            </div>
           </div>
         </div>
       </div>
@@ -230,13 +243,13 @@
           <p style="margin-top:8px">Rua Pamplona, 810 · Sala 15, Jardim Paulista, São Paulo - SP (endereço ilustrativo)</p>
         </div>
         <div>
-          <h3>Navegação</h3>
+          <h3>Edição Editorial</h3>
           <ul class="footer-links">
-            <li><a href="index.html">Início</a></li>
+            <li><a href="index.html">Início (Capa)</a></li>
             <li><a href="sobre.html">Sobre a Camila</a></li>
-            <li><a href="servicos.html">Acompanhamentos</a></li>
-            <li><a href="blog.html">Dicas de nutrição</a></li>
-            <li><a href="contato.html">Contato e horários</a></li>
+            <li><a href="servicos.html">Trilhas alimentares</a></li>
+            <li><a href="blog.html">Caderno de 6 receitas</a></li>
+            <li><a href="contato.html">Montar meu plano</a></li>
           </ul>
         </div>
         <div>
@@ -245,18 +258,18 @@
             <li>Segunda a sexta: 08h às 18h</li>
             <li>Sábado: 08h30 às 12h</li>
             <li><a href="https://wa.me/5589994756236?text=Ol%C3%A1%2C%20Camila!" target="_blank" rel="noopener">WhatsApp: (89) 99475-6236</a></li>
-            <li><a href="https://www.google.com/maps/search/?api=1&query=-23.5614,-46.6559" target="_blank" rel="noopener">Ver no Google Maps</a></li>
+            <li><a href="https://www.google.com/maps/search/?api=1&query=-23.5614,-46.6559" target="_blank" rel="noopener">Perfil da Empresa no Google</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
         <span>Modelo demonstrativo · Plano Profissional · Ally Digital Partners</span>
-        <span>Profissional, endereço e registros meramente ilustrativos</span>
+        <span>Profissional, fotos de banco e registros meramente ilustrativos</span>
       </div>
     </div>
   </footer>
 
-  <a class="wa" href="https://wa.me/5589994756236?text=Ol%C3%A1%2C%20Camila!%20Gostaria%20de%20marcar%20uma%20consulta." target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp">
+  <a class="wa" href="https://wa.me/5589994756236?text=Ol%C3%A1%2C%20Camila%20Rocha!%20Quero%20agendar%20minha%20consulta." target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.7 14.2c-.2.7-1.4 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.2 1.1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .5-.1.7.5.2.6.9 2.1 1 2.3.1.2.1.4 0 .6-.1.2-.2.4-.3.6l-.5.5c-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.8 1.8.3.2.5.1.7-.1.2-.2.8-1 1-1.3.2-.3.4-.3.7-.2.3.1 1.9.9 2.2 1.1.3.2.6.2.7.4.1.2.1 1-.1 1.6z"/></svg>
     <span>WhatsApp</span>
   </a>

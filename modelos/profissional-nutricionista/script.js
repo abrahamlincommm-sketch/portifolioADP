@@ -1,5 +1,7 @@
-/* Camila Rocha · Nutrição Clínica e Esportiva — Interações & GA4 */
+/* Camila Rocha · Nutrição Clínica e Esportiva — Receitas, Formulário Guiado 3 Etapas & GA4 */
 (function () {
+  'use strict';
+
   var WA_NUMBER = '5589994756236';
 
   function trackLead(method, detail) {
@@ -48,48 +50,129 @@
     });
   }
 
-  // Track WhatsApp clicks
+  // Track direct WhatsApp links
   document.querySelectorAll('a[href*="wa.me"]').forEach(function (link) {
     link.addEventListener('click', function () {
       trackLead('whatsapp_click', link.textContent.trim());
     });
   });
 
-  // Contact form handling with instant confirmation card + WhatsApp shortcut
-  var contactForm = document.getElementById('contact-form');
-  var confirmation = document.getElementById('form-confirmation');
-  var summaryBox = document.getElementById('confirmation-summary');
-  var waConfirmBtn = document.getElementById('wa-confirm-btn');
-  var resetBtn = document.getElementById('reset-form-btn');
+  // Recipe Category Filters
+  var filterTabs = document.querySelectorAll('[data-recipe-filter]');
+  var recipeCards = document.querySelectorAll('[data-recipe-category]');
 
-  if (contactForm && confirmation) {
-    contactForm.addEventListener('submit', function (e) {
+  if (filterTabs.length && recipeCards.length) {
+    filterTabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var filter = tab.getAttribute('data-recipe-filter');
+        filterTabs.forEach(function (btn) {
+          var isActive = btn === tab;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        });
+        recipeCards.forEach(function (card) {
+          var cat = card.getAttribute('data-recipe-category');
+          var show = filter === 'all' || cat === filter;
+          card.classList.toggle('is-hidden', !show);
+        });
+      });
+    });
+  }
+
+  // 3-Step Guided Plan Builder ("Montar meu plano")
+  document.querySelectorAll('[data-guided-wrapper]').forEach(function (wrapper) {
+    var form = wrapper.querySelector('[data-guided-form]');
+    var steps = wrapper.querySelectorAll('.guided-step');
+    var pills = wrapper.querySelectorAll('.step-pill');
+    var errorBox = wrapper.querySelector('[data-form-error]');
+    var confirmation = wrapper.querySelector('[data-form-confirmation]');
+    var summaryBox = wrapper.querySelector('[data-confirmation-summary]');
+    var waConfirmBtn = wrapper.querySelector('[data-wa-confirm-btn]');
+    var resetBtn = wrapper.querySelector('[data-reset-form-btn]');
+
+    if (!form || !steps.length) return;
+
+    var currentStep = 1;
+
+    function showStep(stepNumber) {
+      currentStep = stepNumber;
+      steps.forEach(function (el) {
+        var n = Number(el.getAttribute('data-step'));
+        el.classList.toggle('active', n === stepNumber);
+      });
+      pills.forEach(function (pill) {
+        var n = Number(pill.getAttribute('data-step-pill'));
+        pill.classList.toggle('active', n === stepNumber);
+        pill.classList.toggle('done', n < stepNumber);
+      });
+      if (errorBox) {
+        errorBox.hidden = true;
+        errorBox.textContent = '';
+      }
+    }
+
+    wrapper.querySelectorAll('[data-next-step]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var next = Number(btn.getAttribute('data-next-step'));
+        showStep(next);
+      });
+    });
+
+    wrapper.querySelectorAll('[data-prev-step]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var prev = Number(btn.getAttribute('data-prev-step'));
+        showStep(prev);
+      });
+    });
+
+    form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var data = new FormData(contactForm);
+      var data = new FormData(form);
+      var objetivo = (data.get('objetivo') || 'Mudar hábitos sem dieta restritiva').toString().trim();
+      var rotina = (data.get('rotina') || 'Pouco tempo para cozinhar').toString().trim();
+      var preferencia = (data.get('preferencia') || 'Comida do dia a dia').toString().trim();
+      var modalidade = (data.get('modalidade') || 'Presencial em São Paulo').toString().trim();
       var nome = (data.get('nome') || '').toString().trim();
       var telefone = (data.get('telefone') || '').toString().trim();
-      var objetivo = (data.get('objetivo') || '').toString().trim();
-      var modalidade = (data.get('modalidade') || '').toString().trim();
-      var mensagem = (data.get('mensagem') || '').toString().trim();
+      var detalhes = (data.get('detalhes') || '').toString().trim();
 
-      var parts = ['Olá, Camila! Gostaria de marcar uma consulta de nutrição.'];
-      if (nome) parts.push('Nome: ' + nome);
-      if (telefone) parts.push('Telefone: ' + telefone);
-      if (objetivo) parts.push('Objetivo: ' + objetivo);
-      if (modalidade) parts.push('Modalidade: ' + modalidade);
-      if (mensagem) parts.push('Rotina / observações: ' + mensagem);
+      if (!nome || !telefone) {
+        if (errorBox) {
+          errorBox.textContent = 'Preencha seu nome e WhatsApp na etapa 3 para montar seu plano.';
+          errorBox.hidden = false;
+        }
+        return;
+      }
 
-      var waUrl = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(parts.join('\n'));
+      if (errorBox) {
+        errorBox.hidden = true;
+        errorBox.textContent = '';
+      }
+
+      var lines = [
+        'Olá, Camila Rocha! Montei meu perfil para agendar uma consulta:',
+        'Nome: ' + nome,
+        'WhatsApp: ' + telefone,
+        'Etapa 1 · Objetivo principal: ' + objetivo,
+        'Etapa 2 · Rotina alimentar: ' + rotina,
+        'Preferência / estilo: ' + preferencia,
+        'Modalidade: ' + modalidade
+      ];
+      if (detalhes) lines.push('Observações: ' + detalhes);
+
+      var u = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
 
       if (summaryBox) {
         summaryBox.textContent = '';
         var rows = [
-          ['Nome', nome || 'Não informado'],
-          ['Telefone / WhatsApp', telefone || 'Não informado'],
-          ['Acompanhamento', objetivo || 'Consulta inicial'],
-          ['Modalidade', modalidade || 'A definir']
+          ['Nome', nome],
+          ['WhatsApp', telefone],
+          ['Objetivo principal', objetivo],
+          ['Rotina', rotina],
+          ['Preferência', preferencia],
+          ['Atendimento', modalidade]
         ];
-        if (mensagem) rows.push(['Mensagem', mensagem]);
+        if (detalhes) rows.push(['Observações', detalhes]);
         rows.forEach(function (row) {
           var p = document.createElement('p');
           var strong = document.createElement('strong');
@@ -101,20 +184,24 @@
       }
 
       if (waConfirmBtn) {
-        waConfirmBtn.setAttribute('href', waUrl);
+        waConfirmBtn.setAttribute('href', u);
       }
 
-      contactForm.style.display = 'none';
-      confirmation.classList.add('visible');
-      trackLead('contact_form', objetivo || 'Consulta nutricional');
+      form.style.display = 'none';
+      if (confirmation) confirmation.classList.add('visible');
+      trackLead('guided_plan_form', objetivo);
+      window.open(u, '_blank', 'noopener') || (location.href = u);
     });
-  }
 
-  if (resetBtn && contactForm && confirmation) {
-    resetBtn.addEventListener('click', function () {
-      contactForm.reset();
-      confirmation.classList.remove('visible');
-      contactForm.style.display = '';
-    });
-  }
+    if (resetBtn && confirmation) {
+      resetBtn.addEventListener('click', function () {
+        form.reset();
+        confirmation.classList.remove('visible');
+        form.style.display = '';
+        showStep(1);
+      });
+    }
+
+    showStep(currentStep);
+  });
 })();

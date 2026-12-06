@@ -3,25 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Clínica Amigo Pet · Medicina Veterinária & Cat-Friendly | Modelo de demonstração</title>
-  <meta name="description" content="Clínica Amigo Pet: clínica veterinária com salas separadas para cães e gatos, cirurgia, dermatologia e banho comportamental.">
+  <title>Clínica Amigo Pet · Medicina Veterinária &amp; Plantão 24h | Modelo de demonstração</title>
+  <meta name="description" content="Clínica Amigo Pet: plantão veterinário 24h, atendimento por espécie (Cães, Ala Cat-Friendly e Outros Pets), equipe dedicada e agendamento online.">
   <meta property="og:title" content="Clínica Amigo Pet · Medicina Veterinária e Bem-Estar">
-  <meta property="og:description" content="Atendimento veterinário acolhedor para cães e gatos com salas separadas e agendamento online.">
+  <meta property="og:description" content="Atendimento veterinário afetivo com plantão 24h, ala exclusiva para gatos e agendamento online para o seu pet.">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-DEMO000000', { send_page_view: true, page_title: document.title });
+  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "VeterinaryCare",
     "name": "Clínica Amigo Pet",
-    "description": "Clínica veterinária com atendimento cat-friendly, cirurgia, dermatologia e banho e tosa comportamental (dados ilustrativos).",
-    "telephone": "+55 89 99475-6236",
+    "description": "Clínica veterinária com plantão 24h, atendimento por espécie com ala cat-friendly, cirurgia, dermatologia e agendamento online (dados ilustrativos).",
+    "telephone": "+55-89-99475-6236",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Rua das Acácias, 320 (endereço ilustrativo)",
+      "streetAddress": "Rua das Acácias, 320 · Bela Vista (endereço ilustrativo)",
       "addressLocality": "São Paulo",
       "addressRegion": "SP",
       "postalCode": "01310-100",
@@ -35,346 +42,653 @@
     "openingHoursSpecification": [
       {
         "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        "opens": "08:00",
-        "closes": "19:00"
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": "Saturday",
-        "opens": "08:00",
-        "closes": "14:00"
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": "00:00",
+        "closes": "23:59"
       }
     ]
   }
   </script>
 </head>
 <body>
-  <div class="demo"><a href="../../index.html">← Voltar para a Ally Digital Partners</a> · Modelo de demonstração (profissional e dados fictícios)</div>
+  <div class="demo"><a href="../../index.html">← Voltar para a Ally Digital Partners</a> · Modelo de demonstração — profissional, fotos e dados ilustrativos</div>
 
-  <div class="top-strip">
-    <div class="container top-strip-inner">
-      <span>Seg a Sex: 8h às 19h · Sáb: 8h às 14h</span>
-      <span>Rua das Acácias, 320 · Bela Vista, São Paulo - SP (endereço ilustrativo)</span>
+  <!-- Faixa de Emergência 24h SEMPRE VISÍVEL + Header Sticky -->
+  <div class="sticky-shell">
+    <div class="emergency-bar" role="region" aria-label="Plantão Veterinário 24 horas">
+      <div class="container emergency-inner">
+        <div class="emergency-copy">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span><strong>Plantão Veterinário 24h</strong> · Urgências e internação com equipe presencial</span>
+        </div>
+        <a class="emergency-btn" href="https://wa.me/5589994756236?text=EMERG%C3%8ANCIA%2024h%20-%20Cl%C3%ADnica%20Amigo%20Pet!%20Preciso%20de%20orienta%C3%A7%C3%A3o%20para%20atendimento%20imediato%20do%20meu%20pet." target="_blank" rel="noopener">
+          Chamar Plantão no WhatsApp
+        </a>
+      </div>
     </div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#inicio" aria-label="Clínica Amigo Pet - Ir para o início">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="7.5" cy="8.5" r="2"/><circle cx="16.5" cy="8.5" r="2"/><circle cx="5.5" cy="13" r="1.7"/><circle cx="18.5" cy="13" r="1.7"/><path d="M12 12c-2.6 0-4.8 2.1-4.8 4.4 0 1.4 1.1 2.4 2.5 2.4.9 0 1.6-.4 2.3-.4s1.4.4 2.3.4c1.4 0 2.5-1 2.5-2.4C16.8 14.1 14.6 12 12 12Z"/></svg>
+          </span>
+          <span class="brand-text">
+            <strong>Clínica Amigo Pet</strong>
+            <small>Hospital &amp; Ala Cat-Friendly</small>
+          </span>
+        </a>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menu de navegação">
+          <span class="menu-icon" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+
+        <nav id="nav-menu" class="site-nav" aria-label="Navegação principal">
+          <a href="#especies">Serviços por Espécie</a>
+          <a href="#depoimentos">Depoimentos</a>
+          <a href="#agendamento">Equipe &amp; Agenda</a>
+          <a href="#guia-pet">Guia Pet</a>
+          <a href="#duvidas">Dúvidas</a>
+          <a href="#localizacao">Localização</a>
+          <a class="nav-cta" href="#agendamento">Agendar para o pet</a>
+        </nav>
+      </div>
+    </header>
   </div>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="index.html">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="7.5" cy="8.5" r="2"/><circle cx="16.5" cy="8.5" r="2"/><circle cx="5.5" cy="13" r="1.7"/><circle cx="18.5" cy="13" r="1.7"/><path d="M12 12c-2.6 0-4.8 2.1-4.8 4.4 0 1.4 1.1 2.4 2.5 2.4.9 0 1.6-.4 2.3-.4s1.4.4 2.3.4c1.4 0 2.5-1 2.5-2.4C16.8 14.1 14.6 12 12 12Z"/></svg>
-        </span>
-        <span class="brand-name">Clínica Amigo Pet</span>
-      </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-        <span>Menu</span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-      <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
-        <a href="index.html" aria-current="page">Início</a>
-        <a href="sobre.html">A Clínica</a>
-        <a href="servicos.html">Serviços</a>
-        <a href="equipe.html">Equipe</a>
-        <a href="blog.html">Guia Pet</a>
-        <a class="nav-cta" href="agendamento.html">Agendar para o pet</a>
-      </nav>
-    </div>
-  </header>
-
   <main>
-    <section class="hero">
+    <!-- 1. Hero Afetivo -->
+    <section id="inicio" class="hero">
       <div class="container hero-grid">
-        <div>
-          <span class="eyebrow">Atendimento acolhedor e sem pressa</span>
-          <h1>Cuidado veterinário que respeita o ritmo do seu <mark>melhor amigo</mark>.</h1>
-          <p class="hero-lead">Recepções separadas para cães e gatos, consultas com manejo de baixo estresse, cirurgia, dermatologia e banho comportamental no mesmo lugar.</p>
+        <div class="hero-content">
+          <span class="eyebrow">Cuidado veterinário sem pressa · Plantão 24h</span>
+          <h1>Medicina veterinária com <mark>colo, escuta</mark> e respeito ao ritmo do seu pet.</h1>
+          <p class="hero-lead">Recepções separadas para cães e gatos, manejo de baixo estresse em todas as consultas e equipe presencial 24 horas para quando você mais precisa.</p>
           <div class="hero-actions">
-            <a class="btn" href="agendamento.html">Agendar para o pet</a>
-            <a class="btn btn-outline" href="equipe.html">Conhecer nossa equipe</a>
+            <a class="btn btn-primary" href="#agendamento">Agendar consulta do pet</a>
+            <a class="btn btn-coral" href="#especies">Ver cuidados por espécie</a>
+          </div>
+          <div class="hero-badges">
+            <div class="hero-pill">
+              <strong>Ala Cat-Friendly</strong>
+              <span>Espera e consultório sem cães</span>
+            </div>
+            <div class="hero-pill">
+              <strong>Plantão 24 horas</strong>
+              <span>Urgência e internação assistida</span>
+            </div>
+            <div class="hero-pill">
+              <strong>Consultas agendadas</strong>
+              <span>Seg a Sáb, 8h às 19h (plantão 24h)</span>
+            </div>
           </div>
         </div>
-        <aside class="hero-card" aria-label="Resumo da clínica">
-          <h2>Estrutura Amigo Pet</h2>
-          <div class="hero-card-row">
-            <span>Segunda a Sexta</span>
-            <strong>08h00 às 19h00</strong>
-          </div>
-          <div class="hero-card-row">
-            <span>Sábado</span>
-            <strong>08h00 às 14h00</strong>
-          </div>
-          <div class="hero-card-row">
-            <span>Ala Felina</span>
-            <strong>Espera e consultório exclusivos</strong>
-          </div>
-          <div class="hero-card-row">
-            <span>Centro Cirúrgico</span>
-            <strong>Anestesia inalatória monitorada</strong>
-          </div>
-          <div class="hero-card-row">
-            <span>Estética</span>
-            <strong>Banho & tosa com hora marcada</strong>
-          </div>
-        </aside>
-      </div>
-    </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>Principais cuidados para cães e gatos</h2>
-            <p>Da medicina preventiva aos cuidados de pele e estética com manejo gentil.</p>
-          </div>
-          <a class="btn btn-outline" href="servicos.html">Ver todos os 6 serviços</a>
-        </div>
-        <div class="grid grid-4">
-          <article class="card">
-            <span class="card-num">01</span>
-            <h3>Clínica Geral & Felinos</h3>
-            <p>Check-up anual, vacinas, avaliação de comportamento e sala exclusiva para gatos livre de odores de cães.</p>
-            <div class="card-meta">Dra. Lívia Andrade · <a href="agendamento.html?prof=livia">Agendar</a></div>
-          </article>
-          <article class="card">
-            <span class="card-num">02</span>
-            <h3>Cirurgia & Ortopedia</h3>
-            <p>Castrações, cirurgias de tecidos moles e avaliação ortopédica com exames pré-operatórios completos.</p>
-            <div class="card-meta">Dr. Caio Martins · <a href="agendamento.html?prof=caio">Agendar</a></div>
-          </article>
-          <article class="card">
-            <span class="card-num">03</span>
-            <h3>Dermatologia Veterinária</h3>
-            <p>Investigação de coceiras recorrentes, otites, alergias alimentares e ambientais com citologia na hora.</p>
-            <div class="card-meta">Dra. Bianca Lopes · <a href="agendamento.html?prof=bianca">Agendar</a></div>
-          </article>
-          <article class="card">
-            <span class="card-num">04</span>
-            <h3>Banho & Tosa Comportamental</h3>
-            <p>Sessões individuais sem gaiolas de espera, secagem silenciosa e adaptação gradual para pets sensíveis.</p>
-            <div class="card-meta">Lucas Mendes · <a href="agendamento.html?prof=lucas">Agendar</a></div>
-          </article>
+        <div class="hero-visual">
+          <div class="organic-backdrop" aria-hidden="true"></div>
+          <figure class="hero-photo-card">
+            <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=1200&q=80" alt="Cães felizes correndo ao ar livre em ambiente acolhedor (fotografia ilustrativa)" width="1200" height="800" fetchpriority="high">
+            <figcaption>Bem-estar em primeiro lugar · Foto ilustrativa</figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <section class="section section-alt">
+    <!-- 2. Serviços Organizados por Espécie (Abas Interativas) -->
+    <section id="especies" class="section">
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>Quem cuida do seu pet</h2>
-            <p>Escolha o profissional ou serviço desejado e acesse a agenda com os dias de atendimento já filtrados.</p>
+            <span class="eyebrow">Atendimento por Espécie</span>
+            <h2>Cada pet tem um ambiente pensado para se sentir seguro</h2>
+            <p class="section-desc">Alterne entre as abas abaixo para conhecer os protocolos específicos para cães, gatos na Ala Cat-Friendly e pequenos mamíferos ou aves.</p>
           </div>
-          <a class="btn btn-outline" href="equipe.html">Ver perfis completos</a>
         </div>
-        <div class="grid grid-2">
-          <article class="card">
-            <div class="doc-head">
-              <div class="avatar-badge" aria-hidden="true">LA</div>
-              <div>
-                <h3>Dra. Lívia Andrade</h3>
-                <div class="doc-role">Clínica Geral e Felinos</div>
-                <div class="doc-crm">CRMV-SP 00.000 · ilustrativo</div>
+
+        <div class="species-tabs" role="tablist" aria-label="Serviços por espécie">
+          <button class="species-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-caes" id="tab-caes" data-species="Cão">
+            Cães
+          </button>
+          <button class="species-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-gatos" id="tab-gatos" data-species="Gato">
+            Gatos · Ala Cat-Friendly
+          </button>
+          <button class="species-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-outros" id="tab-outros" data-species="Outro pet (exótico / silvestre)">
+            Outros Pets
+          </button>
+        </div>
+
+        <div class="species-panels">
+          <!-- Cães -->
+          <div id="panel-caes" class="species-panel is-active" role="tabpanel" aria-labelledby="tab-caes">
+            <div class="species-card">
+              <div class="species-media">
+                <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=800&q=80" alt="Cão tranquilo aguardando atendimento veterinário (foto ilustrativa)" width="800" height="600" loading="lazy">
+                <span class="species-chip">Manejo gentil e reforço positivo</span>
+              </div>
+              <div class="species-info">
+                <h3>Protocolo Clínico para Cães</h3>
+                <p>Consultas sem pressa com petiscos adequados, tapetes antiderrapantes na mesa de exame e acompanhamento preventivo de filhotes a cães idosos.</p>
+                <div class="protocol-grid">
+                  <div class="protocol-item">
+                    <strong>Check-up &amp; Vacinação</strong>
+                    <span>Protocolo individualizado conforme estilo de vida, passeios e idade.</span>
+                  </div>
+                  <div class="protocol-item">
+                    <strong>Dermatologia &amp; Alergias</strong>
+                    <span>Investigação de coceiras, otites recorrentes e dermatites sazonais.</span>
+                  </div>
+                  <div class="protocol-item">
+                    <strong>Cirurgia &amp; Odontologia</strong>
+                    <span>Anestesia inalatória monitorada e profilaxia dentária com segurança.</span>
+                  </div>
+                  <div class="protocol-item">
+                    <strong>Banho Comportamental</strong>
+                    <span>Horário individual, sem gaiolas apertadas e com toalhas aquecidas.</span>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-primary species-book-btn" data-species="Cão">Agendar atendimento para cão</button>
               </div>
             </div>
-            <p>Medicina preventiva, manejo cat-friendly e acompanhamento geriátrico para cães e gatos.</p>
-            <div class="schedule-pill">Atende: Seg a Sex · 08h às 18h</div>
-            <div><a class="btn" href="agendamento.html?prof=livia">Agendar com Dra. Lívia</a></div>
-          </article>
+          </div>
 
-          <article class="card">
-            <div class="doc-head">
-              <div class="avatar-badge coral" aria-hidden="true">CM</div>
-              <div>
-                <h3>Dr. Caio Martins</h3>
-                <div class="doc-role">Cirurgia e Ortopedia</div>
-                <div class="doc-crm">CRMV-SP 00.000 · ilustrativo</div>
+          <!-- Gatos -->
+          <div id="panel-gatos" class="species-panel" role="tabpanel" aria-labelledby="tab-gatos" hidden>
+            <div class="species-card">
+              <div class="species-media">
+                <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=800&q=80" alt="Gato atento em ambiente calmo na Ala Cat-Friendly (foto ilustrativa)" width="800" height="600" loading="lazy">
+                <span class="species-chip chip-teal">Ala 100% separada de cães</span>
+              </div>
+              <div class="species-info">
+                <h3>Ala Cat-Friendly Exclusiva para Felinos</h3>
+                <p>Entrada independente, recepção silenciosa com prateleiras elevadas para caixas de transporte e difusores de feromônio felino para reduzir o estresse.</p>
+                <div class="protocol-grid">
+                  <div class="protocol-item">
+                    <strong>Consultório Silencioso</strong>
+                    <span>Zero contato visual ou olfativo com cães, luz suave e exame na caixa se preferir.</span>
+                  </div>
+                  <div class="protocol-item">
+                    <strong>Medicina Felina Preventiva</strong>
+                    <span>Testagem FIV/FeLV, controle renal precoce e manejo de dor crônica em gatos seniores.</span>
+                  </div>
+                  <div class="protocol-item">
+                    <strong>Internação Felina Isolada</strong>
+                    <span>Baias amplas com esconderijo seguro e controle acústico rigoroso.</span>
+                  </div>
+                  <div class="protocol-item">
+                    <strong>Orientação Ambiental</strong>
+                    <span>Adaptação de caixas de areia, fontes de água e enriquecimento em apartamento.</span>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-primary species-book-btn" data-species="Gato">Agendar na Ala Cat-Friendly</button>
               </div>
             </div>
-            <p>Cirurgias eletivas, ortopedia clínica e recuperação pós-operatória acompanhada de perto.</p>
-            <div class="schedule-pill">Atende: Seg, Qua e Sex (08h–17h) · Sáb (08h–12h)</div>
-            <div><a class="btn" href="agendamento.html?prof=caio">Agendar com Dr. Caio</a></div>
-          </article>
+          </div>
 
-          <article class="card">
-            <div class="doc-head">
-              <div class="avatar-badge" aria-hidden="true">BL</div>
-              <div>
-                <h3>Dra. Bianca Lopes</h3>
-                <div class="doc-role">Dermatologia Veterinária</div>
-                <div class="doc-crm">CRMV-SP 00.000 · ilustrativo</div>
+          <!-- Outros Pets -->
+          <div id="panel-outros" class="species-panel" role="tabpanel" aria-labelledby="tab-outros" hidden>
+            <div class="species-card">
+              <div class="species-media">
+                <img src="https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=800&q=80" alt="Coelho em cuidado veterinário especializado (foto ilustrativa)" width="800" height="600" loading="lazy">
+                <span class="species-chip chip-amber">Coelhos, roedores e aves</span>
+              </div>
+              <div class="species-info">
+                <h3>Clínica para Coelhos, Roedores e Aves</h3>
+                <p>Atendimento programado em sala reservada para pequenos mamíferos e aves domésticas, com orientação nutricional e controle ambiental específico.</p>
+                <div class="protocol-grid">
+                  <div class="protocol-item">
+                    <strong>Avaliação Odontológica</strong>
+                    <span>Acompanhamento do desgaste dentário em coelhos, porquinhos-da-índia e chinchilas.</span>
+                  </div>
+                  <div class="protocol-item">
+                    <strong>Nutrição &amp; Manejo</strong>
+                    <span>Ajuste de feno, folhosos, substrato e temperatura do recinto doméstico.</span>
+                  </div>
+                  <div class="protocol-item">
+                    <strong>Exames em Pequenos Volumes</strong>
+                    <span>Coleta delicada com materiais específicos para animais de baixo peso.</span>
+                  </div>
+                  <div class="protocol-item">
+                    <strong>Suporte de Urgência</strong>
+                    <span>Estabilização rápida para estase gastrointestinal e quadros respiratórios.</span>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-primary species-book-btn" data-species="Outro pet (exótico / silvestre)">Agendar para outros pets</button>
               </div>
             </div>
-            <p>Diagnóstico de dermatites alérgicas, otites crônicas e protocolos tópicos personalizados.</p>
-            <div class="schedule-pill">Atende: Ter e Qui (08h–17h) · Sáb (08h–12h)</div>
-            <div><a class="btn" href="agendamento.html?prof=bianca">Agendar com Dra. Bianca</a></div>
-          </article>
-
-          <article class="card">
-            <div class="doc-head">
-              <div class="avatar-badge coral" aria-hidden="true">LM</div>
-              <div>
-                <h3>Lucas Mendes</h3>
-                <div class="doc-role">Estética e Banho & Tosa Comportamental</div>
-                <div class="doc-crm">Manejo Comportamental · registro ilustrativo</div>
-              </div>
-            </div>
-            <p>Banhos terapêuticos, tosa higiênica e adaptação respeitosa para filhotes e animais medrosos.</p>
-            <div class="schedule-pill">Atende: Ter a Sex (08h30–17h) · Sáb (08h30–12h)</div>
-            <div><a class="btn" href="agendamento.html?prof=lucas">Agendar com Lucas Mendes</a></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>Diferenciais da nossa estrutura</h2>
-            <p>Cada detalhe do espaço físico foi planejado para diminuir o estresse da visita veterinária.</p>
-          </div>
-          <a class="btn btn-outline" href="sobre.html">Conhecer toda a clínica</a>
-        </div>
-        <div class="grid grid-3">
-          <div class="card">
-            <h3>Espera separada para gatos</h3>
-            <p>Entrada tranquila, prateleiras elevadas para caixas de transporte e difusores ambientais próprios para felinos.</p>
-          </div>
-          <div class="card">
-            <h3>Exames rápidos na consulta</h3>
-            <p>Aferição de pressão, glicemia, otoscopia e coleta sanguínea sem deslocar o animal para múltiplos pontos.</p>
-          </div>
-          <div class="card">
-            <h3>Estética sem gaiolas</h3>
-            <p>Banho e tosa realizados por horário reservado, com secadores de baixo ruído e pausa respeitada entre etapas.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section section-alt">
+    <!-- 3. Depoimentos de Tutores com Foto dos Pets -->
+    <section id="depoimentos" class="section section-amber">
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>Guia Pet Amigo Pet</h2>
-            <p>Artigos práticos sobre comportamento, vacinação, pele e cuidados com pets idosos.</p>
+            <span class="eyebrow">Quem já passou por aqui</span>
+            <h2>Histórias de cuidado com calma e carinho</h2>
+            <p class="section-desc">Relatos fictícios de demonstração para ilustrar a experiência de tutores e seus companheiros na clínica.</p>
           </div>
-          <a class="btn btn-outline" href="blog.html">Ler todos os 4 guias</a>
+          <span class="demo-tag">Relatos fictícios de demonstração</span>
         </div>
-        <div class="grid grid-2">
-          <article class="card">
-            <span class="article-tag">Felinos</span>
-            <h3>Como acostumar o gato à caixa de transporte antes da consulta</h3>
-            <p>Passos simples nos dias que antecedem a visita para transformar a caixa em um abrigo familiar.</p>
-            <div class="card-meta"><a href="blog.html#guia-caixa">Ler guia completo →</a></div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card">
+            <div class="pet-avatar-row">
+              <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=800&q=80" alt="Retrato do cão Bento (foto ilustrativa)" width="800" height="800" loading="lazy">
+              <div>
+                <strong>Bento · Bulldog Francês</strong>
+                <span>Tutora: Carla Mendes</span>
+              </div>
+            </div>
+            <blockquote>“O Bento sempre tremia ao entrar em clínicas. Aqui a equipe esperou o tempo dele no chão, com petiscos, e resolvemos a alergia de pele sem trauma nenhum.”</blockquote>
+            <span class="relato-note">Relato fictício de demonstração</span>
           </article>
-          <article class="card">
-            <span class="article-tag">Dermatologia</span>
-            <h3>Lambedura constante de patas: quando investigar alergia</h3>
-            <p>Sinais precoces de dermatite atópica ou alimentar e por que evitar pomadas por conta própria.</p>
-            <div class="card-meta"><a href="blog.html#guia-alergia">Ler guia completo →</a></div>
+
+          <article class="testimonial-card">
+            <div class="pet-avatar-row">
+              <img src="https://images.unsplash.com/photo-1574158622682-e40e69881006?auto=format&fit=crop&w=800&q=80" alt="Retrato da gata Amora (foto ilustrativa)" width="800" height="800" loading="lazy">
+              <div>
+                <strong>Amora · SRD Felina</strong>
+                <span>Tutor: Henrique Dias</span>
+              </div>
+            </div>
+            <blockquote>“A sala exclusiva para gatos fez toda a diferença. A Amora saiu da caixa de transporte tranquila pela primeira vez e fez o check-up renal com zero estresse.”</blockquote>
+            <span class="relato-note">Relato fictício de demonstração</span>
+          </article>
+
+          <article class="testimonial-card">
+            <div class="pet-avatar-row">
+              <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=800&q=80" alt="Retrato do cão Thor (foto ilustrativa)" width="800" height="800" loading="lazy">
+              <div>
+                <strong>Thor · Beagle</strong>
+                <span>Tutora: Patrícia Alves</span>
+              </div>
+            </div>
+            <blockquote>“Precisamos do plantão 24h de madrugada quando o Thor engoliu um brinquedo. O atendimento foi imediato e recebemos notícias por WhatsApp a cada etapa.”</blockquote>
+            <span class="relato-note">Relato fictício de demonstração</span>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section">
+    <!-- 4. Equipe & Agendamento Online do Pet -->
+    <section id="agendamento" class="section">
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>Ficha no Google e localização</h2>
-            <p>Consulte endereço, horários e rota para chegar com conforto e segurança com seu pet.</p>
+            <span class="eyebrow">Equipe &amp; Agendamento</span>
+            <h2>Conheça quem cuida do seu pet e reserve seu horário</h2>
+            <p class="section-desc">Consultas agendadas de segunda a sábado e plantão 24 horas para urgências.</p>
           </div>
         </div>
-        <div class="gbp-grid">
+
+        <div class="team-booking-layout">
+          <div class="team-column">
+            <div class="vet-care-banner">
+              <img src="https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&fit=crop&w=900&q=80" alt="Médica veterinária examinando cão com carinho (foto ilustrativa)" width="900" height="600" loading="lazy">
+              <div class="vet-care-badge">Equipe multidisciplinar · CRMV-SP ilustrativo</div>
+            </div>
+
+            <div class="team-grid">
+              <article class="vet-card">
+                <div class="vet-head">
+                  <strong>Dra. Lívia Andrade</strong>
+                  <span>CRMV-SP 00.112 (ilustrativo)</span>
+                </div>
+                <p class="vet-role">Clínica Geral &amp; Medicina Felina</p>
+                <p class="vet-desc">Responsável pela Ala Cat-Friendly, check-up preventivo e medicina interna.</p>
+              </article>
+
+              <article class="vet-card">
+                <div class="vet-head">
+                  <strong>Dr. Bruno Vasconcelos</strong>
+                  <span>CRMV-SP 00.245 (ilustrativo)</span>
+                </div>
+                <p class="vet-role">Cirurgia Geral &amp; Plantão 24h</p>
+                <p class="vet-desc">Cirurgias de tecidos moles, anestesia monitorada e atendimento de urgência.</p>
+              </article>
+
+              <article class="vet-card">
+                <div class="vet-head">
+                  <strong>Dra. Camila Duarte</strong>
+                  <span>CRMV-SP 00.389 (ilustrativo)</span>
+                </div>
+                <p class="vet-role">Dermatologia &amp; Outros Pets</p>
+                <p class="vet-desc">Alergias, otites crônicas e atendimento clínico de coelhos e pequenos mamíferos.</p>
+              </article>
+
+              <article class="vet-card">
+                <div class="vet-head">
+                  <strong>Rafael Siqueira</strong>
+                  <span>Estética Comportamental</span>
+                </div>
+                <p class="vet-role">Banho &amp; Tosa sem Gaiolas</p>
+                <p class="vet-desc">Banho terapêutico e higiênico com secagem silenciosa e pausas de conforto.</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="pet-booking-wrap">
+            <form id="pet-booking-form" class="pet-form" novalidate>
+              <h3>Agendamento Online do Pet</h3>
+              <p class="form-sub">Preencha os dados do seu companheiro para agilizar o atendimento pelo WhatsApp.</p>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="pet-especie">Espécie *</label>
+                  <select id="pet-especie" name="especie" required>
+                    <option value="Cão">Cão</option>
+                    <option value="Gato">Gato (Ala Cat-Friendly)</option>
+                    <option value="Outro pet (exótico / silvestre)">Outro pet (coelho, ave, roedor)</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="pet-servico">Serviço *</label>
+                  <select id="pet-servico" name="servico" required>
+                    <option value="Consulta Clínica / Check-up">Consulta Clínica / Check-up</option>
+                    <option value="Consulta Ala Cat-Friendly">Consulta Ala Cat-Friendly</option>
+                    <option value="Vacinação e Vermifugação">Vacinação e Vermifugação</option>
+                    <option value="Dermatologia / Alergias">Dermatologia / Alergias</option>
+                    <option value="Avaliação Cirúrgica / Odontologia">Avaliação Cirúrgica / Odontologia</option>
+                    <option value="Banho Comportamental">Banho Comportamental</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="pet-vet">Veterinário ou Profissional</label>
+                <select id="pet-vet" name="veterinario">
+                  <option value="Sem preferência (primeiro horário)">Sem preferência (primeiro horário)</option>
+                  <option value="Dra. Lívia Andrade (Clínica Geral & Felinos)">Dra. Lívia Andrade (Clínica Geral &amp; Felinos)</option>
+                  <option value="Dr. Bruno Vasconcelos (Cirurgia & Urgência)">Dr. Bruno Vasconcelos (Cirurgia &amp; Urgência)</option>
+                  <option value="Dra. Camila Duarte (Dermatologia & Outros Pets)">Dra. Camila Duarte (Dermatologia &amp; Outros Pets)</option>
+                  <option value="Rafael Siqueira (Banho Comportamental)">Rafael Siqueira (Banho Comportamental)</option>
+                </select>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="pet-data">Data preferida *</label>
+                  <input id="pet-data" name="data" type="date" required>
+                </div>
+
+                <div class="field">
+                  <label for="pet-horario">Horário preferido *</label>
+                  <select id="pet-horario" name="horario" required>
+                    <option value="08:30">08:30</option>
+                    <option value="10:00">10:00</option>
+                    <option value="11:30">11:30</option>
+                    <option value="14:00">14:00</option>
+                    <option value="16:00">16:00</option>
+                    <option value="18:00">18:00</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="pet-tutor">Nome do tutor *</label>
+                  <input id="pet-tutor" name="tutor" type="text" placeholder="Ex.: Carla Mendes" required autocomplete="name">
+                </div>
+                <div class="field">
+                  <label for="pet-nome">Nome e idade do pet *</label>
+                  <input id="pet-nome" name="petNome" type="text" placeholder="Ex.: Bento, 4 anos" required>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="pet-telefone">WhatsApp / Telefone *</label>
+                <input id="pet-telefone" name="telefone" type="tel" placeholder="(11) 99999-0000" required autocomplete="tel">
+              </div>
+
+              <div class="field">
+                <label for="pet-obs">Sintomas ou observações de comportamento (opcional)</label>
+                <textarea id="pet-obs" name="observacoes" rows="3" placeholder="Ex.: fica nervoso com outros cães, precisa de sala silenciosa ou está com coceira na orelha."></textarea>
+              </div>
+
+              <p id="pet-form-error" class="form-error" role="alert" hidden></p>
+
+              <button class="btn btn-primary btn-full" type="submit">Solicitar agendamento no WhatsApp</button>
+              <p class="form-hint">Ao enviar, abrimos o WhatsApp com sua mensagem pronta — é só apertar enviar lá.</p>
+            </form>
+
+            <div id="pet-confirmation" class="confirmation-card" hidden aria-live="polite">
+              <span class="conf-badge">Solicitação do Pet Pronta</span>
+              <h3>Resumo do agendamento</h3>
+              <p>Se o WhatsApp não abriu automaticamente, utilize o botão abaixo para enviar a mensagem formatada à nossa recepção:</p>
+              <dl id="pet-conf-summary" class="conf-summary"></dl>
+              <div class="conf-actions">
+                <a id="pet-conf-wa" class="btn btn-primary" href="#" target="_blank" rel="noopener">Abrir WhatsApp com mensagem pronta</a>
+                <button id="pet-conf-reset" class="btn btn-outline" type="button">Editar ou agendar outro pet</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Guia Pet com fotos reais em TODOS os 3 cards -->
+    <section id="guia-pet" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Guia Pet</span>
+            <h2>Orientações práticas para o dia a dia</h2>
+            <p class="section-desc">Conteúdo educativo ilustrativo para preparar seu pet antes das consultas, viagens e vacinas.</p>
+          </div>
+        </div>
+
+        <div class="guia-grid">
+          <article class="guia-card">
+            <div class="guia-photo">
+              <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=800&q=80" alt="Cão saudável em acompanhamento preventivo (foto ilustrativa)" width="800" height="540" loading="lazy">
+              <span class="guia-tag">Prevenção</span>
+            </div>
+            <div class="guia-body">
+              <h3>Checklist da primeira consulta de filhotes</h3>
+              <p>Traga a carteirinha de vacinação anterior, amostra recente de fezes se orientada pela equipe e evite contato no chão em locais públicos antes do ciclo vacinal completo.</p>
+              <details class="guia-more">
+                <summary>Ver dicas rápidas</summary>
+                <p>Leve petiscos que o filhote já esteja acostumado a comer e faça trajetos curtos de carro antes do dia da consulta para associar o passeio a algo positivo.</p>
+              </details>
+            </div>
+          </article>
+
+          <article class="guia-card">
+            <div class="guia-photo">
+              <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=800&q=80" alt="Gato calmo em preparação para transporte seguro (foto ilustrativa)" width="800" height="540" loading="lazy">
+              <span class="guia-tag">Cat-Friendly</span>
+            </div>
+            <div class="guia-body">
+              <h3>Como acostumar o gato à caixa de transporte</h3>
+              <p>Deixe a caixa aberta na sala com uma manta com o cheiro da casa dias antes da consulta, evitando associá-la apenas ao trajeto até o veterinário.</p>
+              <details class="guia-more">
+                <summary>Ver dicas rápidas</summary>
+                <p>Prefira caixas com abertura superior removível e cubra com um pano leve durante o transporte para reduzir estímulos visuais e ruídos.</p>
+              </details>
+            </div>
+          </article>
+
+          <article class="guia-card">
+            <div class="guia-photo">
+              <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=800&q=80" alt="Cão observando tutor em sinal de alerta clínico (foto ilustrativa)" width="800" height="540" loading="lazy">
+              <span class="guia-tag">Plantão 24h</span>
+            </div>
+            <div class="guia-body">
+              <h3>5 sinais que pedem avaliação de urgência</h3>
+              <p>Apatia intensa, dificuldade respiratória, vômitos repetidos, abdômen distendido ou ingestão de substâncias tóxicas devem ser avaliados imediatamente no plantão 24h.</p>
+              <details class="guia-more">
+                <summary>Ver dicas rápidas</summary>
+                <p>Avise pelo WhatsApp de plantão que está a caminho com o pet: nossa equipe já prepara a triagem antes da sua chegada à clínica.</p>
+              </details>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FAQ Veterinário (5 perguntas) -->
+    <section id="duvidas" class="section">
+      <div class="container faq-wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Perguntas Frequentes</span>
+            <h2>Dúvidas comuns de tutores</h2>
+            <p class="section-desc">Transparência sobre plantão 24h, atendimento de gatos, exames e internação.</p>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <details>
+            <summary>O plantão 24h atende sem hora marcada?</summary>
+            <div class="faq-answer">
+              <p>Sim. Urgências e emergências são atendidas 24 horas por ordem de gravidade clínica (triagem imediata). Se puder, envie uma mensagem pelo botão de Plantão 24h no WhatsApp avisando que está a caminho.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Gatos realmente não cruzam com cães na clínica?</summary>
+            <div class="faq-answer">
+              <p>Sim. Nossa Ala Cat-Friendly conta com recepção, consultório e internação exclusivos para felinos, sem contato visual ou olfativo com cães, ajudando a reduzir o estresse desde a chegada.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Posso acompanhar meu pet durante a consulta e na internação?</summary>
+            <div class="faq-answer">
+              <p>Nas consultas de rotina você acompanha todo o exame físico ao lado do veterinário. Em casos de internação, há horários diários de visita programada e boletins atualizados enviados ao tutor.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Vocês atendem coelhos, porquinhos-da-índia e aves?</summary>
+            <div class="faq-answer">
+              <p>Sim, temos horários dedicados para pequenos mamíferos e aves com atendimento em sala reservada. Recomendamos agendar previamente para confirmar o dia da especialista.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>O que levar na consulta de check-up ou vacina?</summary>
+            <div class="faq-answer">
+              <p>Traga a carteirinha de vacinação, nomes de antiparasitários ou medicações recentes e, para gatos ou cães agitados, uma manta ou petisco favorito para auxiliar no acolhimento.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Perfil da Empresa no Google & Mapa -->
+    <section id="localizacao" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Localização e Contato</span>
+            <h2>Onde estamos &amp; Perfil da Empresa no Google</h2>
+            <p class="section-desc">Acesso rápido para consultas marcadas e entrada dedicada para urgências 24 horas.</p>
+          </div>
+        </div>
+
+        <div class="loc-grid">
           <div class="gbp-card">
-            <span class="gbp-badge">Perfil comercial no Google · dados ilustrativos</span>
-            <h3>Clínica Amigo Pet</h3>
-            <div class="gbp-list">
-              <div class="gbp-row"><strong>Categoria</strong><span>Clínica veterinária · Cuidados para cães e gatos</span></div>
-              <div class="gbp-row"><strong>Endereço</strong><span>Rua das Acácias, 320 · Bela Vista, São Paulo - SP (ilustrativo)</span></div>
-              <div class="gbp-row"><strong>WhatsApp</strong><span>(89) 99475-6236</span></div>
-              <div class="gbp-row"><strong>Estrutura</strong><span>Ala felina separada, centro cirúrgico e vagas na porta para embarque</span></div>
+            <div class="gbp-header">
+              <div>
+                <h3 class="gbp-title">Clínica Amigo Pet</h3>
+                <p class="gbp-category">Clínica Veterinária 24h · Ala Cat-Friendly</p>
+              </div>
+              <span class="gbp-verified">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 2.1 3.2-.3.9 3.1 2.7 1.7-1.1 3 1.1 3-2.7 1.7-.9 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-.9-3.1-2.7-1.7 1.1-3-1.1-3 2.7-1.7.9-3.1 3.2.3L12 2zm-1.1 13.2l5-5-1.4-1.4-3.6 3.6-1.7-1.7-1.4 1.4 3.1 3.1z"/></svg>
+                Perfil da Empresa no Google
+              </span>
             </div>
-            <table class="hours-table" aria-label="Horário de funcionamento">
-              <tbody>
-                <tr><th>Segunda a Sexta</th><td>08:00 – 19:00</td></tr>
-                <tr><th>Sábado</th><td>08:00 – 14:00</td></tr>
-                <tr><th>Domingo</th><td>Fechado</td></tr>
-              </tbody>
-            </table>
-            <div>
-              <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=-23.5614,-46.6559" target="_blank" rel="noopener">Abrir rota no Google Maps</a>
+
+            <p class="gbp-desc">Mantenha endereço, rotas do Google Maps e status de plantão 24h sempre visíveis no Perfil da Empresa no Google para tutores em momentos decisivos.</p>
+
+            <div class="gbp-details">
+              <div class="gbp-row">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>
+                <span><strong>Endereço:</strong> Rua das Acácias, 320 · Bela Vista, São Paulo - SP · CEP 01310-100 (ilustrativo)</span>
+              </div>
+              <div class="gbp-row">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <span><strong>Horário:</strong> Plantão Veterinário 24h · Consultas agendadas Seg a Sáb, 8h às 19h</span>
+              </div>
+              <div class="gbp-row">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span><strong>WhatsApp:</strong> (89) 99475-6236 (canal de demonstração)</span>
+              </div>
+            </div>
+
+            <div class="gbp-tags">
+              <span class="gbp-tag">Plantão 24h</span>
+              <span class="gbp-tag">Ala Cat-Friendly</span>
+              <span class="gbp-tag">Cães e Gatos</span>
+              <span class="gbp-tag">Outros Pets</span>
+              <span class="gbp-tag">Estacionamento na porta</span>
+            </div>
+
+            <div class="gbp-actions">
+              <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=-23.5614,-46.6559" target="_blank" rel="noopener">Ver no Perfil da Empresa no Google</a>
+              <a class="btn btn-primary" href="https://wa.me/5589994756236?text=Ol%C3%A1%2C%20Cl%C3%ADnica%20Amigo%20Pet!%20Gostaria%20de%20informações%20sobre%20atendimento." target="_blank" rel="noopener">Falar no WhatsApp</a>
             </div>
           </div>
 
-          <div class="map-box">
-            <svg class="map-fallback" viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <rect width="600" height="400" fill="#FEF7DC"/>
-              <path d="M0 95H600M0 210H600M0 315H600M120 0V400M290 0V400M460 0V400" stroke="#EDE0B3" stroke-width="10"/>
-              <path d="M0 210L600 190" stroke="#FFFFFF" stroke-width="18"/>
-              <circle cx="295" cy="198" r="22" fill="#0F766E" fill-opacity="0.18"/>
-              <circle cx="295" cy="198" r="9" fill="#0F766E"/>
-              <text x="312" y="194" font-family="Figtree,sans-serif" font-size="14" font-weight="700" fill="#182220">Clínica Amigo Pet</text>
-            </svg>
-            <iframe title="Mapa de localização" src="https://maps.google.com/maps?q=-23.5614,-46.6559&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <div class="map-card">
+            <div class="map-frame">
+              <svg class="map-fallback" viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="600" height="340" fill="#FAF2DC"/>
+                <path d="M0 72 H600 M0 175 H600 M0 272 H600 M120 0 V340 M300 0 V340 M470 0 V340" stroke="#EFE1BC" stroke-width="10"/>
+                <path d="M0 190 L600 132" stroke="#FFFFFF" stroke-width="20"/>
+                <path d="M265 0 L325 340" stroke="#FFFFFF" stroke-width="14"/>
+                <rect x="350" y="45" width="110" height="65" rx="8" fill="#DDF0E4"/>
+                <circle cx="300" cy="160" r="28" fill="rgba(15,118,110,0.20)"/>
+                <path d="M300 128c-11 0-20 8.8-20 19.6 0 14.4 20 33.4 20 33.4s20-19 20-33.4C320 136.8 311 128 300 128z" fill="#0F766E" stroke="#FFFFFF" stroke-width="3"/>
+                <circle cx="300" cy="148" r="6" fill="#FFFFFF"/>
+                <rect x="328" y="138" width="172" height="30" rx="6" fill="#182220"/>
+                <text x="340" y="157" fill="#FFFFFF" font-family="Figtree, sans-serif" font-size="13" font-weight="700">Clínica Amigo Pet · 24h</text>
+              </svg>
+              <iframe title="Mapa de localização" src="https://maps.google.com/maps?q=-23.5614,-46.6559&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <div class="map-footer">
+              <span>Vagas de embarque rápido na frente para urgências</span>
+              <a class="btn btn-outline" href="https://www.google.com/maps/dir/?api=1&destination=-23.5614,-46.6559" target="_blank" rel="noopener">Traçar rota</a>
+            </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" style="padding-top:0">
-      <div class="container">
-        <div class="cta-band">
-          <div>
-            <h2>Reserve consulta ou banho comportamental online</h2>
-            <p>Escolha o serviço, o profissional e o turno em poucos cliques.</p>
-          </div>
-          <a class="btn btn-coral" href="agendamento.html">Agendar para o pet</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <h3>Clínica Amigo Pet</h3>
-          <p>Clínica veterinária para cães e gatos com atendimento cat-friendly, cirurgia, dermatologia e banho comportamental. Dados, nomes e registros são ilustrativos.</p>
-        </div>
-        <div>
-          <h3>Navegação</h3>
-          <ul class="footer-links">
-            <li><a href="index.html">Início</a></li>
-            <li><a href="sobre.html">A Clínica</a></li>
-            <li><a href="servicos.html">Serviços</a></li>
-            <li><a href="equipe.html">Equipe</a></li>
-            <li><a href="blog.html">Guia Pet</a></li>
-            <li><a href="agendamento.html">Agendar para o pet</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Contato e horários</h3>
-          <ul class="footer-links">
-            <li>Rua das Acácias, 320 · Bela Vista, São Paulo - SP</li>
-            <li>Seg a Sex: 08h às 19h · Sáb: 08h às 14h</li>
-            <li><a href="https://wa.me/5589994756236" target="_blank" rel="noopener">WhatsApp: (89) 99475-6236</a></li>
-          </ul>
-        </div>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Clínica Amigo Pet</strong>
+        <span>Plantão 24h · Consultas Seg a Sáb, 8h às 19h · Rua das Acácias, 320 (ilustrativo)</span>
       </div>
-      <div class="footer-bottom">
-        <span>© Clínica Amigo Pet · Modelo de demonstração</span>
-        <span>CRMV-SP apresentado apenas para fins ilustrativos</span>
-      </div>
+      <nav class="footer-links" aria-label="Links do rodapé">
+        <a href="#especies">Serviços</a>
+        <a href="#depoimentos">Depoimentos</a>
+        <a href="#agendamento">Equipe &amp; Agenda</a>
+        <a href="#guia-pet">Guia Pet</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a href="#localizacao">Localização</a>
+      </nav>
+      <p class="footer-note">Modelo de demonstração · Equipe, CRMV, depoimentos, endereço e fotografias ilustrativos.</p>
     </div>
   </footer>
 
-  <a class="wa" href="https://wa.me/5589994756236?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20Cl%C3%ADnica%20Amigo%20Pet." target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.48 15.05L2 22l5.12-1.52A9.92 9.92 0 1 0 12.04 2Zm5.78 14.07c-.24.68-1.42 1.3-1.97 1.38-.51.07-1.16.1-1.88-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.38-5.15-4.58-.15-.2-1.23-1.64-1.23-3.13s.78-2.22 1.06-2.52c.28-.3.61-.37.81-.37h.58c.19 0 .44-.07.69.53.26.62.88 2.14.96 2.3.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.32.39-.45.52-.15.15-.3.31-.13.61.18.3.78 1.29 1.68 2.09 1.15 1.03 2.13 1.35 2.43 1.5.3.15.48.13.66-.07.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.28.1 1.74.82 2.04.97.3.15.5.22.57.34.08.13.08.73-.16 1.41Z"/></svg>
+  <a class="wa" href="https://wa.me/5589994756236?text=Ol%C3%A1%2C%20Cl%C3%ADnica%20Amigo%20Pet!%20Gostaria%20de%20agendar%20um%20atendimento%20para%20meu%20pet." target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp com a Clínica Amigo Pet">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.07c-.24.68-1.41 1.3-1.95 1.38-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.37-5.16-4.57-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.6-.38.8-.38h.58c.19 0 .44-.07.69.52.24.6.83 2.08.9 2.23.08.15.13.33.02.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.8 1.32 1.71 2.13 1.18 1.05 2.17 1.38 2.47 1.53.3.15.48.13.66-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.23.58.35.07.13.07.73-.17 1.41z"/>
+    </svg>
     <span>WhatsApp</span>
   </a>
+
   <script src="script.js"></script>
 </body>
 </html>

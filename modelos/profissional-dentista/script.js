@@ -1,5 +1,7 @@
-/* Dr. André Lima · Odontologia & Ortodontia — Interações & GA4 */
+/* Dr. André Lima · Odontologia & Ortodontia — Interações, Antes/Depois & GA4 */
 (function () {
+  'use strict';
+
   var WA_NUMBER = '5589994756236';
 
   function trackLead(method, detail) {
@@ -48,19 +50,51 @@
     });
   }
 
-  // Track all WhatsApp link clicks
+  // Track all direct WhatsApp links
   document.querySelectorAll('a[href*="wa.me"]').forEach(function (link) {
     link.addEventListener('click', function () {
       trackLead('whatsapp_click', link.textContent.trim());
     });
   });
 
-  // Contact form handling with instant confirmation card + WhatsApp shortcut
+  // Interactive Before / After Comparison Cards
+  document.querySelectorAll('[data-ba-card]').forEach(function (card) {
+    var stage = card.querySelector('.ba-stage');
+    var range = card.querySelector('.ba-range');
+    var btns = card.querySelectorAll('.ba-btn');
+
+    function setPos(val) {
+      var clamped = Math.max(0, Math.min(100, Number(val)));
+      if (stage) stage.style.setProperty('--pos', clamped + '%');
+      if (range) range.value = String(clamped);
+      btns.forEach(function (btn) {
+        var target = Number(btn.getAttribute('data-pos'));
+        btn.classList.toggle('active', target === clamped);
+      });
+    }
+
+    if (range) {
+      range.addEventListener('input', function () {
+        setPos(range.value);
+      });
+    }
+
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        setPos(btn.getAttribute('data-pos'));
+      });
+    });
+
+    setPos(50);
+  });
+
+  // Contact / Booking Form (A6: opens WhatsApp + shows confirmation card)
   var contactForm = document.getElementById('contact-form');
   var confirmation = document.getElementById('form-confirmation');
   var summaryBox = document.getElementById('confirmation-summary');
   var waConfirmBtn = document.getElementById('wa-confirm-btn');
   var resetBtn = document.getElementById('reset-form-btn');
+  var errorBox = document.getElementById('form-error');
 
   if (contactForm && confirmation) {
     contactForm.addEventListener('submit', function (e) {
@@ -72,24 +106,37 @@
       var periodo = (data.get('periodo') || '').toString().trim();
       var mensagem = (data.get('mensagem') || '').toString().trim();
 
-      var parts = ['Olá, Dr. André Lima! Gostaria de solicitar um agendamento.'];
-      if (nome) parts.push('Nome: ' + nome);
-      if (telefone) parts.push('Telefone: ' + telefone);
-      if (tratamento) parts.push('Assunto: ' + tratamento);
-      if (periodo) parts.push('Preferência: ' + periodo);
+      if (!nome || !telefone) {
+        if (errorBox) {
+          errorBox.textContent = 'Preencha seu nome e WhatsApp para montar a mensagem de agendamento.';
+          errorBox.hidden = false;
+        }
+        return;
+      }
+
+      if (errorBox) {
+        errorBox.hidden = true;
+        errorBox.textContent = '';
+      }
+
+      var parts = ['Olá, Dr. André Lima! Gostaria de agendar uma avaliação odontológica.'];
+      parts.push('Nome: ' + nome);
+      parts.push('WhatsApp: ' + telefone);
+      if (tratamento) parts.push('Tratamento de interesse: ' + tratamento);
+      if (periodo) parts.push('Preferência de horário: ' + periodo);
       if (mensagem) parts.push('Observações: ' + mensagem);
 
-      var waUrl = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(parts.join('\n'));
+      var u = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(parts.join('\n'));
 
       if (summaryBox) {
         summaryBox.textContent = '';
         var rows = [
-          ['Nome', nome || 'Não informado'],
-          ['Telefone / WhatsApp', telefone || 'Não informado'],
-          ['Interesse', tratamento || 'Avaliação odontológica'],
-          ['Preferência de horário', periodo || 'A combinar']
+          ['Nome', nome],
+          ['WhatsApp', telefone],
+          ['Tratamento', tratamento || 'Avaliação inicial'],
+          ['Horário preferido', periodo || 'A combinar']
         ];
-        if (mensagem) rows.push(['Mensagem', mensagem]);
+        if (mensagem) rows.push(['Observações', mensagem]);
         rows.forEach(function (row) {
           var p = document.createElement('p');
           var strong = document.createElement('strong');
@@ -101,12 +148,13 @@
       }
 
       if (waConfirmBtn) {
-        waConfirmBtn.setAttribute('href', waUrl);
+        waConfirmBtn.setAttribute('href', u);
       }
 
       contactForm.style.display = 'none';
       confirmation.classList.add('visible');
-      trackLead('contact_form', tratamento || 'Avaliação');
+      trackLead('contact_form', tratamento || 'Avaliação odontológica');
+      window.open(u, '_blank', 'noopener') || (location.href = u);
     });
   }
 

@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contato e Avaliação · Bruno Alves · Fisioterapia Ortopédica e Esportiva</title>
-  <meta name="description" content="Agende sua avaliação de fisioterapia com Bruno Alves. Formulário interativo, WhatsApp direto, horários completos da semana, ficha no Google e mapa interativo.">
-  <meta property="og:title" content="Contato e Avaliação · Bruno Alves · Fisioterapia Ortopédica e Esportiva">
-  <meta property="og:description" content="Solicite seu horário na clínica ou atendimento domiciliar e confira localização e horários.">
+  <title>Contato e Agendamento · Bruno Alves · Fisioterapia Ortopédica e Esportiva</title>
+  <meta name="description" content="Agende sua avaliação funcional com o fisioterapeuta Bruno Alves. Formulário com abertura direta no WhatsApp, Perfil da Empresa no Google e mapa interativo.">
+  <meta property="og:title" content="Contato · Bruno Alves · Fisioterapia Ortopédica e Esportiva">
+  <meta property="og:description" content="Solicite seu horário em consultório ou domiciliar direto pelo WhatsApp.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,7 +24,7 @@
     "@context": "https://schema.org",
     "@type": "PhysicalTherapy",
     "name": "Bruno Alves · Fisioterapia Ortopédica e Esportiva",
-    "description": "Agendamento de avaliação fisioterapêutica na clínica ou domicílio, horários semanais e localização.",
+    "description": "Contato, horários e localização do consultório de fisioterapia do Bruno Alves.",
     "telephone": "+55-89-99475-6236",
     "address": {
       "@type": "PostalAddress",
@@ -43,7 +43,7 @@
   </script>
 </head>
 <body>
-  <div class="demo"><a href="../../index.html">← Voltar para a Ally Digital Partners</a> · Modelo de demonstração (profissional e dados fictícios)</div>
+  <div class="demo"><a href="../../index.html">← Voltar para a Ally Digital Partners</a> · Modelo de demonstração — profissional, fotos e dados ilustrativos</div>
 
   <header class="site-header">
     <div class="container header-inner">
@@ -59,9 +59,9 @@
       </button>
       <nav id="nav-menu" class="site-nav" aria-label="Navegação principal">
         <a href="index.html">Início</a>
-        <a href="sobre.html">Sobre</a>
-        <a href="servicos.html">Tratamentos</a>
-        <a href="blog.html">Dicas</a>
+        <a href="servicos.html">Programas</a>
+        <a href="sobre.html">Sobre &amp; Método</a>
+        <a href="blog.html">Exercícios &amp; Guias</a>
         <a href="contato.html" class="active" aria-current="page">Contato</a>
         <a href="contato.html#agendar" class="nav-cta">Agendar avaliação</a>
       </nav>
@@ -71,151 +71,113 @@
   <main>
     <section class="page-hero">
       <div class="container">
-        <span class="eyebrow-dark">Clínica e atendimento domiciliar</span>
-        <h1>Contato e agendamento</h1>
-        <p>Conte onde dói ou qual é o seu objetivo de movimento para agendarmos sua avaliação inicial.</p>
+        <span class="eyebrow">Atendimento 1:1 · 60 min</span>
+        <h1>Agendar avaliação funcional</h1>
+        <p>Preencha seu objetivo abaixo para iniciar o atendimento direto no WhatsApp ou confira o endereço completo.</p>
       </div>
     </section>
 
     <section class="section" id="agendar">
       <div class="container contact-grid">
         <div class="form-card">
-          <h2>Agende sua avaliação</h2>
-          <p class="section-lead" style="margin-top:6px">Preencha os campos para registrar sua solicitação e, se quiser agilizar, envie também pelo WhatsApp.</p>
+          <h2 style="font-size:28px;text-transform:uppercase">Solicitar avaliação</h2>
+          <p class="section-lead" style="margin-top:6px">Informe sua queixa principal e escolha se prefere atendimento na clínica ou domiciliar.</p>
 
-          <form id="contact-form" class="form-grid">
+          <form id="contact-form" class="form-grid" novalidate>
             <div class="field">
               <label for="nome">Seu nome completo</label>
-              <input id="nome" name="nome" type="text" placeholder="Ex.: Rafael Mendes" required>
+              <input id="nome" name="nome" type="text" placeholder="Ex.: Gustavo Henrique" required>
             </div>
             <div class="field">
-              <label for="telefone">Telefone / WhatsApp</label>
+              <label for="telefone">WhatsApp / Telefone</label>
               <input id="telefone" name="telefone" type="tel" placeholder="(00) 00000-0000" required>
             </div>
             <div class="field">
-              <label for="area">Principal necessidade</label>
-              <select id="area" name="area">
-                <option value="Coluna e lombar">Coluna e lombar</option>
-                <option value="Pós-cirúrgico ortopédico">Pós-cirúrgico ortopédico</option>
-                <option value="Fisioterapia esportiva">Fisioterapia esportiva</option>
-                <option value="Joelho e ombro">Joelho e ombro</option>
-                <option value="Reabilitação domiciliar">Reabilitação domiciliar</option>
-                <option value="Prevenção e ergonomia">Prevenção e ergonomia</option>
+              <label for="objetivo">Objetivo / queixa principal</label>
+              <select id="objetivo" name="objetivo">
+                <option value="01 · Voltar ao esporte">01 · Voltar ao esporte</option>
+                <option value="02 · Vencer a dor nas costas">02 · Vencer a dor nas costas</option>
+                <option value="03 · Reabilitação pós-cirúrgica">03 · Reabilitação pós-cirúrgica</option>
+                <option value="Dor no joelho, ombro ou tendões">Dor no joelho, ombro ou tendões</option>
+                <option value="Check-up biomecânico preventivo">Check-up biomecânico preventivo</option>
               </select>
             </div>
             <div class="field">
-              <label for="modalidade">Local de preferência</label>
+              <label for="modalidade">Local de atendimento</label>
               <select id="modalidade" name="modalidade">
-                <option value="Clínica (Cerqueira César)">Clínica (Cerqueira César)</option>
+                <option value="Consultório (Alameda Santos, 720)">Consultório (Alameda Santos, 720)</option>
                 <option value="Atendimento domiciliar">Atendimento domiciliar</option>
               </select>
             </div>
             <div class="field">
-              <label for="mensagem">Breve relato da queixa ou cirurgia (opcional)</label>
-              <textarea id="mensagem" name="mensagem" placeholder="Há quanto tempo sente dor, qual esporte pratica ou data da cirurgia."></textarea>
+              <label for="mensagem">Detalhes da lesão ou cirurgia (opcional)</label>
+              <textarea id="mensagem" name="mensagem" placeholder="Conte há quanto tempo sente dor ou qual modalidade pratica."></textarea>
             </div>
-            <button class="btn btn-primary" type="submit">Confirmar solicitação</button>
+
+            <div id="form-error" class="form-error" hidden></div>
+
+            <div>
+              <button type="submit" class="btn btn-primary" style="width:100%">Agendar via WhatsApp</button>
+              <p class="form-hint">Ao enviar, abrimos o WhatsApp com sua mensagem pronta — é só apertar enviar lá.</p>
+            </div>
           </form>
 
-          <div id="form-confirmation" class="form-confirmation" role="status" aria-live="polite">
-            <h3>Solicitação registrada nesta demonstração</h3>
-            <p>Confira o resumo abaixo. Para agilizar a confirmação de horário, envie também pelo WhatsApp:</p>
+          <div id="form-confirmation" class="confirmation-card" aria-live="polite">
+            <h3>Solicitação pronta para envio</h3>
+            <p>Se o WhatsApp não abriu automaticamente, clique no botão abaixo para enviar sua mensagem:</p>
             <div id="confirmation-summary" class="confirmation-summary"></div>
-            <div class="gbp-actions">
-              <a id="wa-confirm-btn" class="btn btn-wa" href="https://wa.me/5589994756236" target="_blank" rel="noopener">Enviar também pelo WhatsApp</a>
-              <button id="reset-form-btn" class="btn btn-secondary" type="button">Nova mensagem</button>
+            <div style="display:flex;flex-wrap:wrap;gap:10px">
+              <a id="wa-confirm-btn" class="btn btn-wa" href="https://wa.me/5589994756236" target="_blank" rel="noopener">Abrir no WhatsApp</a>
+              <button id="reset-form-btn" type="button" class="btn btn-secondary">Editar dados</button>
             </div>
           </div>
         </div>
 
-        <div style="display:grid;gap:22px">
+        <div style="display:grid;gap:24px;">
           <div class="gbp-card">
             <div class="gbp-header">
               <div>
-                <h2 class="gbp-title">Bruno Alves · Fisioterapia Ortopédica e Esportiva</h2>
-                <p class="gbp-category">Clínica de Fisioterapia · CREFITO-3/000000-F (ilustrativo)</p>
+                <h2 class="gbp-title">Bruno Alves · Fisioterapia</h2>
+                <p class="gbp-category">CREFITO-3/000000-F · registro ilustrativo</p>
               </div>
-              <span class="gbp-verified">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 2.1 3.2-.3.9 3.1 2.7 1.7-1.1 3 1.1 3-2.7 1.7-.9 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-.9-3.1-2.7-1.7 1.1-3-1.1-3 2.7-1.7.9-3.1 3.2.3L12 2zm-1.1 13.2l5-5-1.4-1.4-3.6 3.6-1.7-1.7-1.4 1.4 3.1 3.1z"/></svg>
-                Ficha no Google e no Maps
-              </span>
+              <span class="gbp-verified">Perfil da Empresa no Google</span>
             </div>
-
             <div class="gbp-details">
               <div class="gbp-row">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>
-                <span><strong>Endereço:</strong> Alameda Santos, 720 · Conj. 18, Cerqueira César, São Paulo - SP (endereço ilustrativo)</span>
-              </div>
-              <div class="gbp-row">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-                <span><strong>Horário:</strong> Seg a Sex 07h–19h · Sáb 08h–12h</span>
+                <span><strong>Endereço:</strong> Alameda Santos, 720 · Conj. 18, Cerqueira César, São Paulo - SP (ilustrativo)</span>
               </div>
             </div>
-
-            <div class="gbp-tags">
-              <span class="gbp-tag">Coluna e lombar</span>
-              <span class="gbp-tag">Pós-cirúrgico</span>
-              <span class="gbp-tag">Esportiva</span>
-              <span class="gbp-tag">Joelho e ombro</span>
-              <span class="gbp-tag">Domiciliar</span>
-            </div>
-
-            <div class="gbp-highlights">
-              <span>• Atendimento individual</span>
-              <span>• Área funcional equipada</span>
-              <span>• Agendamento pelo WhatsApp</span>
-            </div>
-
-            <div class="gbp-actions">
+            <ul class="hours-list">
+              <li><span>Segunda a sexta</span><strong>07h às 19h</strong></li>
+              <li><span>Sábado</span><strong>08h às 12h</strong></li>
+              <li><span>Domingo</span><strong>Fechado</strong></li>
+            </ul>
+            <div class="gbp-actions" style="margin-top:16px">
               <a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&query=-23.5614,-46.6559" target="_blank" rel="noopener">Ver no Google Maps</a>
-              <a class="btn btn-wa" href="https://wa.me/5589994756236?text=Ol%C3%A1%2C%20Bruno%20Alves!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Falar no WhatsApp</a>
+              <a class="btn btn-wa" href="https://wa.me/5589994756236?text=Ol%C3%A1%2C%20Bruno%20Alves!" target="_blank" rel="noopener">WhatsApp direto</a>
             </div>
           </div>
 
-          <div class="hours-card">
-            <h3>Horários de atendimento</h3>
-            <table class="hours-table">
-              <tbody>
-                <tr><th>Segunda-feira</th><td>07h00 – 19h00</td></tr>
-                <tr><th>Terça-feira</th><td>07h00 – 19h00</td></tr>
-                <tr><th>Quarta-feira</th><td>07h00 – 19h00</td></tr>
-                <tr><th>Quinta-feira</th><td>07h00 – 19h00</td></tr>
-                <tr><th>Sexta-feira</th><td>07h00 – 19h00</td></tr>
-                <tr><th>Sábado</th><td>08h00 – 12h00</td></tr>
-                <tr><th>Domingo</th><td>Fechado</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-white">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>Como chegar à clínica</h2>
-            <p class="section-lead">Alameda Santos, 720 · Conj. 18, Cerqueira César, São Paulo - SP (endereço ilustrativo).</p>
-          </div>
-          <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=-23.5614,-46.6559" target="_blank" rel="noopener">Abrir rota no Google Maps</a>
-        </div>
-
-        <div class="map-card">
-          <div class="map-frame">
-            <svg class="map-fallback" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <rect width="640" height="360" fill="#E6E9EE"/>
-              <path d="M0 70 H640 M0 180 H640 M0 285 H640 M120 0 V360 M320 0 V360 M510 0 V360" stroke="#D1D6DF" stroke-width="12"/>
-              <path d="M0 190 L640 130" stroke="#FFFFFF" stroke-width="22"/>
-              <path d="M295 0 L345 360" stroke="#FFFFFF" stroke-width="16"/>
-              <circle cx="318" cy="162" r="28" fill="rgba(224,79,22,0.2)"/>
-              <circle cx="318" cy="162" r="10" fill="#E04F16" stroke="#11151A" stroke-width="3"/>
-              <text x="336" y="167" fill="#11151A" font-family="Barlow, sans-serif" font-size="14" font-weight="700">Bruno Alves · Fisioterapia</text>
-            </svg>
-            <iframe title="Mapa de localização" src="https://maps.google.com/maps?q=-23.5614,-46.6559&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-          </div>
-          <div class="map-footer">
-            <span>Coordenadas de referência: -23.5614, -46.6559</span>
-            <a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&query=-23.5614,-46.6559" target="_blank" rel="noopener">Ver no Google Maps</a>
+          <div class="map-card">
+            <div class="map-frame">
+              <svg class="map-fallback" viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="600" height="340" fill="#E8ECF0"/>
+                <path d="M0 74 H600 M0 168 H600 M0 260 H600 M115 0 V340 M290 0 V340 M465 0 V340" stroke="#CFD6DE" stroke-width="11"/>
+                <path d="M0 186 L600 124" stroke="#FFFFFF" stroke-width="20"/>
+                <path d="M258 0 L320 340" stroke="#FFFFFF" stroke-width="14"/>
+                <circle cx="290" cy="152" r="28" fill="rgba(224,79,22,0.18)"/>
+                <path d="M290 118 c-12 0-22 10-22 22 0 16 22 36 22 36s22-20 22-36c0-12-10-22-22-22z" fill="#E04F16" stroke="#FFFFFF" stroke-width="3"/>
+                <circle cx="290" cy="140" r="6" fill="#FFFFFF"/>
+                <rect x="148" y="182" width="284" height="32" rx="16" fill="#0F141A"/>
+                <text x="290" y="202" text-anchor="middle" fill="#FFFFFF" font-family="Barlow, sans-serif" font-size="12" font-weight="600">Mapa interativo · Alameda Santos, 720 (ilustrativo)</text>
+              </svg>
+              <iframe title="Mapa de localização" src="https://maps.google.com/maps?q=-23.5614,-46.6559&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <div class="map-footer">
+              <span>Alameda Santos, 720 · Conj. 18 (ilustrativo)</span>
+              <a class="btn btn-secondary" href="https://www.google.com/maps/dir/?api=1&destination=-23.5614,-46.6559" target="_blank" rel="noopener">Abrir rota</a>
+            </div>
           </div>
         </div>
       </div>
@@ -226,7 +188,7 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <h3>Bruno Alves · Fisioterapia Ortopédica e Esportiva</h3>
+          <h3>Bruno Alves · Fisioterapia</h3>
           <p>CREFITO-3/000000-F · registro ilustrativo</p>
           <p style="margin-top:8px">Alameda Santos, 720 · Conj. 18, Cerqueira César, São Paulo - SP (endereço ilustrativo)</p>
         </div>
@@ -234,9 +196,9 @@
           <h3>Navegação</h3>
           <ul class="footer-links">
             <li><a href="index.html">Início</a></li>
-            <li><a href="sobre.html">Sobre o profissional</a></li>
-            <li><a href="servicos.html">Tratamentos</a></li>
-            <li><a href="blog.html">Dicas de movimento</a></li>
+            <li><a href="servicos.html">Programas de reabilitação</a></li>
+            <li><a href="sobre.html">Sobre &amp; Método</a></li>
+            <li><a href="blog.html">Exercícios &amp; Guias</a></li>
             <li><a href="contato.html">Contato e horários</a></li>
           </ul>
         </div>
@@ -246,13 +208,13 @@
             <li>Segunda a sexta: 07h às 19h</li>
             <li>Sábado: 08h às 12h</li>
             <li><a href="https://wa.me/5589994756236?text=Ol%C3%A1%2C%20Bruno%20Alves!" target="_blank" rel="noopener">WhatsApp: (89) 99475-6236</a></li>
-            <li><a href="https://www.google.com/maps/search/?api=1&query=-23.5614,-46.6559" target="_blank" rel="noopener">Ver no Google Maps</a></li>
+            <li><a href="https://www.google.com/maps/search/?api=1&query=-23.5614,-46.6559" target="_blank" rel="noopener">Perfil da Empresa no Google</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
         <span>Modelo demonstrativo · Plano Profissional · Ally Digital Partners</span>
-        <span>Profissional, endereço e registros meramente ilustrativos</span>
+        <span>Profissional, depoimentos e registros meramente ilustrativos</span>
       </div>
     </div>
   </footer>

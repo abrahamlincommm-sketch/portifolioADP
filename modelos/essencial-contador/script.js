@@ -3,7 +3,7 @@
 
   var WHATSAPP_NUMBER = "5589994756236";
 
-  // Mobile hamburger menu
+  // Mobile hamburger navigation
   var menuToggle = document.querySelector(".menu-toggle");
   var navMenu = document.getElementById("nav-menu");
 
@@ -58,7 +58,152 @@
     });
   }
 
-  // Contact form handling with instant confirmation card + WhatsApp prefill
+  // Calculadora funcional de custo mensal do MEI
+  // Base 2025: Salário mínimo R$ 1.518,00 -> 5% INSS = R$ 75,90 + R$ 1,00 (ICMS) / R$ 5,00 (ISS) / R$ 6,00 (ICMS+ISS)
+  var SALARIO_MINIMO = 1518.0;
+  var INSS_MEI = SALARIO_MINIMO * 0.05; // 75.90
+  var LIMITE_ANUAL_MEI = 81000.0;
+
+  var ATIVIDADES = {
+    comercio: {
+      label: "Comércio / Indústria",
+      extra: 1.0,
+      detalhe: "5% base R$ 1.518,00 (R$ 75,90) + R$ 1,00 ICMS"
+    },
+    servicos: {
+      label: "Serviços",
+      extra: 5.0,
+      detalhe: "5% base R$ 1.518,00 (R$ 75,90) + R$ 5,00 ISS"
+    },
+    ambos: {
+      label: "Comércio e Serviços",
+      extra: 6.0,
+      detalhe: "5% base R$ 1.518,00 (R$ 75,90) + R$ 1,00 ICMS + R$ 5,00 ISS"
+    }
+  };
+
+  var faturamentoInput = document.getElementById("mei-faturamento");
+  var faturamentoRange = document.getElementById("mei-faturamento-range");
+  var faturamentoDisplay = document.getElementById("mei-faturamento-display");
+  var atividadeSelect = document.getElementById("mei-atividade");
+  var dasMensalEl = document.getElementById("mei-das-mensal");
+  var dasDetalheEl = document.getElementById("mei-das-detalhe");
+  var projecaoAnualEl = document.getElementById("mei-projecao-anual");
+  var alertaEl = document.getElementById("mei-alerta");
+  var calcWaBtn = document.getElementById("mei-wa-btn");
+
+  function formatBRL(value) {
+    return value.toLocaleString("pt-BR", {
+      style: "currency",
+      currency: "BRL"
+    });
+  }
+
+  function updateCalculator(source) {
+    if (!faturamentoInput || !atividadeSelect) return;
+
+    var raw = source === "range" && faturamentoRange
+      ? parseFloat(faturamentoRange.value)
+      : parseFloat(faturamentoInput.value);
+
+    if (isNaN(raw) || raw < 0) raw = 0;
+
+    if (source === "range") {
+      faturamentoInput.value = String(raw);
+    } else if (faturamentoRange) {
+      faturamentoRange.value = String(Math.min(raw, 15000));
+    }
+
+    var ativKey = atividadeSelect.value in ATIVIDADES ? atividadeSelect.value : "servicos";
+    var ativ = ATIVIDADES[ativKey];
+
+    var dasMensal = INSS_MEI + ativ.extra;
+    var projecaoAnual = raw * 12;
+
+    if (faturamentoDisplay) {
+      faturamentoDisplay.textContent = formatBRL(raw);
+    }
+    if (dasMensalEl) {
+      dasMensalEl.textContent = formatBRL(dasMensal);
+    }
+    if (dasDetalheEl) {
+      dasDetalheEl.textContent = ativ.detalhe;
+    }
+    if (projecaoAnualEl) {
+      projecaoAnualEl.textContent = formatBRL(projecaoAnual);
+    }
+
+    if (alertaEl) {
+      if (projecaoAnual > LIMITE_ANUAL_MEI) {
+        var excedente = projecaoAnual - LIMITE_ANUAL_MEI;
+        alertaEl.className = "calc-alert calc-alert-warn";
+        alertaEl.textContent =
+          "Atenção: projeção anual de " +
+          formatBRL(projecaoAnual) +
+          " ultrapassa o limite de R$ 81.000,00/ano do MEI em " +
+          formatBRL(excedente) +
+          ". Recomendamos avaliar a transição planejada para o Simples Nacional.";
+      } else {
+        var margem = LIMITE_ANUAL_MEI - projecaoAnual;
+        alertaEl.className = "calc-alert calc-alert-ok";
+        alertaEl.textContent =
+          "Dentro do limite anual do MEI (até R$ 81.000,00/ano). Margem disponível estimada: " +
+          formatBRL(margem) +
+          ".";
+      }
+    }
+
+    return {
+      faturamento: raw,
+      atividade: ativ.label,
+      dasMensal: dasMensal,
+      projecaoAnual: projecaoAnual,
+      acimaLimite: projecaoAnual > LIMITE_ANUAL_MEI
+    };
+  }
+
+  if (faturamentoInput && atividadeSelect) {
+    faturamentoInput.addEventListener("input", function () {
+      updateCalculator("number");
+    });
+
+    if (faturamentoRange) {
+      faturamentoRange.addEventListener("input", function () {
+        updateCalculator("range");
+      });
+    }
+
+    atividadeSelect.addEventListener("change", function () {
+      updateCalculator("select");
+    });
+
+    updateCalculator("init");
+
+    if (calcWaBtn) {
+      calcWaBtn.addEventListener("click", function () {
+        var state = updateCalculator("click");
+        if (!state) return;
+
+        var statusLimite = state.acimaLimite
+          ? "Acima do limite anual de R$ 81.000,00/ano (avaliar transição MEI -> Simples Nacional)"
+          : "Dentro do limite anual do MEI (até R$ 81.000,00/ano)";
+
+        var waText = [
+          "Olá, Souza Contabilidade! Fiz uma simulação na calculadora de MEI do site:",
+          "Atividade: " + state.atividade,
+          "Faturamento mensal estimado: " + formatBRL(state.faturamento),
+          "DAS mensal estimado: " + formatBRL(state.dasMensal),
+          "Projeção anual (12x): " + formatBRL(state.projecaoAnual),
+          "Situação do limite: " + statusLimite
+        ].join("\n");
+
+        var url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(waText);
+        window.open(url, "_blank", "noopener") || (location.href = url);
+      });
+    }
+  }
+
+  // Contact form: build formatted WhatsApp message, open WhatsApp, and show confirmation card (A6)
   var form = document.getElementById("contact-form");
   var confirmation = document.getElementById("form-confirmation");
   var summaryList = document.getElementById("conf-summary");
@@ -71,14 +216,13 @@
       event.preventDefault();
 
       var nome = (form.elements.Nome.value || "").trim();
-      var empresa = (form.elements.Empresa.value || "").trim();
       var telefone = (form.elements.Telefone.value || "").trim();
-      var demanda = (form.elements.Demanda.value || "").trim();
+      var perfil = (form.elements.Perfil.value || "").trim();
       var mensagem = (form.elements.Mensagem.value || "").trim();
 
       if (!nome || !telefone || !mensagem) {
         if (errorBox) {
-          errorBox.textContent = "Por favor, preencha seu nome, telefone/WhatsApp e os detalhes da necessidade.";
+          errorBox.textContent = "Por favor, preencha seu nome, WhatsApp e objetivo ou faturamento aproximado.";
           errorBox.hidden = false;
         }
         return;
@@ -91,10 +235,9 @@
 
       var items = [
         { label: "Nome", value: nome },
-        { label: "Empresa / MEI", value: empresa || "Ainda não informado / em abertura" },
-        { label: "WhatsApp / Telefone", value: telefone },
-        { label: "Demanda principal", value: demanda },
-        { label: "Detalhes", value: mensagem }
+        { label: "WhatsApp", value: telefone },
+        { label: "Enquadramento", value: perfil },
+        { label: "Objetivo", value: mensagem }
       ];
 
       summaryList.innerHTML = "";
@@ -114,19 +257,21 @@
       });
 
       var waText = [
-        "Olá, Henrique! Gostaria de conversar sobre contabilidade.",
+        "Olá, Souza Contabilidade! Gostaria de solicitar atendimento.",
         "Nome: " + nome,
-        "Empresa: " + (empresa || "Em abertura / não informada"),
-        "Telefone: " + telefone,
-        "Demanda: " + demanda,
-        "Detalhes: " + mensagem
+        "WhatsApp: " + telefone,
+        "Enquadramento: " + perfil,
+        "Objetivo: " + mensagem
       ].join("\n");
 
-      waLink.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(waText);
+      var url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(waText);
+      waLink.href = url;
 
       form.hidden = true;
       confirmation.hidden = false;
       confirmation.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      window.open(url, "_blank", "noopener") || (location.href = url);
     });
 
     if (resetBtn) {

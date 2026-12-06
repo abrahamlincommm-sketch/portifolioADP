@@ -1,370 +1,222 @@
-window.dataLayer = window.dataLayer || [];
-function gtag() {
-  window.dataLayer.push(arguments);
-}
-gtag('js', new Date());
-gtag('config', 'G-DEMO000000');
-
 (function () {
-  var WA_NUMBER = '5589994756236';
-  var CLINIC_ADDRESS = 'Rua das Acácias, 320 · Bela Vista, São Paulo - SP (endereço ilustrativo)';
+  "use strict";
 
-  var PROFESSIONALS = {
-    livia: {
-      slug: 'livia',
-      name: 'Dra. Lívia Andrade',
-      specialty: 'Clínica Geral e Felinos',
-      crm: 'CRMV-SP 00.000 · ilustrativo',
-      days: [1, 2, 3, 4, 5],
-      shifts: 'Seg a Sex · 08h às 18h',
-      satOnlyMorning: false
-    },
-    caio: {
-      slug: 'caio',
-      name: 'Dr. Caio Martins',
-      specialty: 'Cirurgia e Ortopedia',
-      crm: 'CRMV-SP 00.000 · ilustrativo',
-      days: [1, 3, 5, 6],
-      shifts: 'Seg, Qua e Sex (08h–17h) · Sáb (08h–12h)',
-      satOnlyMorning: true
-    },
-    bianca: {
-      slug: 'bianca',
-      name: 'Dra. Bianca Lopes',
-      specialty: 'Dermatologia Veterinária',
-      crm: 'CRMV-SP 00.000 · ilustrativo',
-      days: [2, 4, 6],
-      shifts: 'Ter e Qui (08h–17h) · Sáb (08h–12h)',
-      satOnlyMorning: true
-    },
-    lucas: {
-      slug: 'lucas',
-      name: 'Lucas Mendes',
-      specialty: 'Banho & Tosa Comportamental',
-      crm: 'Manejo Comportamental · registro ilustrativo',
-      days: [2, 3, 4, 5, 6],
-      shifts: 'Ter a Sex (08h30–17h) · Sáb (08h30–12h)',
-      satOnlyMorning: true
-    }
-  };
+  var WA_NUMBER = "5589994756236";
 
-  var SPECIALTY_TO_PROF = {
-    'Clínica Geral e Felinos': 'livia',
-    'Atendimento Cat-Friendly': 'livia',
-    'Cirurgia e Ortopedia': 'caio',
-    'Dermatologia Veterinária': 'bianca',
-    'Vacinação e Check-up Sênior': 'livia',
-    'Banho & Tosa Comportamental': 'lucas'
-  };
-
-  var ALL_SLOTS = ['08:30', '09:30', '11:00', '14:00', '15:30', '17:00'];
-  var WEEKDAYS_SHORT = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
-  var MONTHS_SHORT = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
-
-  function trackEvent(name, params) {
-    window.dataLayer.push(Object.assign({ event: name }, params || {}));
-  }
-
-  var toggle = document.querySelector('.nav-toggle');
-  var nav = document.querySelector('.site-nav');
-
-  function closeMenu() {
-    if (!toggle || !nav) return;
-    nav.classList.remove('is-open');
-    toggle.setAttribute('aria-expanded', 'false');
-  }
-
-  if (toggle && nav) {
-    toggle.addEventListener('click', function () {
-      var expanded = toggle.getAttribute('aria-expanded') === 'true';
-      toggle.setAttribute('aria-expanded', String(!expanded));
-      nav.classList.toggle('is-open', !expanded);
-    });
-
-    nav.querySelectorAll('a').forEach(function (link) {
-      link.addEventListener('click', closeMenu);
-    });
-
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') closeMenu();
-    });
-  }
-
-  document.querySelectorAll('a[href*="wa.me"]').forEach(function (el) {
-    el.addEventListener('click', function () {
-      trackEvent('whatsapp_click', {
-        source: el.classList.contains('wa') ? 'floating_button' : 'inline_cta'
+  function trackLead(method, detail) {
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "generate_lead", {
+        method: method,
+        detail: detail || "",
+        page_title: document.title
       });
+    }
+  }
+
+  function openWhatsApp(text) {
+    var url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text);
+    var opened = window.open(url, "_blank", "noopener");
+    if (!opened) {
+      window.location.href = url;
+    }
+    return url;
+  }
+
+  document.querySelectorAll('a[href*="wa.me"]').forEach(function (link) {
+    link.addEventListener("click", function () {
+      trackLead("whatsapp_click", link.textContent.trim());
     });
   });
 
-  var bookingForm = document.getElementById('booking-form');
-  if (!bookingForm) return;
+  // Mobile Menu Toggle
+  var menuToggle = document.querySelector(".menu-toggle");
+  var navMenu = document.getElementById("nav-menu");
 
-  var specialtySelect = document.getElementById('bk-specialty');
-  var profSelect = document.getElementById('bk-prof');
-  var scheduleInfo = document.getElementById('bk-prof-schedule');
-  var dayChipsEl = document.getElementById('bk-day-chips');
-  var dateInput = document.getElementById('bk-date');
-  var slotGridEl = document.getElementById('bk-slots');
-  var errorBox = document.getElementById('bk-error');
-  var receiptCard = document.getElementById('bk-receipt');
-
-  var state = {
-    selectedDate: '',
-    selectedTime: ''
-  };
-
-  function formatISO(date) {
-    var y = date.getFullYear();
-    var m = String(date.getMonth() + 1).padStart(2, '0');
-    var d = String(date.getDate()).padStart(2, '0');
-    return y + '-' + m + '-' + d;
+  function setMenuOpen(isOpen) {
+    if (!menuToggle || !navMenu) return;
+    navMenu.classList.toggle("is-open", isOpen);
+    menuToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    menuToggle.setAttribute("aria-label", isOpen ? "Fechar menu de navegação" : "Abrir menu de navegação");
   }
 
-  function formatDisplayDate(iso) {
-    var parts = iso.split('-');
-    var dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-    return WEEKDAYS_SHORT[dt.getDay()] + ', ' + parts[2] + '/' + parts[1] + '/' + parts[0];
-  }
+  if (menuToggle && navMenu) {
+    menuToggle.addEventListener("click", function () {
+      setMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true");
+    });
 
-  function getNextBusinessDays(count) {
-    var list = [];
-    var cursor = new Date();
-    cursor.setHours(12, 0, 0, 0);
-    while (list.length < count) {
-      cursor.setDate(cursor.getDate() + 1);
-      if (cursor.getDay() !== 0) {
-        list.push(new Date(cursor.getTime()));
-      }
-    }
-    return list;
-  }
-
-  var businessDays = getNextBusinessDays(10);
-
-  function isSlotOccupied(profSlug, isoDate, slot) {
-    var seedStr = 'pet|' + profSlug + '|' + isoDate + '|' + slot;
-    var hash = 0;
-    for (var i = 0; i < seedStr.length; i++) {
-      hash = (hash * 33 + seedStr.charCodeAt(i)) % 991;
-    }
-    return hash % 5 === 0;
-  }
-
-  function isDateAllowedForProf(prof, iso) {
-    var parts = iso.split('-');
-    var dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-    return prof.days.indexOf(dt.getDay()) !== -1;
-  }
-
-  function updateProfInfo() {
-    var prof = PROFESSIONALS[profSelect.value];
-    if (!prof) return;
-    scheduleInfo.innerHTML = '<strong>' + prof.name + '</strong> · ' + prof.crm + '<br>Atendimento: ' + prof.shifts;
-  }
-
-  function renderDayChips() {
-    var prof = PROFESSIONALS[profSelect.value];
-    dayChipsEl.innerHTML = '';
-    var firstAvailable = '';
-
-    businessDays.forEach(function (dt) {
-      var iso = formatISO(dt);
-      var allowed = isDateAllowedForProf(prof, iso);
-      if (allowed && !firstAvailable) firstAvailable = iso;
-
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'day-chip';
-      btn.disabled = !allowed;
-      btn.dataset.date = iso;
-      btn.innerHTML = '<strong>' + WEEKDAYS_SHORT[dt.getDay()] + ' ' + String(dt.getDate()).padStart(2, '0') + '/' + MONTHS_SHORT[dt.getMonth()] + '</strong><span>' + (allowed ? 'Disponível' : 'Sem agenda') + '</span>';
-
-      btn.addEventListener('click', function () {
-        state.selectedDate = iso;
-        dateInput.value = iso;
-        state.selectedTime = '';
-        syncDayChipSelection();
-        renderSlots();
+    navMenu.querySelectorAll('a[href^="#"]').forEach(function (link) {
+      link.addEventListener("click", function () {
+        setMenuOpen(false);
       });
-
-      dayChipsEl.appendChild(btn);
     });
 
-    if (!state.selectedDate || !isDateAllowedForProf(prof, state.selectedDate)) {
-      state.selectedDate = firstAvailable;
-      dateInput.value = firstAvailable;
-      state.selectedTime = '';
-    }
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") setMenuOpen(false);
+    });
 
-    if (businessDays.length) {
-      dateInput.min = formatISO(businessDays[0]);
-    }
+    document.addEventListener("click", function (e) {
+      if (navMenu.classList.contains("is-open") && !navMenu.contains(e.target) && !menuToggle.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    });
 
-    syncDayChipSelection();
-  }
-
-  function syncDayChipSelection() {
-    dayChipsEl.querySelectorAll('.day-chip').forEach(function (chip) {
-      chip.classList.toggle('is-selected', chip.dataset.date === state.selectedDate);
+    window.addEventListener("resize", function () {
+      if (window.innerWidth >= 768 && navMenu.classList.contains("is-open")) {
+        setMenuOpen(false);
+      }
     });
   }
 
-  function renderSlots() {
-    var prof = PROFESSIONALS[profSelect.value];
-    slotGridEl.innerHTML = '';
+  // Species Interactive Tabs
+  var speciesTabs = document.querySelectorAll(".species-tab");
+  var speciesPanels = document.querySelectorAll(".species-panel");
 
-    if (!state.selectedDate || !isDateAllowedForProf(prof, state.selectedDate)) {
-      slotGridEl.innerHTML = '<p style="grid-column:1/-1;color:var(--muted);font-size:.92rem;">Este profissional não atende neste dia. Escolha uma data disponível acima.</p>';
-      state.selectedTime = '';
-      return;
-    }
+  speciesTabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      var panelId = tab.getAttribute("aria-controls");
+      speciesTabs.forEach(function (t) {
+        t.classList.remove("is-active");
+        t.setAttribute("aria-selected", "false");
+      });
+      speciesPanels.forEach(function (p) {
+        p.classList.remove("is-active");
+        p.hidden = true;
+      });
+      tab.classList.add("is-active");
+      tab.setAttribute("aria-selected", "true");
+      var targetPanel = document.getElementById(panelId);
+      if (targetPanel) {
+        targetPanel.classList.add("is-active");
+        targetPanel.hidden = false;
+      }
+    });
+  });
 
-    var parts = state.selectedDate.split('-');
-    var dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-    var isSaturday = dt.getDay() === 6;
+  // Pre-fill species from species panel CTA buttons
+  var petSpeciesSelect = document.getElementById("pet-especie");
+  var petServiceSelect = document.getElementById("pet-servico");
+  var petDateInput = document.getElementById("pet-data");
 
-    ALL_SLOTS.forEach(function (slot) {
-      var afternoonOnSat = isSaturday && Number(slot.split(':')[0]) >= 12;
-      var occupied = afternoonOnSat || isSlotOccupied(prof.slug, state.selectedDate, slot);
+  if (petDateInput && !petDateInput.value) {
+    var tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    var yyyy = tomorrow.getFullYear();
+    var mm = String(tomorrow.getMonth() + 1).padStart(2, "0");
+    var dd = String(tomorrow.getDate()).padStart(2, "0");
+    petDateInput.value = yyyy + "-" + mm + "-" + dd;
+    petDateInput.min = yyyy + "-" + mm + "-" + dd;
+  }
 
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'slot-btn';
-      btn.textContent = slot;
-      btn.disabled = occupied;
-      if (state.selectedTime === slot && !occupied) {
-        btn.classList.add('is-selected');
+  document.querySelectorAll(".species-book-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var species = btn.getAttribute("data-species");
+      if (petSpeciesSelect && species) {
+        petSpeciesSelect.value = species;
+      }
+      if (petServiceSelect && species === "Gato") {
+        petServiceSelect.value = "Consulta Ala Cat-Friendly";
+      }
+      var ag = document.getElementById("agendamento");
+      if (ag) {
+        ag.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      var tutorField = document.getElementById("pet-tutor");
+      if (tutorField) {
+        setTimeout(function () { tutorField.focus(); }, 350);
+      }
+    });
+  });
+
+  // Pet Booking Form Submit -> Confirmation Card + WhatsApp
+  var petForm = document.getElementById("pet-booking-form");
+  var petConf = document.getElementById("pet-confirmation");
+  var petErr = document.getElementById("pet-form-error");
+  var petSummary = document.getElementById("pet-conf-summary");
+  var petWaLink = document.getElementById("pet-conf-wa");
+  var petReset = document.getElementById("pet-conf-reset");
+
+  function formatDateBR(isoDate) {
+    if (!isoDate || isoDate.indexOf("-") === -1) return isoDate;
+    var parts = isoDate.split("-");
+    return parts[2] + "/" + parts[1] + "/" + parts[0];
+  }
+
+  if (petForm && petConf && petSummary && petWaLink) {
+    petForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      var especie = (petForm.elements.especie.value || "").trim();
+      var servico = (petForm.elements.servico.value || "").trim();
+      var vet = (petForm.elements.veterinario.value || "").trim();
+      var dataRaw = (petForm.elements.data.value || "").trim();
+      var dataBR = formatDateBR(dataRaw);
+      var horario = (petForm.elements.horario.value || "").trim();
+      var tutor = (petForm.elements.tutor.value || "").trim();
+      var petNome = (petForm.elements.petNome.value || "").trim();
+      var telefone = (petForm.elements.telefone.value || "").trim();
+      var obs = (petForm.elements.observacoes.value || "").trim();
+
+      if (!tutor || !petNome || !telefone || !dataRaw) {
+        if (petErr) {
+          petErr.textContent = "Preencha o nome do tutor, nome do pet, WhatsApp/telefone e data preferida.";
+          petErr.hidden = false;
+        }
+        return;
       }
 
-      btn.addEventListener('click', function () {
-        state.selectedTime = slot;
-        slotGridEl.querySelectorAll('.slot-btn').forEach(function (b) {
-          b.classList.toggle('is-selected', b.textContent === slot);
-        });
-        errorBox.classList.remove('is-visible');
+      if (petErr) {
+        petErr.hidden = true;
+        petErr.textContent = "";
+      }
+
+      var rows = [
+        ["Tutor", tutor],
+        ["Pet", petNome],
+        ["Espécie", especie],
+        ["Serviço", servico],
+        ["Veterinário", vet],
+        ["Data e horário", dataBR + " às " + horario],
+        ["WhatsApp / Telefone", telefone]
+      ];
+      if (obs) rows.push(["Observações", obs]);
+
+      petSummary.innerHTML = "";
+      rows.forEach(function (pair) {
+        var row = document.createElement("div");
+        row.className = "conf-row";
+        var dt = document.createElement("dt");
+        dt.textContent = pair[0];
+        var dd = document.createElement("dd");
+        dd.textContent = pair[1];
+        row.appendChild(dt);
+        row.appendChild(dd);
+        petSummary.appendChild(row);
       });
 
-      slotGridEl.appendChild(btn);
+      var waLines = [
+        "Olá, Clínica Amigo Pet! Gostaria de agendar um atendimento:",
+        "Tutor: " + tutor,
+        "Pet: " + petNome + " (" + especie + ")",
+        "Serviço: " + servico,
+        "Profissional: " + vet,
+        "Data preferida: " + dataBR + " às " + horario,
+        "Telefone: " + telefone
+      ];
+      if (obs) waLines.push("Observações: " + obs);
+
+      var waUrl = openWhatsApp(waLines.join("\n"));
+      petWaLink.setAttribute("href", waUrl);
+
+      petForm.hidden = true;
+      petConf.hidden = false;
+      trackLead("pet_booking_form", especie + " - " + servico);
     });
   }
 
-  var params = new URLSearchParams(window.location.search);
-  var urlProf = params.get('prof');
-  if (urlProf && PROFESSIONALS[urlProf]) {
-    profSelect.value = urlProf;
-    specialtySelect.value = PROFESSIONALS[urlProf].specialty;
-  }
-
-  specialtySelect.addEventListener('change', function () {
-    var mappedProf = SPECIALTY_TO_PROF[specialtySelect.value];
-    if (mappedProf && PROFESSIONALS[mappedProf]) {
-      profSelect.value = mappedProf;
-      state.selectedTime = '';
-      updateProfInfo();
-      renderDayChips();
-      renderSlots();
-    }
-  });
-
-  profSelect.addEventListener('change', function () {
-    var prof = PROFESSIONALS[profSelect.value];
-    if (prof) {
-      specialtySelect.value = prof.specialty;
-      trackEvent('profissional_select', { professional: prof.name });
-    }
-    state.selectedTime = '';
-    updateProfInfo();
-    renderDayChips();
-    renderSlots();
-  });
-
-  dateInput.addEventListener('change', function () {
-    if (!dateInput.value) return;
-    state.selectedDate = dateInput.value;
-    state.selectedTime = '';
-    syncDayChipSelection();
-    renderSlots();
-  });
-
-  updateProfInfo();
-  renderDayChips();
-  renderSlots();
-
-  bookingForm.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var tutor = document.getElementById('bk-tutor').value.trim();
-    var phone = document.getElementById('bk-phone').value.trim();
-    var pet = document.getElementById('bk-pet').value.trim();
-    var notes = document.getElementById('bk-notes').value.trim();
-    var prof = PROFESSIONALS[profSelect.value];
-
-    if (!state.selectedDate || !isDateAllowedForProf(prof, state.selectedDate)) {
-      errorBox.textContent = 'Selecione um dia disponível na agenda de ' + prof.name + '.';
-      errorBox.classList.add('is-visible');
-      return;
-    }
-
-    if (!state.selectedTime) {
-      errorBox.textContent = 'Escolha um horário disponível para o atendimento do seu pet.';
-      errorBox.classList.add('is-visible');
-      return;
-    }
-
-    if (!tutor || !phone || !pet) {
-      errorBox.textContent = 'Preencha o nome do tutor, WhatsApp e nome/espécie do pet.';
-      errorBox.classList.add('is-visible');
-      return;
-    }
-
-    errorBox.classList.remove('is-visible');
-
-    var protocol = '#ADP-AP-' + String(Math.floor(100000 + Math.random() * 899999));
-    var dateDisplay = formatDisplayDate(state.selectedDate);
-
-    document.getElementById('rc-prof').textContent = prof.name;
-    document.getElementById('rc-specialty').textContent = specialtySelect.value;
-    document.getElementById('rc-datetime').textContent = dateDisplay + ' às ' + state.selectedTime;
-    document.getElementById('rc-protocol').textContent = protocol;
-    document.getElementById('rc-tutor').textContent = tutor;
-    document.getElementById('rc-pet').textContent = pet;
-    document.getElementById('rc-phone').textContent = phone;
-    document.getElementById('rc-notes').textContent = notes || 'Sem observações adicionais';
-    document.getElementById('rc-address').textContent = CLINIC_ADDRESS;
-
-    var waMessage =
-      'Olá! Gostaria de confirmar o pré-agendamento na Clínica Amigo Pet:\n' +
-      'Protocolo: ' + protocol + '\n' +
-      'Serviço: ' + specialtySelect.value + '\n' +
-      'Profissional: ' + prof.name + '\n' +
-      'Data e horário: ' + dateDisplay + ' às ' + state.selectedTime + '\n' +
-      'Tutor: ' + tutor + '\n' +
-      'Pet: ' + pet + '\n' +
-      'WhatsApp: ' + phone +
-      (notes ? '\nObservações: ' + notes : '');
-
-    var waBtn = document.getElementById('rc-wa-btn');
-    waBtn.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(waMessage);
-
-    receiptCard.classList.add('is-visible');
-    bookingForm.style.display = 'none';
-    receiptCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
-
-    trackEvent('agendamento_submit', {
-      protocol: protocol,
-      specialty: specialtySelect.value,
-      professional: prof.name,
-      date: state.selectedDate,
-      time: state.selectedTime
-    });
-  });
-
-  var resetBtn = document.getElementById('rc-edit-btn');
-  if (resetBtn) {
-    resetBtn.addEventListener('click', function () {
-      receiptCard.classList.remove('is-visible');
-      bookingForm.style.display = '';
+  if (petReset && petForm && petConf) {
+    petReset.addEventListener("click", function () {
+      petConf.hidden = true;
+      petForm.hidden = false;
     });
   }
 })();

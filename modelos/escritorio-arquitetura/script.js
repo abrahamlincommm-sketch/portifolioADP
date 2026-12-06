@@ -1,372 +1,346 @@
-window.dataLayer = window.dataLayer || [];
-function gtag() {
-  window.dataLayer.push(arguments);
-}
-gtag('js', new Date());
-gtag('config', 'G-DEMO000000');
-
 (function () {
-  var WA_NUMBER = '5589994756236';
-  var STUDIO_ADDRESS = 'Alameda Campinas, 802 · Conj. 11 · Jardim Paulista, São Paulo - SP (endereço ilustrativo)';
+  "use strict";
 
-  var PROFESSIONALS = {
-    larissa: {
-      slug: 'larissa',
-      name: 'Larissa Nogueira',
-      specialty: 'Arquitetura Residencial',
-      cau: 'CAU/SP A00000-0 · ilustrativo',
-      days: [1, 2, 3, 4, 5],
-      shifts: 'Seg a Sex · 09h às 18h',
-      satOnlyMorning: false
-    },
-    tiago: {
-      slug: 'tiago',
-      name: 'Tiago Ferraz',
-      specialty: 'Arquitetura Comercial e Obra',
-      cau: 'CAU/SP A00000-0 · ilustrativo',
-      days: [1, 3, 5, 6],
-      shifts: 'Seg, Qua e Sex (09h–18h) · Sáb (09h–12h)',
-      satOnlyMorning: true
-    },
-    marina: {
-      slug: 'marina',
-      name: 'Marina Sales',
-      specialty: 'Interiores e Marcenaria',
-      cau: 'CAU/SP A00000-0 · ilustrativo',
-      days: [2, 4, 5, 6],
-      shifts: 'Ter, Qui e Sex (09h–18h) · Sáb (09h–12h)',
-      satOnlyMorning: true
-    },
-    rafael: {
-      slug: 'rafael',
-      name: 'Rafael Pires',
-      specialty: 'Projetos Executivos e Compatibilização',
-      cau: 'CAU/SP A00000-0 · ilustrativo',
-      days: [1, 2, 3, 4, 5],
-      shifts: 'Seg a Sex · 09h às 18h',
-      satOnlyMorning: false
-    }
-  };
+  var WA_NUMBER = "5589994756236";
 
-  var SPECIALTY_TO_PROF = {
-    'Arquitetura Residencial': 'larissa',
-    'Arquitetura Comercial e Obra': 'tiago',
-    'Interiores e Marcenaria': 'marina',
-    'Projetos Executivos e Compatibilização': 'rafael',
-    'Estudo de Viabilidade e Reforma': 'larissa',
-    'Consultoria de Espaço Corporativo': 'tiago'
-  };
-
-  var ALL_SLOTS = ['09:00', '10:30', '11:30', '14:00', '15:30', '17:00'];
-  var WEEKDAYS_SHORT = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
-  var MONTHS_SHORT = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
-
-  function trackEvent(name, params) {
-    window.dataLayer.push(Object.assign({ event: name }, params || {}));
-  }
-
-  var toggle = document.querySelector('.nav-toggle');
-  var nav = document.querySelector('.site-nav');
-
-  function closeMenu() {
-    if (!toggle || !nav) return;
-    nav.classList.remove('is-open');
-    toggle.setAttribute('aria-expanded', 'false');
-  }
-
-  if (toggle && nav) {
-    toggle.addEventListener('click', function () {
-      var expanded = toggle.getAttribute('aria-expanded') === 'true';
-      toggle.setAttribute('aria-expanded', String(!expanded));
-      nav.classList.toggle('is-open', !expanded);
-    });
-
-    nav.querySelectorAll('a').forEach(function (link) {
-      link.addEventListener('click', closeMenu);
-    });
-
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') closeMenu();
-    });
-  }
-
-  document.querySelectorAll('a[href*="wa.me"]').forEach(function (el) {
-    el.addEventListener('click', function () {
-      trackEvent('whatsapp_click', {
-        source: el.classList.contains('wa') ? 'floating_button' : 'inline_cta'
+  function trackLead(method, detail) {
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "generate_lead", {
+        method: method,
+        detail: detail || "",
+        page_title: document.title
       });
+    }
+  }
+
+  function openWhatsApp(text) {
+    var url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text);
+    var opened = window.open(url, "_blank", "noopener");
+    if (!opened) {
+      window.location.href = url;
+    }
+    return url;
+  }
+
+  document.querySelectorAll('a[href*="wa.me"]').forEach(function (link) {
+    link.addEventListener("click", function () {
+      trackLead("whatsapp_click", link.textContent.trim());
     });
   });
 
-  var bookingForm = document.getElementById('booking-form');
-  if (!bookingForm) return;
+  // Mobile Menu Toggle
+  var menuToggle = document.querySelector(".menu-toggle");
+  var navMenu = document.getElementById("nav-menu");
 
-  var specialtySelect = document.getElementById('bk-specialty');
-  var profSelect = document.getElementById('bk-prof');
-  var scheduleInfo = document.getElementById('bk-prof-schedule');
-  var dayChipsEl = document.getElementById('bk-day-chips');
-  var dateInput = document.getElementById('bk-date');
-  var slotGridEl = document.getElementById('bk-slots');
-  var errorBox = document.getElementById('bk-error');
-  var receiptCard = document.getElementById('bk-receipt');
-
-  var state = {
-    selectedDate: '',
-    selectedTime: ''
-  };
-
-  function formatISO(date) {
-    var y = date.getFullYear();
-    var m = String(date.getMonth() + 1).padStart(2, '0');
-    var d = String(date.getDate()).padStart(2, '0');
-    return y + '-' + m + '-' + d;
+  function setMenuOpen(isOpen) {
+    if (!menuToggle || !navMenu) return;
+    navMenu.classList.toggle("is-open", isOpen);
+    menuToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    menuToggle.setAttribute("aria-label", isOpen ? "Fechar menu de navegação" : "Abrir menu de navegação");
   }
 
-  function formatDisplayDate(iso) {
-    var parts = iso.split('-');
-    var dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-    return WEEKDAYS_SHORT[dt.getDay()] + ', ' + parts[2] + '/' + parts[1] + '/' + parts[0];
-  }
+  if (menuToggle && navMenu) {
+    menuToggle.addEventListener("click", function () {
+      setMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true");
+    });
 
-  function getNextBusinessDays(count) {
-    var list = [];
-    var cursor = new Date();
-    cursor.setHours(12, 0, 0, 0);
-    while (list.length < count) {
-      cursor.setDate(cursor.getDate() + 1);
-      if (cursor.getDay() !== 0) {
-        list.push(new Date(cursor.getTime()));
+    navMenu.querySelectorAll('a[href^="#"]').forEach(function (link) {
+      link.addEventListener("click", function () {
+        setMenuOpen(false);
+      });
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") setMenuOpen(false);
+    });
+
+    document.addEventListener("click", function (e) {
+      if (navMenu.classList.contains("is-open") && !navMenu.contains(e.target) && !menuToggle.contains(e.target)) {
+        setMenuOpen(false);
       }
-    }
-    return list;
+    });
+
+    window.addEventListener("resize", function () {
+      if (window.innerWidth >= 768 && navMenu.classList.contains("is-open")) {
+        setMenuOpen(false);
+      }
+    });
   }
 
-  var businessDays = getNextBusinessDays(10);
+  // Portfolio Category Filters
+  var filterPills = document.querySelectorAll(".filter-pill");
+  var projectCards = document.querySelectorAll(".project-card");
 
-  function isSlotOccupied(profSlug, isoDate, slot) {
-    var seedStr = 'arq|' + profSlug + '|' + isoDate + '|' + slot;
-    var hash = 0;
-    for (var i = 0; i < seedStr.length; i++) {
-      hash = (hash * 29 + seedStr.charCodeAt(i)) % 983;
-    }
-    return hash % 5 === 0;
-  }
-
-  function isDateAllowedForProf(prof, iso) {
-    var parts = iso.split('-');
-    var dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-    return prof.days.indexOf(dt.getDay()) !== -1;
-  }
-
-  function updateProfInfo() {
-    var prof = PROFESSIONALS[profSelect.value];
-    if (!prof) return;
-    scheduleInfo.innerHTML = '<strong>' + prof.name + '</strong> · ' + prof.cau + '<br>Reuniões: ' + prof.shifts;
-  }
-
-  function renderDayChips() {
-    var prof = PROFESSIONALS[profSelect.value];
-    dayChipsEl.innerHTML = '';
-    var firstAvailable = '';
-
-    businessDays.forEach(function (dt) {
-      var iso = formatISO(dt);
-      var allowed = isDateAllowedForProf(prof, iso);
-      if (allowed && !firstAvailable) firstAvailable = iso;
-
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'day-chip';
-      btn.disabled = !allowed;
-      btn.dataset.date = iso;
-      btn.innerHTML = '<strong>' + WEEKDAYS_SHORT[dt.getDay()] + ' ' + String(dt.getDate()).padStart(2, '0') + '/' + MONTHS_SHORT[dt.getMonth()] + '</strong><span>' + (allowed ? 'Disponível' : 'Sem agenda') + '</span>';
-
-      btn.addEventListener('click', function () {
-        state.selectedDate = iso;
-        dateInput.value = iso;
-        state.selectedTime = '';
-        syncDayChipSelection();
-        renderSlots();
+  filterPills.forEach(function (pill) {
+    pill.addEventListener("click", function () {
+      var cat = pill.getAttribute("data-cat");
+      filterPills.forEach(function (p) {
+        p.classList.remove("is-active");
       });
+      pill.classList.add("is-active");
 
-      dayChipsEl.appendChild(btn);
+      projectCards.forEach(function (card) {
+        var match = cat === "todos" || card.getAttribute("data-category") === cat;
+        card.hidden = !match;
+      });
     });
+  });
 
-    if (!state.selectedDate || !isDateAllowedForProf(prof, state.selectedDate)) {
-      state.selectedDate = firstAvailable;
-      dateInput.value = firstAvailable;
-      state.selectedTime = '';
+  // 6 Projects Registry + Secondary Schematic Floorplan SVGs
+  var PROJECTS = {
+    "casa-patio": {
+      title: "Casa Pátio",
+      category: "Residencial",
+      img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80",
+      alt: "Casa Pátio — fachada contemporânea e pátio central (imagem ilustrativa)",
+      summary: "Residência térrea organizada em U ao redor de um pátio central ajardinado, garantindo privacidade urbana, iluminação natural abundante e ventilação cruzada em todos os dormitórios.",
+      area: "340 m²",
+      local: "Alto de Pinheiros, São Paulo (ilustrativo)",
+      ano: "2025",
+      escopo: "Arquitetura + Interiores + Executivo BIM",
+      materiais: "Concreto aparente ripado, freijó natural, caixilho alumínio preto e pedra natural",
+      formType: "Casa nova (terreno)",
+      planSvg: '<svg viewBox="0 0 360 110" fill="none"><rect x="14" y="10" width="332" height="90" stroke="#141413" stroke-width="2" fill="#FFFFFF"/><rect x="115" y="32" width="130" height="46" fill="#E6F2C5" stroke="#141413" stroke-dasharray="4 3"/><text x="180" y="59" text-anchor="middle" fill="#141413" font-size="10" font-family="DM Sans,sans-serif" font-weight="700">PÁTIO CENTRAL</text><line x1="115" y1="10" x2="115" y2="100" stroke="#141413" stroke-width="1.5"/><line x1="245" y1="10" x2="245" y2="100" stroke="#141413" stroke-width="1.5"/><text x="64" y="59" text-anchor="middle" fill="#565650" font-size="9" font-family="DM Sans,sans-serif">ÁREA ÍNTIMA</text><text x="296" y="59" text-anchor="middle" fill="#565650" font-size="9" font-family="DM Sans,sans-serif">SOCIAL</text></svg>'
+    },
+    "residencia-mirante": {
+      title: "Residência Mirante",
+      category: "Residencial",
+      img: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80",
+      alt: "Residência Mirante — casa em terreno em declive (imagem ilustrativa)",
+      summary: "Implantada em dois pavimentos que acompanham o desnível original do terreno, reduzindo movimentação de terra e abrindo a sala de estar para a copa das árvores.",
+      area: "410 m²",
+      local: "Granja Viana, Cotia - SP (ilustrativo)",
+      ano: "2024",
+      escopo: "Arquitetura + Compatibilização Estrutural",
+      materiais: "Estrutura metálica, cumaru certificado, vidro duplo de controle solar",
+      formType: "Casa nova (terreno)",
+      planSvg: '<svg viewBox="0 0 360 110" fill="none"><rect x="20" y="12" width="150" height="86" stroke="#141413" stroke-width="2" fill="#FFFFFF"/><rect x="190" y="12" width="150" height="86" stroke="#141413" stroke-width="2" fill="#FFFFFF"/><rect x="150" y="42" width="60" height="26" fill="#B8E62E" stroke="#141413" stroke-width="1.5"/><text x="85" y="59" text-anchor="middle" fill="#565650" font-size="9" font-family="DM Sans,sans-serif">BLOCO TÉRREO</text><text x="275" y="59" text-anchor="middle" fill="#565650" font-size="9" font-family="DM Sans,sans-serif">MIRANTE SUPERIOR</text></svg>'
+    },
+    "ap-jardins": {
+      title: "Reforma Ap. Jardins",
+      category: "Interiores",
+      img: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=80",
+      alt: "Reforma Ap. Jardins — estar integrado (imagem ilustrativa)",
+      summary: "Reforma integral de apartamento dos anos 1980 com demolição de alvenarias não estruturais para integrar cozinha, jantar e estar ao redor de uma ilha única.",
+      area: "185 m²",
+      local: "Jardins, São Paulo (ilustrativo)",
+      ano: "2025",
+      escopo: "Interiores + Executivo + Acompanhamento de Obra",
+      materiais: "Lâmina natural de carvalho, quartzito escovado, piso monolítico cimentício",
+      formType: "Reforma residencial / Apartamento",
+      planSvg: '<svg viewBox="0 0 360 110" fill="none"><rect x="24" y="12" width="312" height="86" stroke="#141413" stroke-width="2" fill="#FFFFFF"/><line x1="160" y1="12" x2="160" y2="98" stroke="#141413" stroke-dasharray="3 3"/><rect x="180" y="34" width="76" height="22" fill="#B8E62E" stroke="#141413"/><text x="92" y="59" text-anchor="middle" fill="#565650" font-size="9" font-family="DM Sans,sans-serif">SUÍTES</text><text x="256" y="76" text-anchor="middle" fill="#565650" font-size="9" font-family="DM Sans,sans-serif">ESTAR + COZINHA INTEGRADOS</text></svg>'
+    },
+    "apartamento-luz": {
+      title: "Apartamento Luz",
+      category: "Interiores",
+      img: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80",
+      alt: "Apartamento Luz — sala iluminada (imagem ilustrativa)",
+      summary: "Planta reconfigurada para otimizar circulação sem corredores longos, ampliando a sala de leitura e integrando marcenaria técnica para home office silencioso.",
+      area: "128 m²",
+      local: "Vila Mariana, São Paulo (ilustrativo)",
+      ano: "2024",
+      escopo: "Interiores + Detalhamento de Marcenaria",
+      materiais: "Taco restaurado, laca fosca mineral, perfis lineares de iluminação indireta",
+      formType: "Reforma residencial / Apartamento",
+      planSvg: '<svg viewBox="0 0 360 110" fill="none"><rect x="30" y="12" width="300" height="86" stroke="#141413" stroke-width="2" fill="#FFFFFF"/><line x1="190" y1="12" x2="190" y2="98" stroke="#141413" stroke-width="1.5"/><line x1="190" y1="55" x2="330" y2="55" stroke="#141413" stroke-width="1.5"/><text x="110" y="59" text-anchor="middle" fill="#565650" font-size="9" font-family="DM Sans,sans-serif">LIVING AMPLIADO</text><text x="260" y="38" text-anchor="middle" fill="#565650" font-size="9" font-family="DM Sans,sans-serif">HOME OFFICE</text><text x="260" y="80" text-anchor="middle" fill="#565650" font-size="9" font-family="DM Sans,sans-serif">SUÍTE</text></svg>'
+    },
+    "consultorio-prisma": {
+      title: "Consultório Prisma",
+      category: "Comercial",
+      img: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80",
+      alt: "Consultório Prisma — recepção comercial (imagem ilustrativa)",
+      summary: "Conjunto comercial convertido em clínica multidisciplinar com 4 salas de atendimento, isolamento acústico entre divisórias e recepção acolhedora com iluminação quente.",
+      area: "220 m²",
+      local: "Bela Vista, São Paulo (ilustrativo)",
+      ano: "2025",
+      escopo: "Arquitetura Comercial + Aprovação Condominial + Obra",
+      materiais: "Drywall acústico duplo, painéis ripados, vinílico hospitalar e iluminação dimerizável",
+      formType: "Arquitetura comercial / Clínica / Loja",
+      planSvg: '<svg viewBox="0 0 360 110" fill="none"><rect x="20" y="12" width="320" height="86" stroke="#141413" stroke-width="2" fill="#FFFFFF"/><line x1="120" y1="12" x2="120" y2="98" stroke="#141413" stroke-width="1.5"/><line x1="120" y1="55" x2="340" y2="55" stroke="#141413" stroke-width="1.5"/><line x1="230" y1="12" x2="230" y2="98" stroke="#141413" stroke-width="1.5"/><text x="70" y="59" text-anchor="middle" fill="#141413" font-size="9" font-family="DM Sans,sans-serif" font-weight="700">RECEPÇÃO</text><text x="175" y="38" text-anchor="middle" fill="#565650" font-size="8.5" font-family="DM Sans,sans-serif">SALA 01</text><text x="285" y="38" text-anchor="middle" fill="#565650" font-size="8.5" font-family="DM Sans,sans-serif">SALA 02</text><text x="175" y="80" text-anchor="middle" fill="#565650" font-size="8.5" font-family="DM Sans,sans-serif">SALA 03</text><text x="285" y="80" text-anchor="middle" fill="#565650" font-size="8.5" font-family="DM Sans,sans-serif">APOIO</text></svg>'
+    },
+    "casa-brisa": {
+      title: "Casa Brisa",
+      category: "Residencial",
+      img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80",
+      alt: "Casa Brisa — residência com varanda e piscina (imagem ilustrativa)",
+      summary: "Casa de veraneio e moradia permanente desenhada com grandes beirais de proteção térmica, varanda gourmet integrada à piscina e paisagismo nativo de baixa manutenção.",
+      area: "295 m²",
+      local: "Itu, São Paulo (ilustrativo)",
+      ano: "2024",
+      escopo: "Arquitetura + Paisagismo Integrado",
+      materiais: "Alvenaria branca texturizada, brises em madeira itaúba, deck ecológico e fulget",
+      formType: "Casa nova (terreno)",
+      planSvg: '<svg viewBox="0 0 360 110" fill="none"><rect x="20" y="12" width="320" height="86" stroke="#141413" stroke-width="2" fill="#FFFFFF"/><rect x="44" y="64" width="160" height="24" fill="#DFF0FA" stroke="#141413"/><line x1="20" y1="54" x2="340" y2="54" stroke="#141413" stroke-dasharray="4 3"/><text x="180" y="37" text-anchor="middle" fill="#565650" font-size="9" font-family="DM Sans,sans-serif">VARANDA + PAVILHÃO PRINCIPAL</text><text x="124" y="80" text-anchor="middle" fill="#141413" font-size="8.5" font-family="DM Sans,sans-serif" font-weight="700">PISCINA LINEAR</text></svg>'
     }
+  };
 
-    if (businessDays.length) {
-      dateInput.min = formatISO(businessDays[0]);
+  var modal = document.getElementById("project-modal");
+  var modalTitle = document.getElementById("modal-title");
+  var modalCat = document.getElementById("modal-category");
+  var modalImg = document.getElementById("modal-img");
+  var modalSummary = document.getElementById("modal-summary");
+  var modalArea = document.getElementById("modal-area");
+  var modalLocal = document.getElementById("modal-local");
+  var modalAno = document.getElementById("modal-ano");
+  var modalEscopo = document.getElementById("modal-escopo");
+  var modalMateriais = document.getElementById("modal-materiais");
+  var modalPlanSvg = document.getElementById("modal-plan-svg");
+  var modalClose = document.getElementById("modal-close");
+  var modalQuoteBtn = document.getElementById("modal-quote-btn");
+  var currentProject = null;
+
+  function openProjectModal(projectId) {
+    var data = PROJECTS[projectId];
+    if (!data || !modal) return;
+    currentProject = data;
+
+    if (modalTitle) modalTitle.textContent = data.title;
+    if (modalCat) modalCat.textContent = data.category;
+    if (modalImg) {
+      modalImg.src = data.img;
+      modalImg.alt = data.alt;
     }
+    if (modalSummary) modalSummary.textContent = data.summary;
+    if (modalArea) modalArea.textContent = data.area;
+    if (modalLocal) modalLocal.textContent = data.local;
+    if (modalAno) modalAno.textContent = data.ano;
+    if (modalEscopo) modalEscopo.textContent = data.escopo;
+    if (modalMateriais) modalMateriais.textContent = data.materiais;
+    if (modalPlanSvg) modalPlanSvg.innerHTML = data.planSvg;
 
-    syncDayChipSelection();
+    if (typeof modal.showModal === "function") {
+      modal.showModal();
+    } else {
+      modal.setAttribute("open", "");
+    }
   }
 
-  function syncDayChipSelection() {
-    dayChipsEl.querySelectorAll('.day-chip').forEach(function (chip) {
-      chip.classList.toggle('is-selected', chip.dataset.date === state.selectedDate);
+  function closeProjectModal() {
+    if (!modal) return;
+    if (typeof modal.close === "function") {
+      modal.close();
+    } else {
+      modal.removeAttribute("open");
+    }
+  }
+
+  document.querySelectorAll("[data-project]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      openProjectModal(btn.getAttribute("data-project"));
+    });
+  });
+
+  if (modalClose) {
+    modalClose.addEventListener("click", closeProjectModal);
+  }
+
+  if (modal) {
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) {
+        closeProjectModal();
+      }
     });
   }
 
-  function renderSlots() {
-    var prof = PROFESSIONALS[profSelect.value];
-    slotGridEl.innerHTML = '';
+  if (modalQuoteBtn) {
+    modalQuoteBtn.addEventListener("click", function () {
+      var proj = currentProject;
+      closeProjectModal();
+      var tipoSelect = document.getElementById("arch-tipo");
+      var msgField = document.getElementById("arch-mensagem");
+      if (proj && tipoSelect) {
+        tipoSelect.value = proj.formType;
+      }
+      if (proj && msgField && !msgField.value.trim()) {
+        msgField.value = "Gostaria de conversar sobre um projeto com referência em " + proj.title + " (" + proj.area + ").";
+      }
+      var contato = document.getElementById("contato");
+      if (contato) contato.scrollIntoView({ behavior: "smooth", block: "start" });
+      var nomeField = document.getElementById("arch-nome");
+      if (nomeField) setTimeout(function () { nomeField.focus(); }, 350);
+    });
+  }
 
-    if (!state.selectedDate || !isDateAllowedForProf(prof, state.selectedDate)) {
-      slotGridEl.innerHTML = '<p style="grid-column:1/-1;color:var(--muted);font-size:.92rem;">Este arquiteto não possui horários para reuniões neste dia. Escolha uma data disponível acima.</p>';
-      state.selectedTime = '';
-      return;
-    }
+  // Meeting Form Submit -> Confirmation Card + WhatsApp
+  var archForm = document.getElementById("arch-form");
+  var archConf = document.getElementById("arch-confirmation");
+  var archErr = document.getElementById("arch-error");
+  var archSummary = document.getElementById("arch-conf-summary");
+  var archWaLink = document.getElementById("arch-conf-wa");
+  var archReset = document.getElementById("arch-conf-reset");
 
-    var parts = state.selectedDate.split('-');
-    var dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-    var isSaturday = dt.getDay() === 6;
+  if (archForm && archConf && archSummary && archWaLink) {
+    archForm.addEventListener("submit", function (e) {
+      e.preventDefault();
 
-    ALL_SLOTS.forEach(function (slot) {
-      var afternoonOnSat = isSaturday && Number(slot.split(':')[0]) >= 12;
-      var occupied = afternoonOnSat || isSlotOccupied(prof.slug, state.selectedDate, slot);
+      var nome = (archForm.elements.nome.value || "").trim();
+      var telefone = (archForm.elements.telefone.value || "").trim();
+      var tipo = (archForm.elements.tipo.value || "").trim();
+      var area = (archForm.elements.area.value || "").trim();
+      var cidade = (archForm.elements.cidade.value || "").trim();
+      var formato = (archForm.elements.formato.value || "").trim();
+      var mensagem = (archForm.elements.mensagem.value || "").trim();
 
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'slot-btn';
-      btn.textContent = slot;
-      btn.disabled = occupied;
-      if (state.selectedTime === slot && !occupied) {
-        btn.classList.add('is-selected');
+      if (!nome || !telefone || !mensagem) {
+        if (archErr) {
+          archErr.textContent = "Por favor, preencha seu nome, WhatsApp/telefone e os objetivos do projeto.";
+          archErr.hidden = false;
+        }
+        return;
       }
 
-      btn.addEventListener('click', function () {
-        state.selectedTime = slot;
-        slotGridEl.querySelectorAll('.slot-btn').forEach(function (b) {
-          b.classList.toggle('is-selected', b.textContent === slot);
-        });
-        errorBox.classList.remove('is-visible');
+      if (archErr) {
+        archErr.hidden = true;
+        archErr.textContent = "";
+      }
+
+      var rows = [
+        ["Nome", nome],
+        ["WhatsApp / Telefone", telefone],
+        ["Tipo de projeto", tipo],
+        ["Área aproximada", area || "A definir"],
+        ["Bairro / Cidade", cidade || "A informar"],
+        ["Formato", formato],
+        ["Objetivos", mensagem]
+      ];
+
+      archSummary.innerHTML = "";
+      rows.forEach(function (pair) {
+        var row = document.createElement("div");
+        row.className = "conf-row";
+        var dt = document.createElement("dt");
+        dt.textContent = pair[0];
+        var dd = document.createElement("dd");
+        dd.textContent = pair[1];
+        row.appendChild(dt);
+        row.appendChild(dd);
+        archSummary.appendChild(row);
       });
 
-      slotGridEl.appendChild(btn);
+      var waLines = [
+        "Olá, Studio Linha Arquitetos! Gostaria de agendar uma reunião inicial:",
+        "Nome: " + nome,
+        "Telefone: " + telefone,
+        "Tipo de projeto: " + tipo,
+        "Área aproximada: " + (area || "A definir"),
+        "Local do imóvel: " + (cidade || "A informar"),
+        "Formato preferido: " + formato,
+        "Objetivos: " + mensagem
+      ];
+
+      var waUrl = openWhatsApp(waLines.join("\n"));
+      archWaLink.setAttribute("href", waUrl);
+
+      archForm.hidden = true;
+      archConf.hidden = false;
+      trackLead("arch_meeting_form", tipo);
     });
   }
 
-  var params = new URLSearchParams(window.location.search);
-  var urlProf = params.get('prof');
-  if (urlProf && PROFESSIONALS[urlProf]) {
-    profSelect.value = urlProf;
-    specialtySelect.value = PROFESSIONALS[urlProf].specialty;
-  }
-
-  specialtySelect.addEventListener('change', function () {
-    var mappedProf = SPECIALTY_TO_PROF[specialtySelect.value];
-    if (mappedProf && PROFESSIONALS[mappedProf]) {
-      profSelect.value = mappedProf;
-      state.selectedTime = '';
-      updateProfInfo();
-      renderDayChips();
-      renderSlots();
-    }
-  });
-
-  profSelect.addEventListener('change', function () {
-    var prof = PROFESSIONALS[profSelect.value];
-    if (prof) {
-      specialtySelect.value = prof.specialty;
-      trackEvent('profissional_select', { professional: prof.name });
-    }
-    state.selectedTime = '';
-    updateProfInfo();
-    renderDayChips();
-    renderSlots();
-  });
-
-  dateInput.addEventListener('change', function () {
-    if (!dateInput.value) return;
-    state.selectedDate = dateInput.value;
-    state.selectedTime = '';
-    syncDayChipSelection();
-    renderSlots();
-  });
-
-  updateProfInfo();
-  renderDayChips();
-  renderSlots();
-
-  bookingForm.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var name = document.getElementById('bk-name').value.trim();
-    var phone = document.getElementById('bk-phone').value.trim();
-    var property = document.getElementById('bk-property').value.trim();
-    var mode = document.getElementById('bk-mode').value;
-    var details = document.getElementById('bk-details').value.trim();
-    var prof = PROFESSIONALS[profSelect.value];
-
-    if (!state.selectedDate || !isDateAllowedForProf(prof, state.selectedDate)) {
-      errorBox.textContent = 'Selecione um dia disponível na agenda de ' + prof.name + '.';
-      errorBox.classList.add('is-visible');
-      return;
-    }
-
-    if (!state.selectedTime) {
-      errorBox.textContent = 'Escolha um dos horários disponíveis para a reunião inicial.';
-      errorBox.classList.add('is-visible');
-      return;
-    }
-
-    if (!name || !phone || !property) {
-      errorBox.textContent = 'Preencha seu nome, WhatsApp e o tipo de imóvel / metragem aproximada.';
-      errorBox.classList.add('is-visible');
-      return;
-    }
-
-    errorBox.classList.remove('is-visible');
-
-    var protocol = '#ADP-SL-' + String(Math.floor(100000 + Math.random() * 899999));
-    var dateDisplay = formatDisplayDate(state.selectedDate);
-
-    document.getElementById('rc-protocol').textContent = protocol;
-    document.getElementById('rc-prof').textContent = prof.name;
-    document.getElementById('rc-specialty').textContent = specialtySelect.value;
-    document.getElementById('rc-datetime').textContent = dateDisplay + ' às ' + state.selectedTime;
-    document.getElementById('rc-client').textContent = name + ' · ' + mode;
-    document.getElementById('rc-property').textContent = property;
-    document.getElementById('rc-phone').textContent = phone;
-    document.getElementById('rc-notes').textContent = details || 'Sem detalhes adicionais informados';
-    document.getElementById('rc-address').textContent = mode.indexOf('Vídeo') !== -1 ? 'Reunião por videoconferência (link enviado após confirmação)' : STUDIO_ADDRESS;
-
-    var waMessage =
-      'Olá! Gostaria de confirmar minha reunião inicial no Studio Linha Arquitetos:\n' +
-      'Protocolo: ' + protocol + '\n' +
-      'Escopo: ' + specialtySelect.value + '\n' +
-      'Arquiteto(a): ' + prof.name + '\n' +
-      'Data e horário: ' + dateDisplay + ' às ' + state.selectedTime + '\n' +
-      'Modalidade: ' + mode + '\n' +
-      'Cliente: ' + name + '\n' +
-      'Imóvel / metragem: ' + property + '\n' +
-      'WhatsApp: ' + phone +
-      (details ? '\nDetalhes: ' + details : '');
-
-    var waBtn = document.getElementById('rc-wa-btn');
-    waBtn.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(waMessage);
-
-    receiptCard.classList.add('is-visible');
-    bookingForm.style.display = 'none';
-    receiptCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
-
-    trackEvent('agendamento_submit', {
-      protocol: protocol,
-      specialty: specialtySelect.value,
-      professional: prof.name,
-      date: state.selectedDate,
-      time: state.selectedTime
-    });
-  });
-
-  var resetBtn = document.getElementById('rc-edit-btn');
-  if (resetBtn) {
-    resetBtn.addEventListener('click', function () {
-      receiptCard.classList.remove('is-visible');
-      bookingForm.style.display = '';
+  if (archReset && archForm && archConf) {
+    archReset.addEventListener("click", function () {
+      archConf.hidden = true;
+      archForm.hidden = false;
     });
   }
 })();

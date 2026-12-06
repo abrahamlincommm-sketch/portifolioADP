@@ -75,6 +75,7 @@
         <a href="#temas">Temas</a>
         <a href="#duvidas">Dúvidas</a>
         <a href="#sobre">Quem acompanha</a>
+        <a href="#localizacao">Consultório</a>
         <a class="nav-cta" href="#contato">Agendar conversa</a>
       </nav>
     </div>
@@ -231,53 +232,18 @@
       </div>
     </section>
 
-    <!-- 6. Consultório, Horários, Mapa & Formulário discreto -->
+    <!-- 6. Formulário discreto e acolhedor -->
     <section id="contato" class="section">
-      <div class="container contact-wrap">
-        <div class="clinic-side">
-          <p class="eyebrow">Consultório &amp; Horários</p>
-          <h2>Onde acontecem os atendimentos</h2>
-          <p class="clinic-address">Rua Oscar Freire, 840, Sala 12 · Jardins, São Paulo/SP (endereço ilustrativo)</p>
-
-          <div class="map-frame">
-            <div class="map-skeleton" aria-hidden="true">
-              <svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-                <rect width="600" height="340" fill="#EFEAE1"/>
-                <path d="M0 84 H600 M0 176 H600 M0 264 H600" stroke="#FAF8F4" stroke-width="11"/>
-                <path d="M110 0 V340 M245 0 V340 M395 0 V340 M515 0 V340" stroke="#FAF8F4" stroke-width="11"/>
-                <path d="M0 218 L600 112" stroke="#FFFFFF" stroke-width="14"/>
-                <rect x="132" y="102" width="96" height="58" rx="6" fill="#E4DDD1"/>
-                <rect x="268" y="192" width="108" height="56" rx="6" fill="#E4DDD1"/>
-                <rect x="415" y="100" width="84" height="58" rx="6" fill="#E4DDD1"/>
-                <circle cx="300" cy="156" r="24" fill="rgba(67,104,86,0.18)"/>
-                <path d="M300 126c-10.5 0-19 8.5-19 19 0 14.2 19 33 19 33s19-18.8 19-33c0-10.5-8.5-19-19-19zm0 25.5a6.5 6.5 0 1 1 0-13 6.5 6.5 0 0 1 0 13z" fill="#436856"/>
-              </svg>
-              <span class="map-skeleton-label">Mapa interativo · Rua Oscar Freire, 840 — Jardins, São Paulo (ilustrativo)</span>
-            </div>
-            <iframe title="Mapa de localização" src="https://maps.google.com/maps?q=-23.5614,-46.6559&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-          </div>
-
-          <dl class="hours-list">
-            <div>
-              <dt>Segunda a sexta</dt>
-              <dd>08h00 às 19h00 · presencial e online</dd>
-            </div>
-            <div>
-              <dt>Sábados</dt>
-              <dd>09h00 às 13h00 · horários selecionados</dd>
-            </div>
-            <div>
-              <dt>Avaliações no Perfil da Empresa no Google</dt>
-              <dd>Espaço demonstrativo pronto para integração de informações do consultório</dd>
-            </div>
-          </dl>
+      <div class="container contact-centered">
+        <div class="contact-centered-head">
+          <p class="eyebrow">Contato Discreto</p>
+          <h2>Um primeiro passo tranquilo</h2>
+          <p class="form-intro">Você só precisa informar seu nome. Se preferir, conte brevemente o que procura ou a preferência entre presencial e online.</p>
         </div>
 
-        <div class="form-side">
+        <div class="form-side form-card-centered">
           <form id="contact-form" class="quiet-form" novalidate>
-            <p class="eyebrow">Contato Discreto</p>
             <h3>Agendar primeira conversa</h3>
-            <p class="form-intro">Você só precisa informar seu nome. Se preferir, conte brevemente o que procura ou a preferência entre presencial e online.</p>
 
             <div class="field">
               <label for="psi-nome">Seu nome *</label>
@@ -319,20 +285,66 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <strong>Marina Costa · Psicóloga Clínica</strong>
-        <p class="footer-sub">CRP 00/00000 · registro ilustrativo · Presencial e Online</p>
+  <footer class="site-footer" id="localizacao">
+    <div class="container">
+      <div class="footer-location">
+        <div class="clinic-side">
+          <p class="eyebrow">Consultório &amp; Horários</p>
+          <h2>Onde acontecem os atendimentos</h2>
+          <p class="clinic-address">Rua Oscar Freire, 840, Sala 12 · Jardins, São Paulo/SP (endereço ilustrativo)</p>
+
+          <dl class="hours-list">
+            <div>
+              <dt>Segunda a sexta</dt>
+              <dd>08h00 às 19h00 · presencial e online</dd>
+            </div>
+            <div>
+              <dt>Sábados</dt>
+              <dd>09h00 às 13h00 · horários selecionados</dd>
+            </div>
+            <div>
+              <dt>Google Maps</dt>
+              <dd><a class="google-profile-link" href="https://www.google.com/maps/search/?api=1&amp;query=-23.5614,-46.6559" target="_blank" rel="noopener">Perfil da Empresa no Google</a> (espaço ilustrativo)</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="footer-map-col">
+          <div class="map-frame">
+            <div class="map-skeleton" aria-hidden="true">
+              <svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                <rect width="600" height="340" fill="#EFEAE1"/>
+                <path d="M0 84 H600 M0 176 H600 M0 264 H600" stroke="#FAF8F4" stroke-width="11"/>
+                <path d="M110 0 V340 M245 0 V340 M395 0 V340 M515 0 V340" stroke="#FAF8F4" stroke-width="11"/>
+                <path d="M0 218 L600 112" stroke="#FFFFFF" stroke-width="14"/>
+                <rect x="132" y="102" width="96" height="58" rx="6" fill="#E4DDD1"/>
+                <rect x="268" y="192" width="108" height="56" rx="6" fill="#E4DDD1"/>
+                <rect x="415" y="100" width="84" height="58" rx="6" fill="#E4DDD1"/>
+                <circle cx="300" cy="156" r="24" fill="rgba(67,104,86,0.18)"/>
+                <path d="M300 126c-10.5 0-19 8.5-19 19 0 14.2 19 33 19 33s19-18.8 19-33c0-10.5-8.5-19-19-19zm0 25.5a6.5 6.5 0 1 1 0-13 6.5 6.5 0 0 1 0 13z" fill="#436856"/>
+              </svg>
+              <span class="map-skeleton-label">Mapa interativo · Rua Oscar Freire, 840 — Jardins, São Paulo (ilustrativo)</span>
+            </div>
+            <iframe title="Mapa de localização" src="https://maps.google.com/maps?q=-23.5614,-46.6559&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
       </div>
-      <nav class="footer-nav" aria-label="Links do rodapé">
-        <a href="#primeira-sessao">Primeira sessão</a>
-        <a href="#temas">Temas</a>
-        <a href="#duvidas">Dúvidas</a>
-        <a href="#sobre">Quem acompanha</a>
-        <a href="#contato">Contato</a>
-      </nav>
-      <p class="footer-note">Modelo de demonstração · Profissional, endereço, fotos e dados meramente ilustrativos.</p>
+
+      <div class="footer-inner">
+        <div>
+          <strong>Marina Costa · Psicóloga Clínica</strong>
+          <p class="footer-sub">CRP 00/00000 · registro ilustrativo · Presencial e Online</p>
+        </div>
+        <nav class="footer-nav" aria-label="Links do rodapé">
+          <a href="#primeira-sessao">Primeira sessão</a>
+          <a href="#temas">Temas</a>
+          <a href="#duvidas">Dúvidas</a>
+          <a href="#sobre">Quem acompanha</a>
+          <a href="#contato">Contato</a>
+          <a href="#localizacao">Consultório</a>
+        </nav>
+        <p class="footer-note">Modelo de demonstração · Profissional, endereço, fotos e dados meramente ilustrativos.</p>
+      </div>
     </div>
   </footer>
 

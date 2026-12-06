@@ -761,7 +761,54 @@ p {
   padding-left: 18px;
 }
 
-/* 3-Step Guided Plan Builder */
+/* 3-Step Guided Plan Builder + Direct Plan Alternative */
+.plan-options-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.plan-options-grid > * {
+  min-width: 0;
+}
+
+.plan-mode-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--olive-soft);
+  color: #2E4828;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.plan-mode-tag.plum {
+  background: #F6E9F1;
+  color: var(--plum-dark);
+}
+
+.direct-plan-head {
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.direct-plan-head h3 {
+  font-size: 25px;
+  margin-bottom: 6px;
+}
+
+.direct-plan-head p {
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
 .guided-card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -1131,6 +1178,72 @@ p {
   color: var(--muted);
 }
 
+/* Editorial FAQ */
+.faq-list {
+  display: grid;
+  gap: 12px;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.faq-list details {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px 22px;
+  transition: border-color 0.18s, box-shadow 0.18s;
+}
+
+.faq-list details[open] {
+  border-color: var(--plum);
+  box-shadow: var(--shadow-sm);
+}
+
+.faq-list summary {
+  cursor: pointer;
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 20px;
+  color: var(--espresso);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-list summary::after {
+  content: "+";
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--surface-warm);
+  color: var(--plum);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+}
+
+.faq-list details[open] summary::after {
+  content: "−";
+  background: var(--plum);
+  color: #FFFFFF;
+}
+
+.faq-list details p {
+  margin-top: 12px;
+  font-size: 14.5px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
 /* CTA Banner */
 .cta-banner {
   background: linear-gradient(135deg, #231920 0%, #6D1D51 100%);
@@ -1227,6 +1340,7 @@ p {
 @media (max-width: 960px) {
   .mag-cover,
   .about-split,
+  .plan-options-grid,
   .contact-grid,
   .footer-grid {
     grid-template-columns: 1fr;

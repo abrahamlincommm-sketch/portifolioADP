@@ -241,119 +241,212 @@
     <section class="section" id="montar-plano">
       <div class="container">
         <div class="section-head center">
-          <h2>Monte a prévia do seu plano em 3 etapas</h2>
-          <p class="section-lead">Responda 3 perguntas rápidas e envie seu perfil pronto para a Camila no WhatsApp.</p>
+          <h2>Monte a prévia do seu plano — do jeito que preferir</h2>
+          <p class="section-lead">Responda o questionário interativo em 3 etapas ou, se preferir ir direto ao ponto, envie seus dados no formulário rápido ao lado.</p>
         </div>
 
-        <div class="guided-card" style="max-width:780px;margin:0 auto" data-guided-wrapper>
-          <div class="step-progress" aria-label="Progresso do questionário">
-            <div class="step-pill active" data-step-pill="1">1. Objetivo</div>
-            <div class="step-pill" data-step-pill="2">2. Rotina</div>
-            <div class="step-pill" data-step-pill="3">3. Contato</div>
+        <div class="plan-options-grid">
+          <div class="guided-card" data-guided-wrapper>
+            <span class="plan-mode-tag plum">Opção 1 · Questionário guiado (3 etapas)</span>
+            <div class="step-progress" aria-label="Progresso do questionário">
+              <div class="step-pill active" data-step-pill="1">1. Objetivo</div>
+              <div class="step-pill" data-step-pill="2">2. Rotina</div>
+              <div class="step-pill" data-step-pill="3">3. Contato</div>
+            </div>
+
+            <form data-guided-form novalidate>
+              <div class="guided-step active" data-step="1">
+                <h3>Etapa 1 · Qual é seu foco principal agora?</h3>
+                <p>Escolha a trilha que melhor descreve o que você busca na consulta.</p>
+                <div class="choice-grid">
+                  <div class="choice-option">
+                    <input type="radio" id="idx-obj-1" name="objetivo" value="Mudar hábitos sem dieta restritiva" checked>
+                    <label for="idx-obj-1"><strong>Reeducação alimentar</strong><span>Mudar hábitos sem listas proibidas</span></label>
+                  </div>
+                  <div class="choice-option">
+                    <input type="radio" id="idx-obj-2" name="objetivo" value="Rendimento e recuperação esportiva">
+                    <label for="idx-obj-2"><strong>Nutrição esportiva</strong><span>Mais energia nos treinos e provas</span></label>
+                  </div>
+                  <div class="choice-option">
+                    <input type="radio" id="idx-obj-3" name="objetivo" value="Praticidade na rotina corrida">
+                    <label for="idx-obj-3"><strong>Rotina prática</strong><span>Cardápio rápido e marmitas simples</span></label>
+                  </div>
+                  <div class="choice-option">
+                    <input type="radio" id="idx-obj-4" name="objetivo" value="Saúde intestinal e exames">
+                    <label for="idx-obj-4"><strong>Saúde clínica</strong><span>Digestão, energia e marcadores</span></label>
+                  </div>
+                </div>
+                <div class="step-actions" style="justify-content:flex-end">
+                  <button type="button" class="btn btn-primary" data-next-step="2">Avançar para Etapa 2 →</button>
+                </div>
+              </div>
+
+              <div class="guided-step" data-step="2">
+                <h3>Etapa 2 · Como funciona sua rotina hoje?</h3>
+                <p>Esses detalhes ajudam a adaptar o plano antes mesmo do primeiro encontro.</p>
+                <div class="field">
+                  <label for="idx-rotina">Tempo para preparar refeições</label>
+                  <select id="idx-rotina" name="rotina">
+                    <option value="Pouco tempo (refeições de 10 a 15 min)">Pouco tempo (refeições de 10 a 15 min)</option>
+                    <option value="Cozinho em casa quase todos os dias">Cozinho em casa quase todos os dias</option>
+                    <option value="Como bastante fora de casa">Como bastante fora de casa</option>
+                    <option value="Prefiro montar marmitas no domingo">Prefiro montar marmitas no domingo</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="idx-pref">Preferência alimentar</label>
+                  <select id="idx-pref" name="preferencia">
+                    <option value="Comida tradicional do dia a dia">Comida tradicional do dia a dia</option>
+                    <option value="Vegetariana ou flexitariana">Vegetariana ou flexitariana</option>
+                    <option value="Sem lactose / intolerâncias específicas">Sem lactose / intolerâncias específicas</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="idx-mod">Formato de atendimento</label>
+                  <select id="idx-mod" name="modalidade">
+                    <option value="Presencial (Jardim Paulista · SP)">Presencial (Jardim Paulista · SP)</option>
+                    <option value="Online por videochamada">Online por videochamada</option>
+                  </select>
+                </div>
+                <div class="step-actions">
+                  <button type="button" class="btn btn-secondary" data-prev-step="1">← Voltar</button>
+                  <button type="button" class="btn btn-primary" data-next-step="3">Avançar para Etapa 3 →</button>
+                </div>
+              </div>
+
+              <div class="guided-step" data-step="3">
+                <h3>Etapa 3 · Seus dados para agendar</h3>
+                <p>Revise seus dados e envie o resumo pronto para o WhatsApp da consultoria.</p>
+                <div class="field">
+                  <label for="idx-nome">Seu nome</label>
+                  <input id="idx-nome" name="nome" type="text" placeholder="Ex.: Beatriz Almeida" required>
+                </div>
+                <div class="field">
+                  <label for="idx-tel">WhatsApp</label>
+                  <input id="idx-tel" name="telefone" type="tel" placeholder="(00) 00000-0000" required>
+                </div>
+                <div class="field">
+                  <label for="idx-det">Algo que queira contar (opcional)</label>
+                  <textarea id="idx-det" name="detalhes" placeholder="Ex.: Treino de manhã, tenho alergia a camarão..."></textarea>
+                </div>
+
+                <div class="form-error" data-form-error hidden></div>
+
+                <div class="step-actions">
+                  <button type="button" class="btn btn-secondary" data-prev-step="2">← Voltar</button>
+                  <div style="flex:1;min-width:220px">
+                    <button type="submit" class="btn btn-primary" style="width:100%">Enviar plano para o WhatsApp</button>
+                    <p class="form-hint">Ao enviar, abrimos o WhatsApp com sua mensagem pronta — é só apertar enviar lá.</p>
+                  </div>
+                </div>
+              </div>
+            </form>
+
+            <div class="confirmation-card" data-form-confirmation aria-live="polite">
+              <h3>Seu resumo alimentar está pronto</h3>
+              <p>Confira as informações que preparamos para a consulta com a Camila Rocha:</p>
+              <div class="confirmation-summary" data-confirmation-summary></div>
+              <div style="display:flex;flex-wrap:wrap;gap:10px">
+                <a class="btn btn-wa" data-wa-confirm-btn href="https://wa.me/5589994756236" target="_blank" rel="noopener">Abrir no WhatsApp</a>
+                <button type="button" class="btn btn-secondary" data-reset-form-btn>Refazer perguntas</button>
+              </div>
+            </div>
           </div>
 
-          <form data-guided-form novalidate>
-            <div class="guided-step active" data-step="1">
-              <h3>Etapa 1 · Qual é seu foco principal agora?</h3>
-              <p>Escolha a trilha que melhor descreve o que você busca na consulta.</p>
-              <div class="choice-grid">
-                <div class="choice-option">
-                  <input type="radio" id="idx-obj-1" name="objetivo" value="Mudar hábitos sem dieta restritiva" checked>
-                  <label for="idx-obj-1"><strong>Reeducação alimentar</strong><span>Mudar hábitos sem listas proibidas</span></label>
-                </div>
-                <div class="choice-option">
-                  <input type="radio" id="idx-obj-2" name="objetivo" value="Rendimento e recuperação esportiva">
-                  <label for="idx-obj-2"><strong>Nutrição esportiva</strong><span>Mais energia nos treinos e provas</span></label>
-                </div>
-                <div class="choice-option">
-                  <input type="radio" id="idx-obj-3" name="objetivo" value="Praticidade na rotina corrida">
-                  <label for="idx-obj-3"><strong>Rotina prática</strong><span>Cardápio rápido e marmitas simples</span></label>
-                </div>
-                <div class="choice-option">
-                  <input type="radio" id="idx-obj-4" name="objetivo" value="Saúde intestinal e exames">
-                  <label for="idx-obj-4"><strong>Saúde clínica</strong><span>Digestão, energia e marcadores</span></label>
-                </div>
-              </div>
-              <div class="step-actions" style="justify-content:flex-end">
-                <button type="button" class="btn btn-primary" data-next-step="2">Avançar para Etapa 2 →</button>
-              </div>
+          <div class="guided-card" id="envio-direto">
+            <span class="plan-mode-tag">Opção 2 · Alternativa rápida em 1 etapa</span>
+            <div class="direct-plan-head">
+              <h3>Montar meu plano (envio direto)</h3>
+              <p>Prefere não responder o questionário? Preencha os campos abaixo e envie seu pedido direto para o WhatsApp.</p>
             </div>
 
-            <div class="guided-step" data-step="2">
-              <h3>Etapa 2 · Como funciona sua rotina hoje?</h3>
-              <p>Esses detalhes ajudam a adaptar o plano antes mesmo do primeiro encontro.</p>
+            <form id="direct-plan-form" novalidate>
               <div class="field">
-                <label for="idx-rotina">Tempo para preparar refeições</label>
-                <select id="idx-rotina" name="rotina">
-                  <option value="Pouco tempo (refeições de 10 a 15 min)">Pouco tempo (refeições de 10 a 15 min)</option>
-                  <option value="Cozinho em casa quase todos os dias">Cozinho em casa quase todos os dias</option>
-                  <option value="Como bastante fora de casa">Como bastante fora de casa</option>
-                  <option value="Prefiro montar marmitas no domingo">Prefiro montar marmitas no domingo</option>
+                <label for="direct-nome">Seu nome</label>
+                <input id="direct-nome" name="nome" type="text" placeholder="Ex.: Mariana Lopes" required>
+              </div>
+              <div class="field">
+                <label for="direct-whatsapp">WhatsApp</label>
+                <input id="direct-whatsapp" name="whatsapp" type="tel" placeholder="(00) 00000-0000" required>
+              </div>
+              <div class="field">
+                <label for="direct-objetivo">Objetivo / trilha de interesse</label>
+                <select id="direct-objetivo" name="objetivo">
+                  <option value="Trilha 01 · Reeducação alimentar">Trilha 01 · Reeducação alimentar</option>
+                  <option value="Trilha 02 · Nutrição esportiva e performance">Trilha 02 · Nutrição esportiva e performance</option>
+                  <option value="Trilha 03 · Praticidade na rotina corrida">Trilha 03 · Praticidade na rotina corrida</option>
+                  <option value="Trilha 04 · Casa e família">Trilha 04 · Casa e família</option>
+                  <option value="Saúde clínica e exames">Saúde clínica e exames</option>
                 </select>
               </div>
               <div class="field">
-                <label for="idx-pref">Preferência alimentar</label>
-                <select id="idx-pref" name="preferencia">
-                  <option value="Comida tradicional do dia a dia">Comida tradicional do dia a dia</option>
-                  <option value="Vegetariana ou flexitariana">Vegetariana ou flexitariana</option>
-                  <option value="Sem lactose / intolerâncias específicas">Sem lactose / intolerâncias específicas</option>
+                <label for="direct-modalidade">Modalidade</label>
+                <select id="direct-modalidade" name="modalidade">
+                  <option value="Presencial">Presencial</option>
+                  <option value="Online">Online</option>
                 </select>
               </div>
               <div class="field">
-                <label for="idx-mod">Formato de atendimento</label>
-                <select id="idx-mod" name="modalidade">
-                  <option value="Presencial (Jardim Paulista · SP)">Presencial (Jardim Paulista · SP)</option>
-                  <option value="Online por videochamada">Online por videochamada</option>
-                </select>
-              </div>
-              <div class="step-actions">
-                <button type="button" class="btn btn-secondary" data-prev-step="1">← Voltar</button>
-                <button type="button" class="btn btn-primary" data-next-step="3">Avançar para Etapa 3 →</button>
-              </div>
-            </div>
-
-            <div class="guided-step" data-step="3">
-              <h3>Etapa 3 · Seus dados para agendar</h3>
-              <p>Revise seus dados e envie o resumo pronto para o WhatsApp da consultoria.</p>
-              <div class="field">
-                <label for="idx-nome">Seu nome</label>
-                <input id="idx-nome" name="nome" type="text" placeholder="Ex.: Beatriz Almeida" required>
-              </div>
-              <div class="field">
-                <label for="idx-tel">WhatsApp</label>
-                <input id="idx-tel" name="telefone" type="tel" placeholder="(00) 00000-0000" required>
-              </div>
-              <div class="field">
-                <label for="idx-det">Algo que queira contar (opcional)</label>
-                <textarea id="idx-det" name="detalhes" placeholder="Ex.: Treino de manhã, tenho alergia a camarão..."></textarea>
+                <label for="direct-obs">Observações (opcional)</label>
+                <textarea id="direct-obs" name="observacoes" placeholder="Conte sua rotina, restrições ou melhor horário para atendimento."></textarea>
               </div>
 
-              <div class="form-error" data-form-error hidden></div>
+              <div id="direct-form-error" class="form-error" hidden></div>
 
-              <div class="step-actions">
-                <button type="button" class="btn btn-secondary" data-prev-step="2">← Voltar</button>
-                <div style="flex:1;min-width:220px">
-                  <button type="submit" class="btn btn-primary" style="width:100%">Enviar plano para o WhatsApp</button>
-                  <p class="form-hint">Ao enviar, abrimos o WhatsApp com sua mensagem pronta — é só apertar enviar lá.</p>
-                </div>
+              <div>
+                <button type="submit" class="btn btn-primary" style="width:100%">Montar meu plano no WhatsApp</button>
+                <p class="form-hint">Ao enviar, abrimos o WhatsApp com sua mensagem pronta — é só apertar enviar lá.</p>
               </div>
-            </div>
-          </form>
+            </form>
 
-          <div class="confirmation-card" data-form-confirmation aria-live="polite">
-            <h3>Seu resumo alimentar está pronto</h3>
-            <p>Confira as informações que preparamos para a consulta com a Camila Rocha:</p>
-            <div class="confirmation-summary" data-confirmation-summary></div>
-            <div style="display:flex;flex-wrap:wrap;gap:10px">
-              <a class="btn btn-wa" data-wa-confirm-btn href="https://wa.me/5589994756236" target="_blank" rel="noopener">Abrir no WhatsApp</a>
-              <button type="button" class="btn btn-secondary" data-reset-form-btn>Refazer perguntas</button>
+            <div id="direct-confirmation" class="confirmation-card" aria-live="polite">
+              <h3>Solicitação pronta para envio</h3>
+              <p>Confira os dados enviados para a Camila Rocha. Se o WhatsApp não abriu automaticamente, clique no botão abaixo:</p>
+              <div id="direct-confirmation-summary" class="confirmation-summary"></div>
+              <div style="display:flex;flex-wrap:wrap;gap:10px">
+                <a id="direct-wa-confirm-btn" class="btn btn-wa" href="https://wa.me/5589994756236" target="_blank" rel="noopener">Abrir no WhatsApp</a>
+                <button id="direct-reset-btn" type="button" class="btn btn-secondary">Editar dados</button>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section section-alt">
+    <section class="section section-alt" id="duvidas">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow" style="margin-bottom:10px">FAQ de Nutrição</span>
+          <h2>Dúvidas frequentes sobre o atendimento</h2>
+          <p class="section-lead">Tudo o que você precisa saber antes de iniciar seu acompanhamento nutricional.</p>
+        </div>
+
+        <div class="faq-list">
+          <details open>
+            <summary>Como funciona o acompanhamento nutricional do início aos retornos?</summary>
+            <p>Na primeira consulta fazemos uma escuta completa sobre rotina, horários, sono, exames e relação com a comida, definindo metas realistas. Nos retornos avaliamos o que funcionou na prática, ajustamos porções e renovamos receitas sem perder flexibilidade.</p>
+          </details>
+          <details>
+            <summary>A consulta online funciona tão bem quanto a presencial?</summary>
+            <p>Sim. A consulta online tem a mesma duração, análise de exames e construção do plano alimentar ao vivo na tela. Para medidas e composição corporal, orientamos referências simples em casa, roupas e evolução de desempenho ou sintomas clínicos.</p>
+          </details>
+          <details>
+            <summary>O plano alimentar é entregue na consulta e adaptado à minha rotina?</summary>
+            <p>Sim. Montamos a estrutura do seu plano alimentar junto com você durante a sessão, já considerando horários de trabalho, treinos, orçamento e preferências — e enviamos a versão organizada com guia de substituições logo após o atendimento.</p>
+          </details>
+          <details>
+            <summary>Você atende convênio ou fornece recibo para reembolso no plano de saúde?</summary>
+            <p>Os atendimentos são particulares para garantir consulta individualizada e suporte entre sessões. Emitimos recibo/nota fiscal com registro profissional para que você solicite reembolso junto ao seu plano de saúde, conforme as regras da sua operadora.</p>
+          </details>
+          <details>
+            <summary>Qual é a frequência recomendada entre as consultas?</summary>
+            <p>Em geral, os retornos acontecem a cada 30 a 45 dias, tempo suficiente para testar o plano na rotina real, observar adaptações de energia e digestão e fazer ajustes consistentes sem ansiedade por mudanças semanais.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
       <div class="container">
         <div class="section-head">
           <div>

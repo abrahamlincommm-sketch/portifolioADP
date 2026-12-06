@@ -59,26 +59,26 @@
   }
 
   // Calculadora funcional de custo mensal do MEI
-  // Base 2025: Salário mínimo R$ 1.518,00 -> 5% INSS = R$ 75,90 + R$ 1,00 (ICMS) / R$ 5,00 (ISS) / R$ 6,00 (ICMS+ISS)
-  var SALARIO_MINIMO = 1518.0;
-  var INSS_MEI = SALARIO_MINIMO * 0.05; // 75.90
+  // Base 2026: Salário mínimo R$ 1.621,00 -> 5% INSS = R$ 81,05 + R$ 1,00 (ICMS) / R$ 5,00 (ISS) / R$ 6,00 (ICMS+ISS)
+  var SALARIO_MINIMO = 1621.0;
+  var INSS_MEI = Number((SALARIO_MINIMO * 0.05).toFixed(2)); // 81.05
   var LIMITE_ANUAL_MEI = 81000.0;
 
   var ATIVIDADES = {
     comercio: {
       label: "Comércio / Indústria",
       extra: 1.0,
-      detalhe: "5% base R$ 1.518,00 (R$ 75,90) + R$ 1,00 ICMS"
+      detalhe: "5% base R$ 1.621,00 (R$ 81,05) + R$ 1,00 ICMS"
     },
     servicos: {
       label: "Serviços",
       extra: 5.0,
-      detalhe: "5% base R$ 1.518,00 (R$ 75,90) + R$ 5,00 ISS"
+      detalhe: "5% base R$ 1.621,00 (R$ 81,05) + R$ 5,00 ISS"
     },
     ambos: {
       label: "Comércio e Serviços",
       extra: 6.0,
-      detalhe: "5% base R$ 1.518,00 (R$ 75,90) + R$ 1,00 ICMS + R$ 5,00 ISS"
+      detalhe: "5% base R$ 1.621,00 (R$ 81,05) + R$ 1,00 ICMS + R$ 5,00 ISS"
     }
   };
 

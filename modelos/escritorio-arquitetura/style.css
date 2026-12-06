@@ -79,7 +79,8 @@ a {
   padding: 0 24px;
 }
 
-section {
+section,
+#localizacao {
   scroll-margin-top: calc(var(--header-h) + 12px);
 }
 
@@ -191,7 +192,7 @@ section {
 }
 
 .site-nav a.nav-cta {
-  margin-left: 8px;
+  margin: 0 4px;
   padding: 0 18px;
   background: var(--lime);
   color: var(--carbon);
@@ -776,80 +777,164 @@ h3 {
   font-weight: 600;
 }
 
-/* 5. FAQ */
+/* 6. FAQ (Numbered Architectural Rows 01-05) */
 .faq-wrap {
-  max-width: 880px;
+  max-width: 960px;
 }
 
-.faq-list {
+.faq-list.faq-numbered {
   display: grid;
-  gap: 12px;
+  gap: 0;
+  border-top: 1px solid var(--border);
 }
 
-.faq-list details {
-  background: var(--alabaster);
-  border: 1px solid var(--border);
-  border-radius: 10px;
+.faq-numbered details {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
   overflow: hidden;
+  transition: background-color 0.16s ease;
 }
 
-.faq-list summary {
+.faq-numbered details[open] {
+  background: var(--alabaster);
+}
+
+.faq-numbered summary {
   list-style: none;
-  min-height: 54px;
-  padding: 14px 20px;
+  min-height: 68px;
+  padding: 18px 8px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  gap: 18px;
   font-family: var(--font-display);
   font-weight: 700;
+  font-size: 1.04rem;
   color: var(--carbon);
   cursor: pointer;
 }
 
-.faq-list summary::-webkit-details-marker {
+.faq-numbered summary::-webkit-details-marker {
   display: none;
 }
 
-.faq-list summary::after {
-  content: "+";
-  font-size: 1.3rem;
-  color: var(--carbon);
+.faq-num {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 6px;
+  background: var(--carbon);
+  color: var(--lime);
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   flex-shrink: 0;
 }
 
-.faq-list details[open] summary::after {
-  content: "−";
+.faq-numbered details[open] .faq-num {
+  background: var(--lime);
+  color: var(--carbon);
 }
 
-.faq-answer {
-  padding: 0 20px 18px;
-  color: var(--muted);
-  border-top: 1px solid var(--border);
-}
-
-.faq-answer p {
-  margin: 12px 0 0;
-}
-
-/* 6. Contact & Location */
-.contact-loc-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: 24px;
-  align-items: start;
-}
-
-.meeting-wrap,
-.studio-loc-col {
+.faq-q {
+  flex: 1;
   min-width: 0;
 }
 
+.faq-numbered summary::after {
+  content: "+";
+  font-size: 1.35rem;
+  color: var(--carbon);
+  flex-shrink: 0;
+  padding-right: 6px;
+}
+
+.faq-numbered details[open] summary::after {
+  content: "−";
+}
+
+.faq-numbered .faq-answer {
+  padding: 0 20px 20px 64px;
+  color: var(--muted);
+  border-top: 0;
+}
+
+.faq-numbered .faq-answer p {
+  margin: 0;
+}
+
+/* 5. Briefing Form Band (section-dark) */
+.briefing-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: 36px;
+  align-items: start;
+}
+
+.briefing-intro {
+  min-width: 0;
+}
+
+.briefing-points {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.briefing-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: var(--carbon-soft);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.briefing-idx {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  background: var(--lime);
+  color: var(--carbon);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.briefing-points strong {
+  display: block;
+  font-family: var(--font-display);
+  color: #FFFFFF;
+  font-size: 0.96rem;
+}
+
+.briefing-points span {
+  display: block;
+  margin-top: 2px;
+  color: #C8C7BF;
+  font-size: 0.88rem;
+}
+
 .meeting-wrap {
+  min-width: 0;
   background: var(--surface);
+  color: var(--ink);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 26px;
+  padding: 28px;
+}
+
+.section-dark .meeting-wrap h3 {
+  color: var(--carbon);
 }
 
 .arch-form h3 {
@@ -1232,11 +1317,83 @@ h3 {
   height: 110px;
 }
 
-/* Footer */
+/* Footer Location & Architectural Colophon */
 .site-footer {
   background: var(--carbon);
   color: #E2E1D8;
-  padding: 36px 0 48px;
+  padding: 68px 0 48px;
+}
+
+.footer-location h2 {
+  color: #FFFFFF;
+}
+
+.loc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.site-footer .gbp-card,
+.site-footer .map-card {
+  background: var(--carbon-soft);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius);
+  padding: 24px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.site-footer .gbp-title {
+  color: #FFFFFF;
+}
+
+.site-footer .gbp-category {
+  color: #C8C7BF;
+}
+
+.site-footer .gbp-row {
+  color: #E2E1D8;
+}
+
+.site-footer .gbp-row svg {
+  color: var(--lime);
+}
+
+.site-footer .gbp-actions {
+  margin-top: auto;
+}
+
+.site-footer .map-card {
+  padding: 16px;
+}
+
+.site-footer .map-frame {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.site-footer .map-footer {
+  color: #C8C7BF;
+  padding-top: 14px;
+}
+
+.btn-outline-light {
+  background: transparent;
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.btn-outline-light:hover {
+  border-color: var(--lime);
+  color: var(--lime);
+}
+
+.footer-colophon {
+  margin-top: 48px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .footer-inner {
@@ -1335,7 +1492,8 @@ h3 {
   .hero-overlay,
   .process-top,
   .partners-grid,
-  .contact-loc-grid,
+  .briefing-layout,
+  .loc-grid,
   .modal-body {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1380,8 +1538,7 @@ h3 {
   }
 
   .site-nav a.nav-cta {
-    margin-left: 0;
-    margin-top: 6px;
+    margin: 4px 0;
     justify-content: center;
   }
 
@@ -1411,8 +1568,21 @@ h3 {
   }
 
   .meeting-wrap,
-  .gbp-card,
+  .site-footer .gbp-card,
   .modal-shell {
     padding: 18px 16px;
+  }
+
+  .faq-numbered summary {
+    padding: 16px 4px;
+    gap: 12px;
+  }
+
+  .faq-numbered .faq-answer {
+    padding: 0 8px 18px 50px;
+  }
+
+  .site-footer {
+    padding: 48px 0 40px;
   }
 }

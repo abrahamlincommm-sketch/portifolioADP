@@ -393,16 +393,128 @@
       </div>
     </section>
 
-    <section class="section section-alt">
+    <section class="section section-alt" id="duvidas">
       <div class="container">
-        <div class="cta-banner">
+        <div class="section-head center">
+          <span class="eyebrow" style="margin-bottom:10px">FAQ Odontológica</span>
+          <h2>Dúvidas frequentes antes da consulta</h2>
+          <p class="section-lead">Respostas diretas sobre avaliação, urgências, aparelhos e condições de atendimento.</p>
+        </div>
+
+        <div class="faq-list">
+          <details open>
+            <summary>Como funciona a primeira consulta de avaliação?</summary>
+            <p>A avaliação dura cerca de 45 minutos. Começamos ouvindo suas queixas e objetivos, fazemos exame clínico visual completo de dentes, gengivas e mordida (com apoio de imagens na tela) e entregamos um plano claro por escrito com prioridades, prazos e alternativas de tratamento.</p>
+          </details>
+          <details>
+            <summary>Estou com dor de dente ou urgência. Vocês encaixam atendimento no mesmo dia?</summary>
+            <p>Sim. Reservamos janelas diárias na agenda para dor aguda, fraturas dentárias ou soltura de restaurações e bráquetes. Entre em contato pelo formulário ou WhatsApp informando que é urgência para priorizarmos o encaixe.</p>
+          </details>
+          <details>
+            <summary>Qual a diferença prática entre aparelho fixo e alinhadores transparentes?</summary>
+            <p>O aparelho fixo permanece colado aos dentes e atua de forma contínua sem depender de remoção. Já os alinhadores transparentes são placas removíveis e discretas, retiradas apenas para comer e higienizar, exigindo uso mínimo de 20 a 22 horas por dia. Na avaliação analisamos qual opção entrega melhor previsibilidade para a sua mordida.</p>
+          </details>
+          <details>
+            <summary>Como funcionam as formas de pagamento e o parcelamento dos tratamentos?</summary>
+            <p>Você recebe o orçamento fechado antes de iniciar qualquer procedimento. Trabalhamos com Pix, débito e parcelamento no cartão de crédito, além de acompanhamento mensal no caso de tratamentos ortodônticos — tudo explicado sem surpresas.</p>
+          </details>
+          <details>
+            <summary>O consultório atende convênios odontológicos ou emite recibo para reembolso?</summary>
+            <p>O atendimento é particular com hora marcada para garantir tempo adequado em cada sessão. Fornecemos nota fiscal e documentação clínica detalhada para que você solicite reembolso caso seu plano odontológico ou de saúde ofereça essa modalidade.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="agendar">
+      <div class="container">
+        <div class="section-head">
           <div>
-            <h2>Quer tirar dúvidas ou escolher seu horário?</h2>
-            <p>Envie sua solicitação pelo formulário com abertura direta no WhatsApp ou fale com nossa recepção agora.</p>
+            <h2>Agende sua avaliação odontológica</h2>
+            <p class="section-lead">Preencha seus dados abaixo para enviar sua solicitação direto para o WhatsApp da recepção.</p>
           </div>
-          <div class="hero-actions" style="margin:0">
-            <a class="btn btn-white" href="contato.html#agendar">Abrir formulário</a>
-            <a class="btn btn-wa" href="https://wa.me/5589994756236?text=Ol%C3%A1%2C%20Dr.%20Andr%C3%A9%20Lima!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Falar no WhatsApp</a>
+          <a class="btn btn-secondary" href="contato.html">Ver horários e página de contato</a>
+        </div>
+
+        <div class="contact-grid">
+          <div class="form-card">
+            <h3>Solicitar horário</h3>
+            <p class="section-lead" style="margin-top:6px">Escolha o tratamento e o período de preferência para agilizar seu atendimento.</p>
+
+            <form id="contact-form" class="form-grid" novalidate>
+              <div class="field">
+                <label for="nome">Seu nome completo</label>
+                <input id="nome" name="nome" type="text" placeholder="Ex.: Mariana Souza" required>
+              </div>
+              <div class="field">
+                <label for="telefone">WhatsApp / Telefone</label>
+                <input id="telefone" name="telefone" type="tel" placeholder="(00) 00000-0000" required>
+              </div>
+              <div class="field">
+                <label for="tratamento">Tratamento de interesse</label>
+                <select id="tratamento" name="tratamento">
+                  <option value="Avaliação odontológica inicial">Avaliação odontológica inicial</option>
+                  <option value="Ortodontia e alinhadores">Ortodontia e alinhadores</option>
+                  <option value="Clareamento dental">Clareamento dental</option>
+                  <option value="Limpeza e prevenção">Limpeza e prevenção</option>
+                  <option value="Odontopediatria">Odontopediatria</option>
+                  <option value="Restaurações e próteses">Restaurações e próteses</option>
+                  <option value="Placa para bruxismo">Placa para bruxismo</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="periodo">Melhor período</label>
+                <select id="periodo" name="periodo">
+                  <option value="Manhã (08h às 12h)">Manhã (08h às 12h)</option>
+                  <option value="Tarde (13h às 18h)">Tarde (13h às 18h)</option>
+                  <option value="Sábado de manhã (08h às 12h)">Sábado de manhã (08h às 12h)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="mensagem">Observações (opcional)</label>
+                <textarea id="mensagem" name="mensagem" placeholder="Conte brevemente sua necessidade ou dúvida."></textarea>
+              </div>
+
+              <div id="form-error" class="form-error" hidden></div>
+
+              <div>
+                <button type="submit" class="btn btn-primary" style="width:100%">Solicitar horário no WhatsApp</button>
+                <p class="form-hint">Ao enviar, abrimos o WhatsApp com sua mensagem pronta — é só apertar enviar lá.</p>
+              </div>
+            </form>
+
+            <div id="form-confirmation" class="confirmation-card" aria-live="polite">
+              <h3>Solicitação pronta para envio</h3>
+              <p>Confira o resumo abaixo. Se o WhatsApp não abriu automaticamente, clique no botão verde.</p>
+              <div id="confirmation-summary" class="confirmation-summary"></div>
+              <div class="hero-actions" style="margin:0">
+                <a id="wa-confirm-btn" class="btn btn-wa" href="https://wa.me/5589994756236" target="_blank" rel="noopener">Abrir no WhatsApp</a>
+                <button id="reset-form-btn" type="button" class="btn btn-secondary">Editar dados</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="booking-aside">
+            <div class="booking-aside-card">
+              <h3>Primeira consulta sem pressa e com orçamento transparente</h3>
+              <p>Nosso compromisso é que você entenda exatamente o diagnóstico antes de decidir qualquer etapa.</p>
+              <ul class="booking-checklist">
+                <li>45 minutos dedicados na primeira avaliação</li>
+                <li>Explicação visual dos exames diretamente na tela</li>
+                <li>Encaixe prioritário para casos de dor ou urgência</li>
+                <li>Recibo e documentação para reembolso, quando aplicável</li>
+              </ul>
+              <a class="btn btn-wa" href="https://wa.me/5589994756236?text=Ol%C3%A1%2C%20Dr.%20Andr%C3%A9%20Lima!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Prefere falar direto no WhatsApp?</a>
+            </div>
+
+            <div class="card">
+              <h3>Horários de funcionamento</h3>
+              <ul class="hours-list">
+                <li><span>Segunda a sexta</span><strong>08h às 18h</strong></li>
+                <li><span>Sábado</span><strong>08h às 12h</strong></li>
+                <li><span>Domingo</span><strong>Fechado</strong></li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>

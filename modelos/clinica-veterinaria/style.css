@@ -82,7 +82,8 @@ a {
   padding: 0 24px;
 }
 
-section {
+section,
+#localizacao {
   scroll-margin-top: calc(var(--sticky-h) + 16px);
 }
 
@@ -900,13 +901,14 @@ h3 {
 }
 
 .guia-card {
-  background: var(--cream);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 22px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   min-width: 0;
+  box-shadow: 0 8px 24px rgba(24, 34, 32, 0.05);
 }
 
 .guia-photo {
@@ -978,7 +980,7 @@ h3 {
 }
 
 .faq-list details {
-  background: var(--surface);
+  background: var(--cream);
   border: 1px solid var(--border);
   border-radius: 16px;
   overflow: hidden;
@@ -1032,13 +1034,14 @@ h3 {
 
 .gbp-card,
 .map-card {
-  background: var(--cream);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 22px;
   padding: 24px;
   min-width: 0;
   display: flex;
   flex-direction: column;
+  box-shadow: var(--shadow);
 }
 
 .gbp-header {
@@ -1156,10 +1159,62 @@ h3 {
   color: var(--muted);
 }
 
-/* Footer */
+/* Footer with Warm Visit & Location Block */
 .site-footer {
   background: var(--ink);
   color: #E7E6DF;
+}
+
+.footer-visit-band {
+  background: var(--amber-soft);
+  color: var(--ink);
+  border-top: 1px solid var(--border);
+  padding: 64px 0 56px;
+}
+
+.plantao-callout {
+  margin-top: 22px;
+  padding: 18px 22px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1.5px solid rgba(232, 93, 86, 0.32);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  box-shadow: 0 8px 24px rgba(24, 34, 32, 0.05);
+}
+
+.plantao-callout-copy {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  flex: 1 1 280px;
+}
+
+.plantao-callout-copy .pulse-dot {
+  background: var(--coral);
+  box-shadow: 0 0 0 4px rgba(232, 93, 86, 0.22);
+  margin-top: 6px;
+}
+
+.plantao-callout-copy strong {
+  display: block;
+  font-family: var(--font-display);
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.plantao-callout-copy span {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.footer-bottom {
   padding: 36px 0 48px;
 }
 
@@ -1338,7 +1393,16 @@ h3 {
 
   .species-card,
   .pet-booking-wrap,
-  .gbp-card {
+  .gbp-card,
+  .plantao-callout {
     padding: 18px 16px;
+  }
+
+  .footer-visit-band {
+    padding: 48px 0 44px;
+  }
+
+  .plantao-callout .btn {
+    width: 100%;
   }
 }

@@ -204,4 +204,84 @@
 
     showStep(currentStep);
   });
+
+  // Direct 1-Step Plan Form ("Montar meu plano (envio direto)")
+  var directForm = document.getElementById('direct-plan-form');
+  var directError = document.getElementById('direct-form-error');
+  var directConfirmation = document.getElementById('direct-confirmation');
+  var directSummary = document.getElementById('direct-confirmation-summary');
+  var directWaBtn = document.getElementById('direct-wa-confirm-btn');
+  var directResetBtn = document.getElementById('direct-reset-btn');
+
+  if (directForm && directConfirmation) {
+    directForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var data = new FormData(directForm);
+      var nome = (data.get('nome') || '').toString().trim();
+      var whatsapp = (data.get('whatsapp') || '').toString().trim();
+      var objetivo = (data.get('objetivo') || '').toString().trim();
+      var modalidade = (data.get('modalidade') || '').toString().trim();
+      var observacoes = (data.get('observacoes') || '').toString().trim();
+
+      if (!nome || !whatsapp) {
+        if (directError) {
+          directError.textContent = 'Preencha seu nome e WhatsApp para enviar seu plano.';
+          directError.hidden = false;
+        }
+        return;
+      }
+
+      if (directError) {
+        directError.hidden = true;
+        directError.textContent = '';
+      }
+
+      var lines = [
+        'Olá, Camila Rocha! Quero montar meu plano nutricional (envio direto):',
+        'Nome: ' + nome,
+        'WhatsApp: ' + whatsapp
+      ];
+      if (objetivo) lines.push('Objetivo / trilha de interesse: ' + objetivo);
+      if (modalidade) lines.push('Modalidade: ' + modalidade);
+      if (observacoes) lines.push('Observações: ' + observacoes);
+
+      var u = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
+
+      if (directSummary) {
+        directSummary.textContent = '';
+        var rows = [
+          ['Nome', nome],
+          ['WhatsApp', whatsapp],
+          ['Objetivo / trilha', objetivo || 'A definir na consulta'],
+          ['Modalidade', modalidade || 'Presencial']
+        ];
+        if (observacoes) rows.push(['Observações', observacoes]);
+        rows.forEach(function (row) {
+          var p = document.createElement('p');
+          var strong = document.createElement('strong');
+          strong.textContent = row[0] + ': ';
+          p.appendChild(strong);
+          p.appendChild(document.createTextNode(row[1]));
+          directSummary.appendChild(p);
+        });
+      }
+
+      if (directWaBtn) {
+        directWaBtn.setAttribute('href', u);
+      }
+
+      directForm.style.display = 'none';
+      directConfirmation.classList.add('visible');
+      trackLead('direct_plan_form', objetivo || 'Envio direto');
+      window.open(u, '_blank', 'noopener') || (location.href = u);
+    });
+  }
+
+  if (directResetBtn && directForm && directConfirmation) {
+    directResetBtn.addEventListener('click', function () {
+      directForm.reset();
+      directConfirmation.classList.remove('visible');
+      directForm.style.display = '';
+    });
+  }
 })();

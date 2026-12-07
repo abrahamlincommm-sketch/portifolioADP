@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# Os modelos em /modelos/ usam meta robots e cabeçalho X-Robots-Tag noindex, nofollow
+# (manter o rastreamento liberado permite que o Google leia o noindex e remova URLs de demo do índice)
+Sitemap: https://allydigitalpartners.com/sitemap.xml

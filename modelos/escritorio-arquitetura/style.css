@@ -44,32 +44,69 @@ iframe {
   max-width: 100%;
 }
 
+img {
+  height: auto;
+}
+
 a {
   color: inherit;
 }
 
 /* Universal Demo Top Bar */
 .demo {
-  height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 0 16px;
+  min-height: 36px;
   background: #0E2A25;
   color: #F2EFE8;
-  font: 500 12.5px/1 system-ui, sans-serif;
+  font: 500 12.5px/1.3 system-ui, -apple-system, sans-serif;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.demo-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 6px 24px;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .demo a {
   color: #F2EFE8;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration: none;
   font-weight: 600;
+  white-space: nowrap;
 }
 
-.demo a:hover {
+.demo-back:hover {
   color: var(--lime);
+}
+
+.demo-label {
+  color: rgba(242, 239, 232, 0.76);
+  text-align: center;
+}
+
+.demo-cta {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  transition: background-color 0.16s ease;
+}
+
+.demo-cta:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+@media (max-width: 680px) {
+  .demo-label {
+    display: none;
+  }
+  .demo-inner {
+    padding: 6px 16px;
+  }
 }
 
 .container {
@@ -192,7 +229,7 @@ section,
 }
 
 .site-nav a.nav-cta {
-  margin: 0 4px;
+  margin-left: 8px;
   padding: 0 18px;
   background: var(--lime);
   color: var(--carbon);
@@ -317,10 +354,10 @@ h3 {
   width: 100%;
 }
 
-/* 1. Fullscreen Hero */
+/* 1. Fullscreen Hero (bounded height so tall screens never stretch empty void) */
 .hero-fullscreen {
   position: relative;
-  min-height: 86vh;
+  min-height: clamp(540px, 78vh, 730px);
   display: flex;
   align-items: flex-end;
   padding: 64px 0 48px;

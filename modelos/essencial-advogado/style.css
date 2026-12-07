@@ -48,27 +48,62 @@ a {
 
 /* Universal Demo Top Bar */
 .demo {
-  height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 0 16px;
+  min-height: 36px;
   background: #0E2A25;
   color: #F2EFE8;
-  font: 500 12.5px/1 system-ui, sans-serif;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font: 500 12.5px/1.3 system-ui, -apple-system, sans-serif;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.demo-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 6px 24px;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .demo a {
   color: #F2EFE8;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration: none;
   font-weight: 600;
+  white-space: nowrap;
 }
 
-.demo a:hover {
+.demo-back:hover {
   color: var(--brass);
+}
+
+.demo-label {
+  color: rgba(242, 239, 232, 0.75);
+  text-align: center;
+}
+
+.demo-cta {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(200, 162, 94, 0.16);
+  border: 1px solid rgba(200, 162, 94, 0.36);
+  color: #F4EFE6;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.demo-cta:hover {
+  background: var(--brass);
+  border-color: var(--brass);
+  color: var(--bg);
+}
+
+@media (max-width: 680px) {
+  .demo-label {
+    display: none;
+  }
+  .demo-inner {
+    padding: 6px 16px;
+  }
 }
 
 .container {
@@ -367,9 +402,9 @@ h2 {
 .portrait-frame {
   position: relative;
   border: 1px solid var(--border-brass);
-  padding: 10px;
   background: var(--surface);
-  border-radius: 4px;
+  border-radius: 6px;
+  overflow: hidden;
 }
 
 .portrait-frame img {
@@ -378,17 +413,36 @@ h2 {
   aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: top center;
-  border-radius: 2px;
+  transition: transform 0.5s ease;
 }
 
-.portrait-tag {
-  margin-top: 12px;
-  padding: 8px 12px;
-  border-left: 2px solid var(--brass);
-  background: rgba(200, 162, 94, 0.06);
+.portrait-frame:hover img {
+  transform: scale(1.02);
+}
+
+.portrait-badge {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 4px;
+  background: rgba(12, 16, 21, 0.88);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-brass);
   font-size: 13px;
-  color: var(--muted);
-  letter-spacing: 0.02em;
+  color: var(--ivory);
+}
+
+.portrait-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brass);
+  flex-shrink: 0;
 }
 
 /* 2. Áreas de atuação — Lista Numerada Corrida (Ledger) */
@@ -536,6 +590,97 @@ h2 {
   margin: 0;
   color: var(--muted);
   font-size: 15px;
+}
+
+.docs-callout {
+  margin-top: 48px;
+  padding: clamp(24px, 3.6vw, 36px);
+  background: var(--surface);
+  border: 1px solid var(--border-brass);
+  border-radius: 6px;
+}
+
+.docs-callout-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: end;
+  padding-bottom: 22px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.docs-callout-head h3 {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+}
+
+.docs-callout-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14.5px;
+}
+
+.docs-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 28px;
+}
+
+.docs-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.docs-index {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  border: 1px solid var(--border-brass);
+  background: rgba(200, 162, 94, 0.08);
+  color: var(--brass);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  display: grid;
+  place-items: center;
+}
+
+.docs-item strong {
+  display: block;
+  color: var(--ivory);
+  font-size: 15.5px;
+  margin-bottom: 2px;
+}
+
+.docs-item span {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.docs-callout-foot {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+@media (max-width: 760px) {
+  .docs-callout-head,
+  .docs-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* 4. Depoimento tipográfico grande */

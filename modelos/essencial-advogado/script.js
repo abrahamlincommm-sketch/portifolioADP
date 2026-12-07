@@ -31,7 +31,7 @@
       }
     });
 
-    navMenu.querySelectorAll('a[href^="#"]').forEach(function (link) {
+    navMenu.querySelectorAll("a").forEach(function (link) {
       link.addEventListener("click", function () {
         closeMenu();
       });

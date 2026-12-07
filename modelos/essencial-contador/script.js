@@ -177,6 +177,19 @@
       updateCalculator("select");
     });
 
+    var presetBtns = document.querySelectorAll("[data-mei-preset]");
+    presetBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var val = parseFloat(btn.getAttribute("data-mei-preset"));
+        if (!isNaN(val)) {
+          faturamentoInput.value = String(val);
+          presetBtns.forEach(function (b) { b.classList.remove("is-active"); });
+          btn.classList.add("is-active");
+          updateCalculator("number");
+        }
+      });
+    });
+
     updateCalculator("init");
 
     if (calcWaBtn) {

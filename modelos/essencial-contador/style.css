@@ -51,26 +51,60 @@ a {
 
 /* Universal Demo Top Bar */
 .demo {
-  height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 0 16px;
+  min-height: 36px;
   background: #0E2A25;
   color: #F2EFE8;
-  font: 500 12.5px/1 system-ui, sans-serif;
+  font: 500 12.5px/1.3 system-ui, -apple-system, sans-serif;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.demo-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 6px 24px;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .demo a {
   color: #F2EFE8;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration: none;
   font-weight: 600;
+  white-space: nowrap;
 }
 
-.demo a:hover {
+.demo-back:hover {
   color: #93C5FD;
+}
+
+.demo-label {
+  color: rgba(242, 239, 232, 0.76);
+  text-align: center;
+}
+
+.demo-cta {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  transition: background-color 0.16s ease;
+}
+
+.demo-cta:hover {
+  background: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+}
+
+@media (max-width: 680px) {
+  .demo-label {
+    display: none;
+  }
+  .demo-inner {
+    padding: 6px 16px;
+  }
 }
 
 .container {
@@ -530,6 +564,33 @@ h2 {
   cursor: pointer;
 }
 
+.calc-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.preset-chip {
+  padding: 5px 10px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+
+.preset-chip:hover,
+.preset-chip.is-active {
+  border-color: var(--cobalt);
+  background: #EFF6FF;
+  color: var(--cobalt);
+}
+
 .calc-results {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -670,14 +731,11 @@ h2 {
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
+  transition: transform 0.45s ease;
 }
 
-.workspace-card figcaption {
-  padding: 10px 14px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--muted);
-  border-top: 1px solid var(--border-soft);
+.workspace-card:hover img {
+  transform: scale(1.02);
 }
 
 /* 3. Serviços em Tabela */

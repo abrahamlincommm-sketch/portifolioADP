@@ -59,7 +59,13 @@
   </script>
 </head>
 <body>
-  <div class="demo"><a href="../../index.html">← Voltar para a Ally Digital Partners</a> · Modelo de demonstração — profissional, fotos e dados ilustrativos</div>
+  <div class="demo" role="region" aria-label="Demonstração Ally Digital Partners">
+    <div class="demo-inner">
+      <a class="demo-back" href="../../index.html#modelos">← Voltar ao catálogo</a>
+      <span class="demo-label">Demonstração ilustrativa · Plano Clínica ou escritório</span>
+      <a class="demo-cta" href="../../index.html#contato">Quero um site assim →</a>
+    </div>
+  </div>
 
   <div class="top-utility">
     <div class="container top-utility-inner">
@@ -123,11 +129,11 @@
             </div>
             <div id="portal-search-results" class="search-results" hidden aria-live="polite"></div>
             <div class="quick-chips" aria-label="Atalhos por especialidade e exames">
-              <button type="button" class="chip" data-filter="Clínica Médica" data-doc="Dra. Helena Prado">Clínica Médica</button>
+              <button type="button" class="chip is-active" data-filter="Clínica Médica" data-doc="Dra. Helena Prado">Clínica Médica</button>
               <button type="button" class="chip" data-filter="Cardiologia" data-doc="Dr. Marcos Teles">Cardiologia</button>
               <button type="button" class="chip" data-filter="Dermatologia" data-doc="Dra. Júlia Nunes">Dermatologia</button>
               <button type="button" class="chip" data-filter="Pediatria" data-doc="Dr. Pedro Salgado">Pediatria</button>
-              <button type="button" class="chip chip-emerald" data-target="#exames">Exames</button>
+              <button type="button" class="chip chip-emerald" data-target="#exames">Exames no local</button>
             </div>
           </div>
 
@@ -148,10 +154,16 @@
         </div>
 
         <div class="hero-media">
-          <figure class="hero-photo-frame">
-            <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&q=80" alt="Recepção ampla e iluminada da Clínica Vida Plena (fotografia ilustrativa)" width="1200" height="800" fetchpriority="high">
-            <figcaption>Recepção acessível e salas climatizadas · Foto ilustrativa</figcaption>
-          </figure>
+          <div class="hero-photo-frame">
+            <img src="https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=1100&q=80" alt="Médica em jaleco branco explicando resultados de exames com atenção ao paciente (fotografia ilustrativa)" width="1100" height="825" fetchpriority="high">
+            <div class="hero-clinical-badge">
+              <span class="badge-dot" aria-hidden="true"></span>
+              <div>
+                <strong>Corpo clínico integrado · Exames no local</strong>
+                <span>Prontuário unificado · Seg a Sex 7h–19h · Sáb 7h–13h</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -189,15 +201,15 @@
                   <div class="field">
                     <label for="bk-medico">Médico responsável *</label>
                     <select id="bk-medico" name="medico" required>
-                      <option value="Dra. Helena Prado">Dra. Helena Prado · CRM/SP 000.101</option>
-                      <option value="Dr. Marcos Teles">Dr. Marcos Teles · CRM/SP 000.204</option>
-                      <option value="Dra. Júlia Nunes">Dra. Júlia Nunes · CRM/SP 000.318</option>
-                      <option value="Dr. Pedro Salgado">Dr. Pedro Salgado · CRM/SP 000.422</option>
+                      <option value="Dra. Helena Prado">Dra. Helena Prado · CRM/SP 000.101 (registro ilustrativo)</option>
+                      <option value="Dr. Marcos Teles">Dr. Marcos Teles · CRM/SP 000.204 (registro ilustrativo)</option>
+                      <option value="Dra. Júlia Nunes">Dra. Júlia Nunes · CRM/SP 000.318 (registro ilustrativo)</option>
+                      <option value="Dr. Pedro Salgado">Dr. Pedro Salgado · CRM/SP 000.422 (registro ilustrativo)</option>
                     </select>
                   </div>
                 </div>
                 <div id="bk-doctor-pill" class="doctor-mini-summary">
-                  <span><strong>Dra. Helena Prado</strong> · Clínica Médica · CRM/SP 000.101 / RQE 00.110 (ilustrativo) · Seg a Sex 7h–19h · Sáb 7h–13h</span>
+                  <span><strong>Dra. Helena Prado</strong> · Clínica Médica · CRM/SP 000.101 / RQE 00.110 (registro ilustrativo) · Seg a Sex 7h–19h · Sáb 7h–13h</span>
                 </div>
               </div>
 
@@ -246,6 +258,17 @@
               <div class="field">
                 <label for="bk-obs">Motivo da consulta ou exame (opcional)</label>
                 <textarea id="bk-obs" name="observacoes" rows="3" placeholder="Ex.: check-up anual, retorno com exames ou avaliação de rotina."></textarea>
+              </div>
+
+              <div id="bk-live-preview" class="booking-live-preview" aria-live="polite">
+                <div class="live-preview-head">
+                  <span class="live-preview-tag">Resumo prévio da agenda</span>
+                  <span id="bk-live-conv" class="live-preview-conv">Particular / Reembolso</span>
+                </div>
+                <div class="live-preview-main">
+                  <strong id="bk-live-spec-doc">Clínica Médica · Dra. Helena Prado</strong>
+                  <span id="bk-live-slot">Carregando próximo horário disponível...</span>
+                </div>
               </div>
 
               <p id="booking-error" class="form-error" role="alert" hidden></p>
@@ -307,34 +330,41 @@
             <h2>Especialidades médicas com atendimento integrado</h2>
             <p class="section-desc">Todos os médicos atendem na unidade Av. Paulista dentro da grade unificada (Seg a Sex 7h–19h · Sáb 7h–13h).</p>
           </div>
+          <div class="spec-filter-bar" role="group" aria-label="Filtrar médicos por especialidade">
+            <button type="button" class="spec-filter-pill is-active" data-spec-filter="todas">Todas (4)</button>
+            <button type="button" class="spec-filter-pill" data-spec-filter="Clínica Médica">Clínica Médica</button>
+            <button type="button" class="spec-filter-pill" data-spec-filter="Cardiologia">Cardiologia</button>
+            <button type="button" class="spec-filter-pill" data-spec-filter="Dermatologia">Dermatologia</button>
+            <button type="button" class="spec-filter-pill" data-spec-filter="Pediatria">Pediatria</button>
+          </div>
         </div>
 
         <div class="doctors-grid">
-          <article class="doctor-card" data-specialty="Clínica Médica" data-doctor="Dra. Helena Prado">
+          <article class="doctor-card is-highlighted" data-specialty="Clínica Médica" data-doctor="Dra. Helena Prado">
             <div class="doctor-photo">
-              <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=700&q=80" alt="Dra. Helena Prado, médica de Clínica Médica (foto ilustrativa)" width="700" height="700" loading="lazy">
+              <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=700&q=80" alt="Dra. Helena Prado, médica de Clínica Médica (foto ilustrativa)" width="700" height="560" loading="lazy">
               <span class="spec-tag">Clínica Médica</span>
             </div>
             <div class="doctor-body">
               <h3>Dra. Helena Prado</h3>
-              <p class="doctor-reg">CRM/SP 000.101 · RQE 00.110 (ilustrativo)</p>
+              <p class="doctor-reg">CRM/SP 000.101 · RQE 00.110 (registro ilustrativo)</p>
               <p class="doctor-bio">Check-up preventivo, investigação clínica abrangente, controle de doenças crônicas e coordenação de cuidado entre especialistas.</p>
               <div class="doctor-hours">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
                 <span>Seg a Sex 7h–19h · Sáb 7h–13h</span>
               </div>
-              <button type="button" class="btn btn-outline btn-full select-doctor-btn" data-specialty="Clínica Médica" data-doctor="Dra. Helena Prado">Selecionar para agendar</button>
+              <button type="button" class="btn btn-primary btn-full select-doctor-btn" data-specialty="Clínica Médica" data-doctor="Dra. Helena Prado">Selecionada na agenda ✓</button>
             </div>
           </article>
 
           <article class="doctor-card" data-specialty="Cardiologia" data-doctor="Dr. Marcos Teles">
             <div class="doctor-photo">
-              <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=700&q=80" alt="Dr. Marcos Teles, médico cardiologista (foto ilustrativa)" width="700" height="700" loading="lazy">
+              <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=700&q=80" alt="Dr. Marcos Teles, médico cardiologista (foto ilustrativa)" width="700" height="560" loading="lazy">
               <span class="spec-tag">Cardiologia</span>
             </div>
             <div class="doctor-body">
               <h3>Dr. Marcos Teles</h3>
-              <p class="doctor-reg">CRM/SP 000.204 · RQE 00.215 (ilustrativo)</p>
+              <p class="doctor-reg">CRM/SP 000.204 · RQE 00.215 (registro ilustrativo)</p>
               <p class="doctor-bio">Avaliação cardiovascular preventiva, risco pré-operatório, controle de hipertensão, arritmias e acompanhamento de ECG e MAPA.</p>
               <div class="doctor-hours">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -346,12 +376,12 @@
 
           <article class="doctor-card" data-specialty="Dermatologia" data-doctor="Dra. Júlia Nunes">
             <div class="doctor-photo">
-              <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=700&q=80" alt="Dra. Júlia Nunes, médica dermatologista (foto ilustrativa)" width="700" height="700" loading="lazy">
+              <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=700&q=80" alt="Dra. Júlia Nunes, médica dermatologista (foto ilustrativa)" width="700" height="560" loading="lazy">
               <span class="spec-tag">Dermatologia</span>
             </div>
             <div class="doctor-body">
               <h3>Dra. Júlia Nunes</h3>
-              <p class="doctor-reg">CRM/SP 000.318 · RQE 00.340 (ilustrativo)</p>
+              <p class="doctor-reg">CRM/SP 000.318 · RQE 00.340 (registro ilustrativo)</p>
               <p class="doctor-bio">Dermatologia clínica e preventiva, mapeamento de pintas por dermatoscopia digital, alergias cutâneas e saúde capilar.</p>
               <div class="doctor-hours">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -363,12 +393,12 @@
 
           <article class="doctor-card" data-specialty="Pediatria" data-doctor="Dr. Pedro Salgado">
             <div class="doctor-photo">
-              <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=700&q=80" alt="Dr. Pedro Salgado, médico pediatra (foto ilustrativa)" width="700" height="700" loading="lazy">
+              <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=700&q=80" alt="Dr. Pedro Salgado, médico pediatra (foto ilustrativa)" width="700" height="560" loading="lazy">
               <span class="spec-tag">Pediatria</span>
             </div>
             <div class="doctor-body">
               <h3>Dr. Pedro Salgado</h3>
-              <p class="doctor-reg">CRM/SP 000.422 · RQE 00.409 (ilustrativo)</p>
+              <p class="doctor-reg">CRM/SP 000.422 · RQE 00.409 (registro ilustrativo)</p>
               <p class="doctor-bio">Puericultura do recém-nascido à adolescência, calendário vacinal, orientação nutricional infantil e acompanhamento escolar.</p>
               <div class="doctor-hours">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -394,10 +424,10 @@
 
         <div class="exams-layout">
           <div class="exams-media">
-            <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=900&q=80" alt="Profissional de laboratório preparando exames diagnósticos (foto ilustrativa)" width="900" height="620" loading="lazy">
-            <div class="exams-caption">
+            <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=900&q=80" alt="Profissional de laboratório preparando exames diagnósticos (foto ilustrativa)" width="900" height="675" loading="lazy">
+            <div class="exams-overlay-badge">
               <strong>Resultados integrados ao prontuário</strong>
-              <span>Laudos disponibilizados ao corpo clínico assim que liberados pelo laboratório parceiro.</span>
+              <span>Laudos disponibilizados direto ao corpo clínico após liberação laboratorial.</span>
             </div>
           </div>
 
@@ -552,7 +582,7 @@
         </div>
 
         <div class="faq-list faq-grid">
-          <details>
+          <details open>
             <summary>Qual é o horário de funcionamento da Clínica Vida Plena?</summary>
             <div class="faq-answer">
               <p>Todos os consultórios e a sala de coleta funcionam em horário unificado: <strong>Seg a Sex, 7h às 19h · Sáb, 7h às 13h</strong>. O agendamento prévio garante menor tempo de espera na recepção.</p>
@@ -613,7 +643,7 @@
         <a href="#localizacao">Localização</a>
         <a href="#duvidas">Dúvidas</a>
       </nav>
-      <p class="footer-note">Modelo de demonstração · Corpo clínico, CRM/RQE, convênios, endereço e fotografias ilustrativos.</p>
+      <p class="footer-note">Modelo de demonstração (dados ilustrativos) · Corpo clínico, CRM/RQE (registro ilustrativo), convênios, endereço e fotografias ilustrativos.</p>
     </div>
   </footer>
 

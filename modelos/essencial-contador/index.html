@@ -11,7 +11,7 @@
   <meta property="og:description" content="Painel contábil claro para MEI, Simples Nacional e prestadores de serviço: guias antecipadas, folha e acompanhamento mensal.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=80">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%231D4ED8'/><text x='50' y='65' font-size='44' text-anchor='middle' fill='%23FFFFFF' font-family='monospace' font-weight='bold'>SC</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,7 +24,7 @@
     "name": "Souza Contabilidade",
     "description": "Contabilidade para MEI, Simples Nacional, abertura de CNPJ e folha de pagamento, presencial em São Paulo e online em todo o Brasil.",
     "url": "https://allydigitalpartners.com/modelos/essencial-contador",
-    "image": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=80",
+    "image": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80",
     "areaServed": "BR",
     "address": {
       "@type": "PostalAddress",
@@ -51,7 +51,13 @@
   </script>
 </head>
 <body>
-  <div class="demo"><a href="../../index.html">← Voltar para a Ally Digital Partners</a> · Modelo de demonstração — profissional, fotos e dados ilustrativos</div>
+  <div class="demo" role="region" aria-label="Demonstração Ally Digital Partners">
+    <div class="demo-inner">
+      <a class="demo-back" href="../../index.html#modelos">← Voltar ao catálogo</a>
+      <span class="demo-label">Demonstração ilustrativa · Plano Essencial</span>
+      <a class="demo-cta" href="../../index.html#contato">Quero um site assim →</a>
+    </div>
+  </div>
 
   <!-- 1. Formula Strip + Structured Grid Header -->
   <div class="formula-bar" role="region" aria-label="Barra de fórmula contábil ilustrativa">
@@ -133,6 +139,11 @@
                 <input id="mei-faturamento" type="number" min="0" max="25000" step="100" value="4500" inputmode="numeric">
                 <input id="mei-faturamento-range" type="range" min="0" max="15000" step="100" value="4500" aria-label="Selecionar faturamento mensal médio">
               </div>
+              <div class="calc-presets" aria-label="Valores rápidos de simulação">
+                <button type="button" class="preset-chip" data-mei-preset="3000">R$ 3.000/mês</button>
+                <button type="button" class="preset-chip is-active" data-mei-preset="4500">R$ 4.500/mês</button>
+                <button type="button" class="preset-chip" data-mei-preset="6750">R$ 6.750 · Teto MEI</button>
+              </div>
             </div>
 
             <div class="calc-group">
@@ -204,14 +215,12 @@
         <p class="kpi-disclaimer">* Números sinalizados como meta e referência operacional ilustrativa do modelo de demonstração.</p>
 
         <div class="workspace-strip">
-          <figure class="workspace-card">
-            <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=80" alt="Conferência de relatórios financeiros e guias fiscais sobre mesa de trabalho" width="900" height="540" loading="lazy" decoding="async">
-            <figcaption>Conferência mensal de notas e guias fiscais · foto ilustrativa</figcaption>
-          </figure>
-          <figure class="workspace-card">
-            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80" alt="Acompanhamento de planilhas e painel contábil em computador" width="900" height="540" loading="lazy" decoding="async">
-            <figcaption>Planejamento tributário e controle de faturamento · foto ilustrativa</figcaption>
-          </figure>
+          <div class="workspace-card">
+            <img src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=900&q=80" alt="Rotina digital de conferência contábil e apuração fiscal em notebook (imagem ilustrativa)" width="900" height="540" loading="lazy" decoding="async">
+          </div>
+          <div class="workspace-card">
+            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80" alt="Acompanhamento de planilhas e planejamento tributário em mesa de trabalho (imagem ilustrativa)" width="900" height="540" loading="lazy" decoding="async">
+          </div>
         </div>
       </div>
     </section>
@@ -343,10 +352,9 @@
     <!-- 6. Sobre o contador -->
     <section id="sobre" class="section">
       <div class="container about-grid">
-        <figure class="about-photo">
+        <div class="about-photo">
           <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=900&q=80" alt="Retrato ilustrativo do contador Eduardo Souza" width="900" height="1080" loading="lazy" decoding="async">
-          <figcaption>Eduardo Souza · CRC-SP 000000/O-0 · registro e foto ilustrativos</figcaption>
-        </figure>
+        </div>
 
         <div class="about-copy">
           <p class="eyebrow">Responsável Técnico</p>

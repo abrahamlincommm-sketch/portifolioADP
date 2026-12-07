@@ -47,26 +47,60 @@ a {
 
 /* Universal Demo Top Bar */
 .demo {
-  height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 0 16px;
+  min-height: 36px;
   background: #0E2A25;
   color: #F2EFE8;
-  font: 500 12.5px/1 system-ui, sans-serif;
+  font: 500 12.5px/1.3 system-ui, -apple-system, sans-serif;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.demo-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 6px 24px;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .demo a {
   color: #F2EFE8;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration: none;
   font-weight: 600;
+  white-space: nowrap;
 }
 
-.demo a:hover {
-  color: #D9E6DD;
+.demo-back:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.demo-label {
+  color: rgba(242, 239, 232, 0.76);
+  text-align: center;
+}
+
+.demo-cta {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  transition: background-color 0.18s ease;
+}
+
+.demo-cta:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+@media (max-width: 680px) {
+  .demo-label {
+    display: none;
+  }
+  .demo-inner {
+    padding: 6px 16px;
+  }
 }
 
 .container {
@@ -288,9 +322,23 @@ h2 {
   transform: translateY(-1px);
 }
 
+.hero-formats {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 12px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
 .hero-visual {
   max-width: 920px;
   margin: 0 auto;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 22px 48px -24px rgba(30, 40, 34, 0.18);
 }
 
 .hero-visual img {
@@ -298,14 +346,12 @@ h2 {
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  border-radius: 22px;
+  object-position: center 58%;
+  transition: transform 0.55s ease;
 }
 
-.hero-visual figcaption {
-  margin-top: 12px;
-  text-align: center;
-  font-size: 13.5px;
-  color: var(--muted);
+.hero-visual:hover img {
+  transform: scale(1.02);
 }
 
 /* 2. Como é a primeira sessão — Texto Corrido */
@@ -334,23 +380,71 @@ h2 {
   margin-bottom: 0;
 }
 
-.session-photo {
-  margin: 0;
+.session-guide {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: clamp(24px, 3.6vw, 34px);
   min-width: 0;
 }
 
-.session-photo img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: 20px;
+.guide-kicker {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: var(--blush);
+  color: var(--sage);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
-.session-photo figcaption {
-  margin-top: 10px;
+.guide-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: sstep;
+  display: grid;
+  gap: 18px;
+}
+
+.guide-steps li {
+  counter-increment: sstep;
+  position: relative;
+  padding-left: 42px;
+}
+
+.guide-steps li::before {
+  content: "0" counter(sstep);
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 1px solid var(--border);
+  color: var(--sage);
+  font-family: var(--font-display);
   font-size: 13px;
+  display: grid;
+  place-items: center;
+}
+
+.guide-steps strong {
+  display: block;
+  color: var(--ink);
+  font-size: 15.5px;
+  margin-bottom: 3px;
+}
+
+.guide-steps span {
+  display: block;
   color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.55;
 }
 
 /* 3. Temas acolhidos — Lista tipográfica calma em 2 colunas */
@@ -478,6 +572,9 @@ h2 {
 .about-portrait {
   margin: 0;
   min-width: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--border);
 }
 
 .about-portrait img {
@@ -485,14 +582,12 @@ h2 {
   height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  object-position: top center;
-  border-radius: 20px;
+  object-position: center 15%;
+  transition: transform 0.45s ease;
 }
 
-.about-portrait figcaption {
-  margin-top: 10px;
-  font-size: 13px;
-  color: var(--muted);
+.about-portrait:hover img {
+  transform: scale(1.02);
 }
 
 .about-bio {
